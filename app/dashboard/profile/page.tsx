@@ -1,0 +1,215 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import DashboardLayout from "@/components/layout/DashboardLayout";
+import { DashboardHeader } from "@/components/ui/DashboardHeader";
+import { UserAvatar } from "@/components/ui/UserAvatar";
+import {
+  IconAt,
+  IconDeviceFloppy,
+  IconMail,
+  IconPhone,
+  IconRefresh,
+  IconShield,
+  IconUser,
+} from "@tabler/icons-react";
+import { toast } from "sonner";
+import { useCurrentUser, useUpdateCurrentUserProfile } from "@/lib/hooks/useApi";
+
+type ProfileForm = {
+  fullName: string;
+  email: string;
+  phone: string;
+  role: string;
+};
+
+export default function ProfilePage() {
+  const { data: currentUser, isLoading, isFetching, refetch } = useCurrentUser();
+  const updateProfile = useUpdateCurrentUserProfile();
+  const [formData, setFormData] = useState<ProfileForm>({ fullName: "", email: "", phone: "", role: "" });
+
+  useEffect(() => {
+    if (!currentUser) {
+      return;
+    }
+
+    setFormData({
+      fullName: currentUser.fullName || "",
+      email: currentUser.email || "",
+      phone: currentUser.phone || "",
+      role: currentUser.role || "",
+    });
+  }, [currentUser]);
+
+  const isDirty = useMemo(() => {
+    if (!currentUser) {
+      return false;
+    }
+
+    return (
+      formData.fullName !== (currentUser.fullName || "") ||
+      formData.email !== (currentUser.email || "") ||
+      formData.phone !== (currentUser.phone || "") ||
+      formData.role !== (currentUser.role || "")
+    );
+  }, [currentUser, formData]);
+
+  const handleSave = async () => {
+    if (!formData.fullName.trim()) {
+      toast.error("Full name is required");
+      return;
+    }
+
+    try {
+      await updateProfile.mutateAsync(formData);
+      toast.success("Profile updated", { description: "Your dashboard identity is now synced across the top bar and chat surfaces." });
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to update profile");
+    }
+  };
+
+  return (
+    <DashboardLayout>
+      <div className="space-y-6">
+        <DashboardHeader
+          title="Profile Settings"
+          subtitle="Manage the live account identity used by your profile, top bar, and chat experiences."
+        />
+
+        {isLoading ? (
+          <div className="text-sm text-foreground/50">Loading your profile from `/api/v1/auth/me`...</div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="md:col-span-1 space-y-6">
+              <div className="bg-card border border-white/10 rounded-2xl p-6 shadow-sm flex flex-col items-center justify-center relative overflow-hidden">
+                <div className="absolute top-0 w-full h-24 bg-linear-to-r from-primary/20 via-sky-500/20 to-cyan-500/20" />
+                <div className="mb-4 z-10">
+                  <UserAvatar
+                    name={formData.fullName || currentUser?.username || "Profile User"}
+                    size="xl"
+                    className="border-2 border-primary shadow-xl shadow-primary/15"
+                  />
+                </div>
+                <h2 className="text-lg font-medium text-foreground relative z-10">{formData.fullName || currentUser?.username || "No profile yet"}</h2>
+                <p className="text-sm text-foreground/50 relative z-10">{formData.role || "Unassigned role"}</p>
+                <p className="text-xs text-foreground/40 relative z-10 mt-2">@{currentUser?.username || "session"}</p>
+              </div>
+
+              <div className="bg-card border border-white/10 rounded-2xl p-6 shadow-sm space-y-4">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-[11px] font-semibold uppercase tracking-widest text-foreground/50">Identity Health</h3>
+                  <button
+                    onClick={() => void refetch()}
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs text-foreground/70 hover:text-primary transition-colors cursor-pointer"
+                  >
+                    <IconRefresh size={14} className={isFetching ? "animate-spin" : ""} />
+                    Refresh
+                  </button>
+                </div>
+                <div className="space-y-3 text-sm">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-foreground/50">Sync source</span>
+                    <span className="font-medium text-foreground">`/api/v1/auth/me`</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-foreground/50">Chat identity</span>
+                    <span className="font-medium text-foreground truncate">{currentUser?.fullName || currentUser?.username || "Unknown"}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-foreground/50">Role in session</span>
+                    <span className="font-medium text-foreground uppercase">{currentUser?.role || "member"}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-foreground/50">Avatar source</span>
+                    <span className="font-medium text-foreground">DiceBear</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="md:col-span-2">
+              <div className="bg-card border border-white/10 rounded-2xl p-6 shadow-sm space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <label className="space-y-2">
+                    <span className="text-xs font-medium text-foreground/60 uppercase tracking-widest flex items-center gap-2">
+                      <IconUser size={14} /> Full Name
+                    </span>
+                    <input
+                      type="text"
+                      value={formData.fullName}
+                      onChange={(event) => setFormData((current) => ({ ...current, fullName: event.target.value }))}
+                      className="w-full bg-background/50 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-primary/40 transition-all"
+                    />
+                  </label>
+
+                  <label className="space-y-2">
+                    <span className="text-xs font-medium text-foreground/60 uppercase tracking-widest flex items-center gap-2">
+                      <IconAt size={14} /> Username
+                    </span>
+                    <input
+                      type="text"
+                      value={currentUser?.username || ""}
+                      disabled
+                      className="w-full bg-background/30 border border-white/10 rounded-xl px-4 py-3 text-sm text-foreground/50 cursor-not-allowed"
+                    />
+                  </label>
+
+                  <label className="space-y-2">
+                    <span className="text-xs font-medium text-foreground/60 uppercase tracking-widest flex items-center gap-2">
+                      <IconMail size={14} /> Email Address
+                    </span>
+                    <input
+                      type="email"
+                      value={formData.email}
+                      onChange={(event) => setFormData((current) => ({ ...current, email: event.target.value }))}
+                      className="w-full bg-background/50 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-primary/40 transition-all"
+                    />
+                  </label>
+
+                  <label className="space-y-2">
+                    <span className="text-xs font-medium text-foreground/60 uppercase tracking-widest flex items-center gap-2">
+                      <IconPhone size={14} /> Phone Number
+                    </span>
+                    <input
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(event) => setFormData((current) => ({ ...current, phone: event.target.value }))}
+                      className="w-full bg-background/50 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-primary/40 transition-all font-mono"
+                    />
+                  </label>
+
+                  <label className="space-y-2 sm:col-span-2">
+                    <span className="text-xs font-medium text-foreground/60 uppercase tracking-widest flex items-center gap-2">
+                      <IconShield size={14} /> Role
+                    </span>
+                    <input
+                      type="text"
+                      value={formData.role}
+                      onChange={(event) => setFormData((current) => ({ ...current, role: event.target.value }))}
+                      className="w-full bg-background/50 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-primary/40 transition-all"
+                    />
+                  </label>
+                </div>
+
+                <div className="rounded-2xl border border-white/10 bg-background/40 p-4 text-sm text-foreground/65">
+                  Saving here updates the session-backed identity used by the profile page, top bar, support chat, and community chat.
+                </div>
+
+                <div className="pt-4 border-t border-white/5 flex justify-end">
+                  <button
+                    onClick={() => void handleSave()}
+                    disabled={updateProfile.isPending || !isDirty}
+                    className="bg-primary hover:bg-primary-hover text-white px-6 py-2 rounded-xl text-xs font-medium uppercase tracking-wider gap-2 flex items-center transition-all shadow-lg shadow-primary/20 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <IconDeviceFloppy size={18} />
+                    {updateProfile.isPending ? "Saving..." : "Save Changes"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </DashboardLayout>
+  );
+}

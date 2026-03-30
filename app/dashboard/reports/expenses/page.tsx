@@ -1,0 +1,61 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import DashboardLayout from "@/components/layout/DashboardLayout";
+import { DashboardHeader } from "@/components/ui/DashboardHeader";
+import { IconReceipt, IconCurrencyDollar, IconPlus, IconDownload } from "@tabler/icons-react";
+import { SearchFilterBar } from "@/components/ui/SearchFilterBar";
+import { Button } from "@/components/ui/button";
+import { ExpenseModal } from "@/components/reports/ExpenseModal";
+import { toast } from "sonner";
+import { useCreateDashboardItem, useDashboardCollection } from "@/lib/hooks/useApi";
+
+export default function ExpensesPage() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeTab, setActiveTab] = useState("all");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const { data: entries = [], isLoading } = useDashboardCollection<any>("expense-items", { limit: 500 });
+  const createMutation = useCreateDashboardItem<any>("expense-items");
+
+  const filteredEntries = useMemo(() => {
+    return entries.filter((item) => {
+      const query = searchQuery.toLowerCase();
+      const matchesSearch = !query || String(item.title || "").toLowerCase().includes(query) || String(item.amount || "").toLowerCase().includes(query);
+      if (activeTab === "recent") return matchesSearch;
+      if (activeTab === "recurring") return matchesSearch && Boolean(item.recurring);
+      return matchesSearch;
+    });
+  }, [activeTab, entries, searchQuery]);
+
+  const totalAmount = filteredEntries.reduce((sum: number, item: any) => sum + Number(item.amount || 0), 0);
+
+  const handleCreateExpense = async (data: any) => {
+    try {
+      await createMutation.mutateAsync({
+        title: data.title,
+        amount: Number(data.amount || 0),
+        date: data.date,
+        description: data.description,
+      });
+      setIsModalOpen(false);
+      toast.success("Expense Created", { description: `Successfully added expense: ${data.title}.` });
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to create expense");
+    }
+  };
+
+  return (
+    <DashboardLayout>
+      <div className="space-y-6">
+        <DashboardHeader title="Expenses" subtitle="Track outgoing capital from live API-backed records" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl p-6 shadow-sm flex flex-col justify-between h-[110px] relative overflow-hidden group"><div className="absolute top-4 right-4 p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20"><IconReceipt size={22} /></div><p className="text-[13px] font-medium text-foreground/60 tracking-wide uppercase">Total Expenses</p><h3 className="text-3xl font-mono font-medium tracking-tight text-foreground">{filteredEntries.length}</h3></div>
+          <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl p-6 shadow-sm flex flex-col justify-between h-[110px] relative overflow-hidden group"><div className="absolute top-4 right-4 p-2.5 rounded-xl bg-green-500/10 text-green-500 border border-green-500/20"><IconCurrencyDollar size={22} /></div><p className="text-[13px] font-medium text-foreground/60 tracking-wide uppercase">Total Amount</p><h3 className="text-3xl font-mono font-medium tracking-tight text-foreground">{totalAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3></div>
+        </div>
+        <SearchFilterBar searchQuery={searchQuery} onSearchChange={setSearchQuery} tabs={[{ id: "all", label: "All Expenses" }, { id: "recent", label: "Recent" }, { id: "recurring", label: "Recurring" }]} activeTab={activeTab} onTabChange={setActiveTab} placeholder="Search expenses by title or amount..." rightElement={<div className="flex items-center gap-2"><Button variant="outline" className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-medium uppercase tracking-wider gap-2 px-4 transition-all cursor-pointer"><IconDownload size={18} /> Export</Button><Button onClick={() => setIsModalOpen(true)} className="h-10 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-medium uppercase tracking-wider py-2 gap-2 px-5 shadow-lg shadow-primary/20 transition-all cursor-pointer"><IconPlus size={18} /> Create Expense</Button></div>} />
+        <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl overflow-hidden shadow-default"><div className="overflow-x-auto"><table className="w-full text-left border-collapse min-w-[900px]"><thead><tr className="bg-white/5 border-b border-white/10 dark:border-white/5"><th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">Title</th><th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">Date</th><th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">Amount</th><th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">Description</th></tr></thead><tbody className="divide-y divide-white/5">{isLoading ? <tr><td colSpan={4} className="px-6 py-10 text-center text-foreground/50 text-sm">Loading expenses from the API...</td></tr> : filteredEntries.length ? filteredEntries.map((item: any) => <tr key={item._id || item.id} className="group hover:bg-primary/5 transition-all duration-300 cursor-pointer"><td className="px-6 py-4 text-[13px] md:text-sm font-medium text-foreground group-hover:text-primary transition-colors">{item.title}</td><td className="px-6 py-4 text-[13px] md:text-sm font-mono text-foreground/70">{item.date || item.createdAt || "N/A"}</td><td className="px-6 py-4 text-[13px] md:text-sm font-mono text-foreground">{Number(item.amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td><td className="px-6 py-4 text-[13px] md:text-sm font-medium text-foreground/60">{item.description || item.desc || "-"}</td></tr>) : <tr><td colSpan={4} className="px-6 py-10 text-center text-foreground/50 text-sm">No expenses were returned by the API.</td></tr>}</tbody></table></div></div>
+        <ExpenseModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} onSubmit={handleCreateExpense} isLoading={createMutation.isPending} />
+      </div>
+    </DashboardLayout>
+  );
+}
