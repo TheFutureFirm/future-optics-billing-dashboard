@@ -12,3 +12,5 @@ actions in users to remove - replace with uptime
 uptime in sites
 
 future family to be reprogrammed to be like a group chat for the client community
+
+compamies in list view

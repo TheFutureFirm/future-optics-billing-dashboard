@@ -32,6 +32,16 @@ export async function POST(req: NextRequest) {
 
     console.log("[LOGIN] User found:", user.username);
 
+    if (typeof user.password !== "string" || !user.password) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: user.googleSubject ? "Use Google sign-in for this account" : "Invalid credentials",
+        },
+        { status: 401 }
+      );
+    }
+
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       console.error("[LOGIN] Password mismatch for user:", username);
