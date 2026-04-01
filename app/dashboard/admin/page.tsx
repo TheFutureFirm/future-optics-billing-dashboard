@@ -68,8 +68,11 @@ export default function SuperAdminDashboard() {
           <AdminStatsGrid />
         </div>
 
+        {/* Visual Separator */}
+        <div className="w-full border-t border-white/5 pt-12" />
+
         {/* Server Resource Utilization */}
-        <div className="w-full">
+        <div className="w-full space-y-6">
           <ResourceUtilization />
         </div>
 

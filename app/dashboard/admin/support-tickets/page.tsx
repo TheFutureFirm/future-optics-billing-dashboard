@@ -251,6 +251,9 @@ export default function AdminSupportTicketsPage() {
           </div>
         </div>
 
+        {/* Visual Separator */}
+        <div className="w-full border-t border-white/5 pt-12" />
+
         {/* Main Chat Layout */}
         <div className="flex gap-5 flex-1 min-h-0 overflow-hidden">
 

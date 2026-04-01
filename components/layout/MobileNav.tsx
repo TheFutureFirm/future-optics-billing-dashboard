@@ -115,6 +115,7 @@ const adminNavItems: NavItem[] = [
   { title: "Dashboard", url: "/dashboard/admin", icon: IconLayoutDashboard },
   { title: "MANAGEMENT", icon: IconLayoutDashboard, type: "heading" },
   { title: "Companies", url: "/dashboard/admin/companies", icon: IconWorld },
+  { title: "Communities", url: "/dashboard/admin/communities", icon: IconMessages },
   { title: "Plans", url: "/dashboard/admin/plans", icon: IconPackage },
   { title: "Orders", url: "/dashboard/admin/orders", icon: IconTicket },
   { title: "Support Tickets", url: "/dashboard/admin/support-tickets", icon: IconHeadset },

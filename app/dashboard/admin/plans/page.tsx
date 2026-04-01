@@ -100,6 +100,9 @@ export default function AdminPlansPage() {
           subtitle="Manage pricing tiers, billing cycles, and feature limits for client workspaces." 
         />
 
+        {/* Visual Separator */}
+        <div className="w-full border-t border-white/5 pt-12" />
+
         <SearchFilterBar
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}

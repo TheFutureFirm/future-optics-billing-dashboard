@@ -10,7 +10,8 @@ import {
   IconFileExport,
   IconReceipt2,
   IconChevronLeft,
-  IconChevronRight
+  IconChevronRight,
+  IconRefresh
 } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import { adminOrders } from "@/lib/mock-data/admin-dashboard";
@@ -18,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Menu, Transition } from "@headlessui/react";
 import { Fragment } from "react";
-import { IconDotsVertical, IconX, IconRefresh } from "@tabler/icons-react";
+import { IconDotsVertical, IconX } from "@tabler/icons-react";
 import { toast } from "sonner";
 
 export default function AdminOrdersPage() {
@@ -99,49 +100,43 @@ export default function AdminOrdersPage() {
           subtitle="Track workspace subscriptions, invoice processing, and financial transactions globally." 
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-           <div className="group relative bg-card/40 backdrop-blur-3xl border border-white/5 rounded-3xl py-1 px-6 shadow-sm flex items-center gap-6 overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:border-emerald-500/30">
-              <div className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-emerald-500/0 via-emerald-500/50 to-emerald-500/0 opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="absolute -z-10 inset-0 bg-emerald-500/0 group-hover:bg-emerald-500/5 transition-colors duration-500 blur-2xl" />
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20 shrink-0 shadow-inner">
-                <IconCheck size={22} className="text-emerald-500" stroke={1.5} />
-              </div>
-              <div>
-                <p className="text-[11px] text-foreground/50 uppercase tracking-widest font-medium mb-1.5">Total Success</p>
-                <div className="flex items-baseline gap-2">
-                   <h4 className="text-2xl font-medium font-mono tracking-wide text-foreground">{adminOrders.filter(o => o.status === "Success").length}</h4>
-                </div>
-              </div>
-           </div>
-           
-           <div className="group relative bg-card/40 backdrop-blur-3xl border border-white/5 rounded-3xl p-7 shadow-sm flex items-center gap-6 overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:border-amber-500/30">
-              <div className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-amber-500/0 via-amber-500/50 to-amber-500/0 opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="absolute -z-10 inset-0 bg-amber-500/0 group-hover:bg-amber-500/5 transition-colors duration-500 blur-2xl" />
-              <div className="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center border border-amber-500/20 shrink-0 shadow-inner">
-                <IconRefresh size={22} className="text-amber-500" stroke={1.5} />
-              </div>
-              <div>
-                <p className="text-[11px] text-foreground/50 uppercase tracking-widest font-medium mb-1.5">Pending Sync</p>
-                <div className="flex items-baseline gap-2">
-                   <h4 className="text-2xl font-medium font-mono tracking-wide text-foreground">{adminOrders.filter(o => o.status === "Pending").length}</h4>
-                </div>
-              </div>
-           </div>
-           
-           <div className="group relative bg-card/40 backdrop-blur-3xl border border-white/5 rounded-3xl p-7 shadow-sm flex items-center gap-6 overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:border-primary/30">
-              <div className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-primary/0 via-primary/50 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="absolute -z-10 inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-500 blur-2xl" />
-              <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20 shrink-0 shadow-inner">
-                <IconReceipt2 size={22} className="text-primary" stroke={1.5} />
-              </div>
-              <div>
-                <p className="text-[11px] text-foreground/50 uppercase tracking-widest font-medium mb-1.5">Total Orders</p>
-                <div className="flex items-baseline gap-2">
-                   <h4 className="text-2xl font-medium font-mono tracking-wide text-foreground">{adminOrders.length}</h4>
-                </div>
-              </div>
-           </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="group relative bg-card/40 backdrop-blur-3xl border border-white/5 rounded-2xl p-4 flex items-center gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/20 hover:shadow-lg">
+            <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-emerald-500/0 via-emerald-500/40 to-emerald-500/0 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+              <IconCheck size={20} className="text-emerald-500" stroke={1.5} />
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-widest text-foreground/40 font-medium mb-0.5">Total Success</p>
+              <p className="text-2xl font-mono font-medium text-foreground tracking-wide">{adminOrders.filter(o => o.status === "Success").length}</p>
+            </div>
+          </div>
+          
+          <div className="group relative bg-card/40 backdrop-blur-3xl border border-white/5 rounded-2xl p-4 flex items-center gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-500/20 hover:shadow-lg">
+            <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-amber-500/0 via-amber-500/40 to-amber-500/0 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+              <IconRefresh size={20} className="text-amber-500" stroke={1.5} />
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-widest text-foreground/40 font-medium mb-0.5">Pending Sync</p>
+              <p className="text-2xl font-mono font-medium text-foreground tracking-wide">{adminOrders.filter(o => o.status === "Pending").length}</p>
+            </div>
+          </div>
+          
+          <div className="group relative bg-card/40 backdrop-blur-3xl border border-white/5 rounded-2xl p-4 flex items-center gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/20 hover:shadow-lg">
+            <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-primary/0 via-primary/40 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+              <IconReceipt2 size={20} className="text-primary" stroke={1.5} />
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-widest text-foreground/40 font-medium mb-0.5">Total Orders</p>
+              <p className="text-2xl font-mono font-medium text-foreground tracking-wide">{adminOrders.length}</p>
+            </div>
+          </div>
         </div>
+
+        {/* Visual Separator */}
+        <div className="w-full border-t border-white/5 pt-12" />
 
         <SearchFilterBar
           searchQuery={searchQuery}
