@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   IconLayoutDashboard,
   IconUsers,
@@ -21,6 +21,8 @@ import {
   IconNews,
   IconHeart,
   IconHeadset,
+  IconTicket,
+  IconShieldLock,
 } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import React, { useState, useEffect } from "react";
@@ -32,6 +34,7 @@ import {
 } from "@/components/ui/accordion";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { useCurrentUser } from "@/lib/hooks/useApi";
 
 interface NavItem {
   title: string;
@@ -41,7 +44,7 @@ interface NavItem {
   type?: "heading" | "link";
 }
 
-const navItems: NavItem[] = [
+const companyNavItems: NavItem[] = [
   { title: "Dashboard", url: "/dashboard", icon: IconLayoutDashboard },
   {
     title: "CRM",
@@ -117,6 +120,32 @@ const navItems: NavItem[] = [
   },
 ];
 
+const adminNavItems: NavItem[] = [
+  { title: "Dashboard", url: "/dashboard/admin", icon: IconLayoutDashboard },
+  { title: "MANAGEMENT", icon: IconLayoutDashboard, type: "heading" },
+  { title: "Companies", url: "/dashboard/admin/companies", icon: IconWorld },
+  { title: "Plans", url: "/dashboard/admin/plans", icon: IconPackage },
+  { title: "Orders", url: "/dashboard/admin/orders", icon: IconTicket },
+  { title: "Support Tickets", url: "/dashboard/admin/support-tickets", icon: IconHeadset },
+  { title: "SYSTEM SETUP", icon: IconSettings, type: "heading" },
+  { title: "Permissions", url: "/dashboard/admin/permissions", icon: IconShieldLock },
+  { title: "Referral Program", url: "/dashboard/admin/referral", icon: IconUsers },
+  { title: "Coupons", url: "/dashboard/admin/coupons", icon: IconTicket },
+  { 
+    title: "Settings", 
+    icon: IconSettings,
+    children: [
+      { title: "Brand Settings", url: "/dashboard/admin/settings?tab=brand" },
+      { title: "Email Settings", url: "/dashboard/admin/settings?tab=email" },
+      { title: "Payment Settings", url: "/dashboard/admin/settings?tab=payment" },
+      { title: "Pusher Settings", url: "/dashboard/admin/settings?tab=pusher" },
+      { title: "ReCaptcha Settings", url: "/dashboard/admin/settings?tab=recaptcha" },
+      { title: "Cookie Settings", url: "/dashboard/admin/settings?tab=cookie" },
+      { title: "Cache Settings", url: "/dashboard/admin/settings?tab=cache" },
+    ]
+  },
+];
+
 import { useCustomizer } from "./CustomizerContext";
 
 interface SidebarProps {
@@ -131,9 +160,24 @@ export function Sidebar({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const proxyCompany = searchParams?.get("proxyCompany");
+
   const { menuType, setMenuType, layoutTheme } = useCustomizer();
   const isCollapsed = menuType === "collapsed";
   const [defaultValue, setDefaultValue] = useState<string | undefined>(undefined);
+  const { data: currentUser } = useCurrentUser();
+
+  const isSuperAdmin = currentUser?.role === "superadmin" || user?.role === "superadmin";
+  const isAdmin = isSuperAdmin && !proxyCompany;
+  const navItems = isAdmin ? adminNavItems : companyNavItems;
+
+  // Appends proxyCompany param to any URL when in proxy/impersonation mode
+  const proxyUrl = (url: string) => {
+    if (!proxyCompany) return url;
+    const separator = url.includes("?") ? "&" : "?";
+    return `${url}${separator}proxyCompany=${encodeURIComponent(proxyCompany)}`;
+  };
 
   const toggleSidebar = () => {
     setMenuType(isCollapsed ? "expanded" : "collapsed");
@@ -173,7 +217,7 @@ export function Sidebar({
       {/* Logo/Brand */}
       <div
         className={cn(
-          "flex items-center transition-all duration-300 h-10 pb-8 mb-6 border-b border-border/50",
+          "flex items-center transition-all duration-300 h-10 pb-8 my-5 border-b border-border/50",
           isCollapsed ? "justify-center" : "px-2",
         )}
       >
@@ -182,8 +226,8 @@ export function Sidebar({
             <IconCircle className="text-white fill-white" size={16} />
           </div>
           {!isCollapsed && (
-            <span className="text-xl font-medium tracking-normal text-foreground whitespace-nowrap">
-              THE FUTURE
+            <span className="text-[14.5px] font-medium tracking-wide text-foreground truncate max-w-[160px]">
+              {proxyCompany || "THE FUTURE"}
             </span>
           )}
         </div>
@@ -192,7 +236,7 @@ export function Sidebar({
       <Accordion
         type="single"
         collapsible
-        value={defaultValue}
+        value={defaultValue || ""}
         onValueChange={setDefaultValue}
         className="space-y-1.5 flex-1 overflow-y-auto no-scrollbar"
       >
@@ -217,7 +261,7 @@ export function Sidebar({
             return (
               <div key={item.title} className="relative group">
                 <Link
-                  href={item.url || "#"}
+                  href={proxyUrl(item.url || "#")}
                   className={cn(
                     "flex items-center justify-center rounded-xl transition-all duration-200 cursor-pointer w-10 h-10 mx-auto",
                     isActive
@@ -237,12 +281,12 @@ export function Sidebar({
             return (
               <div key={item.title}>
                 <Link
-                  href={item.url || "#"}
+                  href={proxyUrl(item.url || "#")}
                   className={cn(
                     "relative group flex items-center rounded-xl transition-all duration-200 cursor-pointer",
                     isActive
-                      ? "bg-primary text-white  shadow-lg shadow-primary/25"
-                      : "dark:text-foreground/60 text-black hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/20 transition-all",
+                      ? "bg-primary text-white shadow-lg shadow-primary/25"
+                      : "text-foreground/60 hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/20 transition-all",
                     isCollapsed ? "justify-center h-10 w-10 mx-auto" : "py-2 px-3",
                   )}
                 >
@@ -286,7 +330,7 @@ export function Sidebar({
                     return (
                       <li key={child.url}>
                         <Link
-                          href={child.url}
+                          href={proxyUrl(child.url)}
                           className={cn(
                             "flex items-center gap-3 px-3 py-2 rounded-lg text-[13.5px] font-normal transition-colors duration-150",
                             isChildActive
@@ -309,6 +353,20 @@ export function Sidebar({
 
       {/* Bottom Controls */}
       <div className="mt-auto pt-6 border-t border-border/50 space-y-2">
+        {/* Exit proxy session if impersonating a company */}
+        {proxyCompany && (
+          <Link
+            href="/dashboard/admin/companies"
+            className={cn(
+              "flex w-full cursor-pointer items-center rounded-xl px-3 py-2 text-amber-500 hover:bg-amber-500/10 transition-all duration-200 text-sm font-medium tracking-wide",
+              isCollapsed ? "justify-center" : "justify-start",
+            )}
+            title="Exit company session"
+          >
+            <IconLogout size={20} className="shrink-0" />
+            {!isCollapsed && <span className="ml-3">Exit Company</span>}
+          </Link>
+        )}
         <button
           onClick={handleLogout}
           className={cn(

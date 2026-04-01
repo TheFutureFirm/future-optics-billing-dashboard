@@ -101,9 +101,9 @@ export default function TopBar() {
               <UserAvatar name={displayName} size="sm" className="rounded-full group-hover:scale-105 transition-transform" />
               <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-green-500 border-2 border-sidebar rounded-full" />
             </div>
-            <div className="hidden sm:flex flex-col items-start -space-y-0.5">
+            <div className="hidden sm:flex flex-col items-start space-y-.05">
               <span className="text-[13px] font-medium text-foreground/90 group-hover:text-primary transition-colors tracking-wide">{displayName}</span>
-              <span className="text-[12px] font-medium text-foreground/40 uppercase tracking-widest">{displayRole}</span>
+              <span className="text-[10px] font-medium text-foreground/40 uppercase tracking-widest">{displayRole}</span>
             </div>
             <IconChevronRight className="hidden lg:block w-3 h-3 text-foreground/40 group-hover:text-primary transition-all ml-1" />
           </div>

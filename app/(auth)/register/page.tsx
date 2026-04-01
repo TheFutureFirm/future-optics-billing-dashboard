@@ -69,7 +69,7 @@ function detectCardBrand(cardNumber: string) {
 
 export default function RegistrationPage() {
   const router = useRouter();
-      const [step, setStep] = useState<Step>(1);
+  const [step, setStep] = useState<Step>(1);
   const [isLoading, setIsLoading] = useState(false);
   const [googlePrefill, setGooglePrefill] = useState<GooglePrefill | null>(() => readGooglePrefill());
   const [formData, setFormData] = useState(() => {
@@ -225,460 +225,495 @@ export default function RegistrationPage() {
   };
 
   return (
-    <div className="mx-auto  w-full max-w-4xl gap-6 ">
-      <section
-        className={cn(
-          "relative overflow-hidden rounded-4xl border p-5 shadow-[0_24px_80px_rgba(15,23,42,0.08)] dark:shadow-[0_30px_90px_rgba(8,10,18,0.58)] backdrop-blur-xl sm:p-8 lg:p-10",
-          "border-border bg-card/82 dark:bg-card/92"
-        )}
-      >
-        <div className="absolute top-0 right-0 w-160 h-160 bg-primary/10 blur-[120px] -z-10 rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-120 h-120 bg-primary/10 blur-[100px] -z-10 rounded-full -translate-x-1/4 translate-y-1/4 pointer-events-none" />
+    <div className="mx-auto my-12 lg:my-0 w-full overflow-hidden rounded-[2.5rem] border border-border bg-card/82 dark:bg-card/92 shadow-[0_24px_80px_rgba(15,23,42,0.08)] dark:shadow-[0_28px_90px_rgba(8,10,18,0.58)] backdrop-blur-xl">
+      <div className="grid lg:grid-cols-[42%_58%]">
+        {/* ── Left Panel: Visual / Brand ─────────────────────────────── */}
+        <div className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-primary/5 p-12 lg:p-14 border-r border-border/50">
+          <div className="absolute top-0 left-0 w-96 h-96 bg-primary/15 blur-[100px] rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+          <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/10 blur-[100px] rounded-full translate-x-1/2 translate-y-1/2 pointer-events-none" />
 
-        <div className="relative z-10">
-          <div className="flex flex-col gap-6">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="relative z-10 mt-8">
+            <h1 className="text-4xl font-medium tracking-light text-foreground">Launch Your Network</h1>
+            <p className="mt-5 text-[15px] leading-relaxed text-foreground/70 max-w-sm">
+              Join ISPs across Kenya utilizing Future Billing to automate payments, scale efficiently, and delight customers.
+            </p>
+          </div>
+
+          <div className="relative z-10 mb-8">
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2 rounded-3xl border border-border/60 bg-background/40 p-5 backdrop-blur-md">
+                <IconPhone className="text-primary mb-3" size={24} stroke={2} />
+                <h4 className="font-medium text-foreground text-sm">M-Pesa Automation</h4>
+                <p className="text-xs text-foreground/60 leading-relaxed">Instant STK push for Hotspot &amp; PPPoE billing.</p>
+              </div>
+              <div className="space-y-2 rounded-3xl border border-border/60 bg-background/40 p-5 backdrop-blur-md">
+                <IconRocket className="text-primary mb-3" size={24} stroke={2} />
+                <h4 className="font-medium text-foreground text-sm">Rapid Scale</h4>
+                <p className="text-xs text-foreground/60 leading-relaxed">Built for high-volume AAA deployments.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ── Right Panel: Multi-step Form ───────────────────────────── */}
+        <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-14 relative">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none lg:hidden" />
+
+          <div className="relative z-10">
+            {/* Header */}
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-8">
               <div>
                 <p className="text-xs font-medium uppercase tracking-[0.3em] text-primary">Create Account</p>
                 <h2 className="mt-3 text-3xl font-medium tracking-light text-foreground">
                   Start your onboarding
                 </h2>
-                <p className="mt-3 max-w-2xl text-sm leading-6 text-foreground/70">
-                  Step through account setup, installation details, package selection, payment preference, and final confirmation.
-                </p>
               </div>
-              <div className="rounded-2xl border border-border bg-background/85 px-4 py-3 text-sm font-medium text-foreground/70">
+              <div className="rounded-2xl hidden md:block border border-border bg-background/85 px-4 py-2 text-sm font-mormal text-foreground/70 shadow-sm backdrop-blur-sm shrink-0">
                 Step <span className="font-medium text-foreground">{step}</span> of 5
               </div>
             </div>
 
-            <div className="grid grid-cols-5 gap-3">
+            {/* Step Indicators */}
+            <div className="grid grid-cols-5 gap-2 mb-10">
               {steps.map((item, index) => {
                 const isActive = step === item.id;
                 const isComplete = step > item.id;
 
                 return (
-                  <div key={item.id} className="flex items-center gap-3">
-                    <div className="flex flex-1 items-center gap-3">
+                  <div key={item.id} className="flex items-center gap-2">
+                    <div className="flex flex-1 items-center gap-2">
                       <div
                         className={cn(
-                          "flex h-11 w-11 items-center justify-center rounded-2xl border text-sm font-medium transition-all",
-                          isComplete && "border-primary bg-primary text-primary-foreground shadow-[0_14px_30px_rgba(var(--color-primary),0.25)]",
+                          "flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border text-sm font-medium transition-all shadow-sm",
+                          isComplete && "border-primary bg-primary text-primary-foreground",
                           isActive && !isComplete && "border-primary bg-primary text-primary-foreground",
                           !isActive && !isComplete && "border-border bg-background text-foreground/40"
                         )}
                       >
-                        {isComplete ? <IconCheck size={18} /> : item.icon}
+                        {isComplete ? <IconCheck size={17} stroke={3} /> : item.icon}
                       </div>
-                      <div className="hidden min-w-0 md:block">
-                        <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-foreground/40">{item.label}</p>
+                      <div className="hidden min-w-0 xl:block">
+                        <p className={cn("text-[11px] font-medium uppercase tracking-[0.22em] truncate", isActive || isComplete ? "text-foreground" : "text-foreground/40")}>
+                          {item.label}
+                        </p>
                       </div>
                     </div>
                     {index < steps.length - 1 ? (
-                      <div className={cn("hidden h-px flex-1 md:block", step > item.id ? "bg-primary" : "bg-border")} />
+                      <div className={cn("hidden h-px flex-1 xl:block", step > item.id ? "bg-primary" : "bg-border/60")} />
                     ) : null}
                   </div>
                 );
               })}
             </div>
-          </div>
 
-          <form
-            className="mt-8 space-y-8"
-            onSubmit={(event) => {
-              event.preventDefault();
-
-              if (step === 5) {
-                void handleSubmit();
-                return;
-              }
-
-              nextStep();
-            }}
-          >
-            {step === 1 ? (
-              <div className="space-y-5">
-                <GoogleAuthButton
-                  mode="register"
-                  disabled={isLoading}
-                  label={googlePrefill ? "Google Connected" : "Continue with Google"}
-                  className={cn(
-                    "flex w-full items-center justify-center gap-3 rounded-2xl border px-4 py-3.5 text-sm font-medium shadow-sm transition-all",
-                    "border-border bg-background hover:border-primary/50 hover:bg-primary/5 text-foreground/80 hover:text-foreground"
-                  )}
-                  onSuccess={(result) => {
-                    if (result.redirectTo === "/dashboard") {
-                      toast.success("Welcome back", {
-                        description: "This Google account already has an active workspace.",
-                      });
-                      router.push("/dashboard");
-                      router.refresh();
-                      return;
-                    }
-
-                    const profile = result.profile;
-                    if (!profile) {
-                      return;
-                    }
-
-                    window.sessionStorage.setItem(GOOGLE_PREFILL_KEY, JSON.stringify(profile));
-                    setGooglePrefill(profile);
-                    setFormData((current) => ({
-                      ...current,
-                      username: current.username || profile.username || profile.email.split("@")[0],
-                      email: profile.email || current.email,
-                    }));
-
-                    toast.success("Google connected", {
-                      description: "Finish the remaining onboarding steps to activate the account.",
-                    });
-                  }}
-                  onError={(message) => {
-                    toast.error("Google authentication failed", {
-                      description: message,
-                    });
-                  }}
-                />
-
-                {googlePrefill ? (
-                  <div className="rounded-3xl border border-primary/25 bg-primary/10 p-4 text-sm leading-6 text-foreground/85">
-                    Signing up as <span className="font-medium">{googlePrefill.email}</span>. Google verified your identity, but you still need to finish onboarding before the workspace goes live.
-                  </div>
-                ) : null}
-
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <AuthField
-                    label="Username"
-                    icon={<IconUser size={18} stroke={1.8} />}
-                    inputProps={{
-                      type: "text",
-                      placeholder: "future-team",
-                      value: formData.username,
-                      onChange: (event) => updateField("username", event.target.value),
-                    }}
-                  />
-                  <AuthField
-                    label="Email"
-                    icon={<IconMail size={18} stroke={1.8} />}
-                    inputProps={{
-                      type: "email",
-                      placeholder: "team@futurebilling.app",
-                      value: formData.email,
-                      onChange: (event) => updateField("email", event.target.value),
-                    }}
-                  />
-                </div>
-
-                {!googlePrefill ? (
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <AuthField
-                      label="Password"
-                      icon={<IconLock size={18} stroke={1.8} />}
-                      inputProps={{
-                        type: "password",
-                        placeholder: "Minimum 8 characters",
-                        value: formData.password,
-                        onChange: (event) => updateField("password", event.target.value),
-                      }}
-                    />
-                    <AuthField
-                      label="Confirm Password"
-                      icon={<IconLock size={18} stroke={1.8} />}
-                      inputProps={{
-                        type: "password",
-                        placeholder: "Repeat your password",
-                        value: formData.confirmPassword,
-                        onChange: (event) => updateField("confirmPassword", event.target.value),
-                      }}
-                    />
-                  </div>
-                ) : null}
-              </div>
-            ) : null}
-
-            {step === 2 ? (
-              <div className="space-y-5">
-                <AuthField
-                  label="Installation Address"
-                  icon={<IconMapPin size={18} stroke={1.8} />}
-                  inputProps={{
-                    type: "text",
-                    placeholder: "Nairobi, Westlands, Waiyaki Way...",
-                    value: formData.location,
-                    onChange: (event) => updateField("location", event.target.value),
-                  }}
-                />
-
-                <label className="block">
-                  <span className="mb-2 block text-sm font-medium tracking-light text-foreground/80">
-                    Special Instructions
-                  </span>
-                  <textarea
-                    value={formData.installationNotes}
-                    onChange={(event) => updateField("installationNotes", event.target.value)}
-                    placeholder="Anything your installation team should know before arriving?"
+            {/* Form */}
+            <form
+              className="space-y-6"
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (step === 5) {
+                  void handleSubmit();
+                  return;
+                }
+                nextStep();
+              }}
+            >
+              {/* Step 1 – Account */}
+              {step === 1 ? (
+                <div className="space-y-5">
+                  <GoogleAuthButton
+                    mode="register"
+                    disabled={isLoading}
+                    label={googlePrefill ? "Google Connected" : "Continue with Google"}
                     className={cn(
-                      "min-h-36 w-full rounded-3xl border px-4 py-4 text-sm font-medium shadow-sm outline-none transition-all focus:ring-4",
-                      "border-border bg-background text-foreground placeholder:text-foreground/40",
-                      "focus:border-primary focus:ring-primary/15"
+                      "flex w-full items-center justify-center gap-3 rounded-2xl border px-4 py-3.5 text-[15px] font-medium shadow-sm transition-all",
+                      "border-border bg-background hover:border-primary/50 hover:bg-primary/5 text-foreground/80 hover:text-foreground"
                     )}
+                    onSuccess={(result) => {
+                      if (result.redirectTo === "/dashboard") {
+                        toast.success("Welcome back", {
+                          description: "This Google account already has an active workspace.",
+                        });
+                        router.push("/dashboard");
+                        router.refresh();
+                        return;
+                      }
+
+                      const profile = result.profile;
+                      if (!profile) {
+                        return;
+                      }
+
+                      window.sessionStorage.setItem(GOOGLE_PREFILL_KEY, JSON.stringify(profile));
+                      setGooglePrefill(profile);
+                      setFormData((current) => ({
+                        ...current,
+                        username: current.username || profile.username || profile.email.split("@")[0],
+                        email: profile.email || current.email,
+                      }));
+
+                      toast.success("Google connected", {
+                        description: "Finish the remaining onboarding steps to activate the account.",
+                      });
+                    }}
+                    onError={(message) => {
+                      toast.error("Google authentication failed", {
+                        description: message,
+                      });
+                    }}
                   />
-                </label>
-              </div>
-            ) : null}
 
-            {step === 3 ? (
-              <div className="space-y-8">
-                <div className="grid gap-5 md:grid-cols-2">
-                  {PACKAGE_PLANS.map((pkg) => {
-                    const active = formData.package === pkg.id;
-
-                    return (
-                      <button
-                        key={pkg.id}
-                        type="button"
-                        onClick={() => updateField("package", pkg.id)}
-                        className={cn(
-                          "cursor-pointer rounded-[28px] border p-5 text-left transition-all",
-                          active
-                            ? "border-primary/60 bg-primary/10 text-foreground shadow-[0_18px_40px_var(--color-primary)]"
-                            : "border-border bg-card/90 text-foreground/80 hover:border-primary/40 hover:bg-primary/5"
-                        )}
-                      >
-                        <p className="text-sm font-medium uppercase tracking-[0.22em] text-primary">
-                          {pkg.name}
-                        </p>
-                        <p className="mt-4 text-3xl font-medium tracking-light">
-                          {pkg.price}
-                          <span className="ml-1 text-sm font-medium text-foreground/50">/{pkg.cycle}</span>
-                        </p>
-                        <div className="mt-4 space-y-2 text-sm leading-6 text-foreground/70">
-                          <p>Both PPPoE &amp; Hotspot</p>
-                          <p>{pkg.customers}</p>
-                          <p>Hotspot Mpesa StK Push</p>
-                          <p>PPPoE Mpesa StK Push</p>
-                          <p>Multiple Payments Gateways</p>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ) : null}
-
-            {step === 4 ? (
-              <div className="space-y-8">
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.28em] text-foreground/40">Payment Method</p>
-                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                    <PaymentTab
-                      active={formData.paymentMethod === "mpesa"}
-                      onClick={() => updateField("paymentMethod", "mpesa")}
-                      icon={<IconPhone size={18} stroke={1.8} />}
-                      label="M-Pesa Gateway"
-                    />
-                    <PaymentTab
-                      active={formData.paymentMethod === "card"}
-                      onClick={() => updateField("paymentMethod", "card")}
-                      icon={<IconCreditCard size={18} stroke={1.8} />}
-                      label="Card Gateway"
-                    />
-                  </div>
-                </div>
-
-                {formData.paymentMethod === "mpesa" ? (
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <AuthField
-                      label="M-Pesa Phone"
-                      icon={<IconPhone size={18} stroke={1.8} />}
-                      inputProps={{
-                        type: "tel",
-                        placeholder: "+254 7xx xxx xxx",
-                        value: formData.mpesaPhone,
-                        onChange: (event) => updateField("mpesaPhone", event.target.value),
-                      }}
-                    />
-                    <AuthField
-                      label="Payment Reference"
-                      icon={<IconCreditCard size={18} stroke={1.8} />}
-                      inputProps={{
-                        type: "text",
-                        placeholder: "Customer account reference",
-                        value: formData.mpesaReference,
-                        onChange: (event) => updateField("mpesaReference", event.target.value),
-                      }}
-                    />
-                    <div className="sm:col-span-2">
-                      <AuthField
-                        label="Account Name"
-                        icon={<IconUser size={18} stroke={1.8} />}
-                        inputProps={{
-                          type: "text",
-                          placeholder: "Name for M-Pesa confirmations",
-                          value: formData.mpesaAccountName,
-                          onChange: (event) => updateField("mpesaAccountName", event.target.value),
-                        }}
-                      />
+                  {googlePrefill ? (
+                    <div className="rounded-3xl border border-primary/25 bg-primary/10 p-4 text-sm leading-6 text-foreground/85">
+                      Signing up as <span className="font-medium">{googlePrefill.email}</span>. Google verified your identity — finish onboarding to activate the workspace.
                     </div>
+                  ) : null}
+
+                  <div className="flex items-center gap-4">
+                    <div className="h-px flex-1 bg-border/80" />
+                    <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-foreground/40">or</span>
+                    <div className="h-px flex-1 bg-border/80" />
                   </div>
-                ) : (
+
                   <div className="grid gap-5 sm:grid-cols-2">
                     <AuthField
-                      label="Card Holder Name"
+                      label="Username"
                       icon={<IconUser size={18} stroke={1.8} />}
                       inputProps={{
                         type: "text",
-                        placeholder: "Full name on the card",
-                        value: formData.cardHolderName,
-                        onChange: (event) => updateField("cardHolderName", event.target.value),
+                        placeholder: "future-team",
+                        value: formData.username,
+                        onChange: (event) => updateField("username", event.target.value),
                       }}
                     />
                     <AuthField
-                      label="Billing Email"
+                      label="Email"
                       icon={<IconMail size={18} stroke={1.8} />}
                       inputProps={{
                         type: "email",
-                        placeholder: "billing@futurebilling.app",
-                        value: formData.billingEmail,
-                        onChange: (event) => updateField("billingEmail", event.target.value),
-                      }}
-                    />
-                    <div className="sm:col-span-2">
-                      <AuthField
-                        label="Card Number"
-                        icon={<IconCreditCard size={18} stroke={1.8} />}
-                        inputProps={{
-                          type: "text",
-                          placeholder: "4242 4242 4242 4242",
-                          value: formData.cardNumber,
-                          onChange: (event) => updateField("cardNumber", event.target.value),
-                        }}
-                      />
-                    </div>
-                    <AuthField
-                      label="Expiry"
-                      icon={<IconCreditCard size={18} stroke={1.8} />}
-                      inputProps={{
-                        type: "text",
-                        placeholder: "MM/YY",
-                        value: formData.cardExpiry,
-                        onChange: (event) => updateField("cardExpiry", event.target.value),
-                      }}
-                    />
-                    <AuthField
-                      label="CVC"
-                      icon={<IconLock size={18} stroke={1.8} />}
-                      inputProps={{
-                        type: "password",
-                        placeholder: "123",
-                        value: formData.cardCvc,
-                        onChange: (event) => updateField("cardCvc", event.target.value),
+                        placeholder: "team@futurebilling.app",
+                        value: formData.email,
+                        onChange: (event) => updateField("email", event.target.value),
                       }}
                     />
                   </div>
-                )}
-              </div>
-            ) : null}
 
-            {step === 5 ? (
-              <div className="space-y-6">
-                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-primary/15 text-primary">
-                  <IconCheck size={38} />
-                </div>
-                <div className="text-center">
-                  <h3 className="text-2xl font-medium tracking-light text-foreground">Everything looks ready</h3>
-                  <p className="mt-3 text-sm leading-6 text-foreground/70">
-                    Review your setup details below, then complete onboarding to activate your account.
-                  </p>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {[
-                    { label: "Username", value: formData.username },
-                    { label: "Email", value: formData.email },
-                    { label: "Installation", value: formData.location },
-                    { label: "Plan", value: `${selectedPlan.name} · ${selectedPlan.price} / ${selectedPlan.cycle}` },
-                    { label: "Payment", value: formData.paymentMethod === "mpesa" ? "M-Pesa" : "Card" },
-                    { label: "Auth", value: googlePrefill ? "Google + onboarding" : "Email + password" },
-                  ].map((item) => (
-                    <div
-                      key={item.label}
-                      className="rounded-3xl border border-border bg-card/85 p-4"
-                    >
-                      <p className="text-xs font-medium uppercase tracking-[0.22em] text-foreground/40">{item.label}</p>
-                      <p className="mt-2 text-sm font-medium text-foreground">{item.value}</p>
+                  {!googlePrefill ? (
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <AuthField
+                        label="Password"
+                        icon={<IconLock size={18} stroke={1.8} />}
+                        inputProps={{
+                          type: "password",
+                          placeholder: "Minimum 8 characters",
+                          value: formData.password,
+                          onChange: (event) => updateField("password", event.target.value),
+                        }}
+                      />
+                      <AuthField
+                        label="Confirm Password"
+                        icon={<IconLock size={18} stroke={1.8} />}
+                        inputProps={{
+                          type: "password",
+                          placeholder: "Repeat your password",
+                          value: formData.confirmPassword,
+                          onChange: (event) => updateField("confirmPassword", event.target.value),
+                        }}
+                      />
                     </div>
-                  ))}
+                  ) : null}
                 </div>
+              ) : null}
 
-                <div className="rounded-3xl border border-border bg-card/85 p-5">
-                  <p className="text-xs font-medium uppercase tracking-[0.22em] text-foreground/40">Payment Gateway Details</p>
+              {/* Step 2 – Installation */}
+              {step === 2 ? (
+                <div className="space-y-5">
+                  <AuthField
+                    label="Installation Address"
+                    icon={<IconMapPin size={18} stroke={1.8} />}
+                    inputProps={{
+                      type: "text",
+                      placeholder: "Nairobi, Westlands, Waiyaki Way...",
+                      value: formData.location,
+                      onChange: (event) => updateField("location", event.target.value),
+                    }}
+                  />
+
+                  <label className="block">
+                    <span className="mb-2 block text-sm font-medium tracking-light text-foreground/80">
+                      Special Instructions
+                    </span>
+                    <textarea
+                      value={formData.installationNotes}
+                      onChange={(event) => updateField("installationNotes", event.target.value)}
+                      placeholder="Anything your installation team should know before arriving?"
+                      className={cn(
+                        "min-h-36 w-full rounded-3xl border px-4 py-4 text-sm font-medium shadow-sm outline-none transition-all focus:ring-4",
+                        "border-border bg-background text-foreground placeholder:text-foreground/40",
+                        "focus:border-primary focus:ring-primary/15"
+                      )}
+                    />
+                  </label>
+                </div>
+              ) : null}
+
+              {/* Step 3 – Plan */}
+              {step === 3 ? (
+                <div className="space-y-8">
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {PACKAGE_PLANS.map((pkg) => {
+                      const active = formData.package === pkg.id;
+
+                      return (
+                        <button
+                          key={pkg.id}
+                          type="button"
+                          onClick={() => updateField("package", pkg.id)}
+                          className={cn(
+                            "cursor-pointer rounded-[28px] border p-5 text-left transition-all",
+                            active
+                              ? "border-primary/60 bg-primary/10 text-foreground shadow-[0_18px_40px_var(--color-primary)]"
+                              : "border-border bg-card/90 text-foreground/80 hover:border-primary/40 hover:bg-primary/5"
+                          )}
+                        >
+                          <p className="text-sm font-medium uppercase tracking-[0.22em] text-primary">
+                            {pkg.name}
+                          </p>
+                          <p className="mt-4 text-3xl font-medium tracking-light">
+                            {pkg.price}
+                            <span className="ml-1 text-sm font-medium text-foreground/50">/{pkg.cycle}</span>
+                          </p>
+                          <div className="mt-4 space-y-2 text-sm leading-6 text-foreground/70">
+                            <p>Both PPPoE &amp; Hotspot</p>
+                            <p>{pkg.customers}</p>
+                            <p>Hotspot Mpesa StK Push</p>
+                            <p>PPPoE Mpesa StK Push</p>
+                            <p>Multiple Payments Gateways</p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : null}
+
+              {/* Step 4 – Payment */}
+              {step === 4 ? (
+                <div className="space-y-8">
+                  <div>
+                    <p className="text-xs font-medium uppercase tracking-[0.28em] text-foreground/40">Payment Method</p>
+                    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                      <PaymentTab
+                        active={formData.paymentMethod === "mpesa"}
+                        onClick={() => updateField("paymentMethod", "mpesa")}
+                        icon={<IconPhone size={18} stroke={1.8} />}
+                        label="M-Pesa Gateway"
+                      />
+                      <PaymentTab
+                        active={formData.paymentMethod === "card"}
+                        onClick={() => updateField("paymentMethod", "card")}
+                        icon={<IconCreditCard size={18} stroke={1.8} />}
+                        label="Card Gateway"
+                      />
+                    </div>
+                  </div>
+
                   {formData.paymentMethod === "mpesa" ? (
-                    <div className="mt-3 space-y-2 text-sm font-medium text-foreground">
-                      <p>Phone: {formData.mpesaPhone || "-"}</p>
-                      <p>Reference: {formData.mpesaReference || "-"}</p>
-                      <p>Account Name: {formData.mpesaAccountName || "-"}</p>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <AuthField
+                        label="M-Pesa Phone"
+                        icon={<IconPhone size={18} stroke={1.8} />}
+                        inputProps={{
+                          type: "tel",
+                          placeholder: "+254 7xx xxx xxx",
+                          value: formData.mpesaPhone,
+                          onChange: (event) => updateField("mpesaPhone", event.target.value),
+                        }}
+                      />
+                      <AuthField
+                        label="Payment Reference"
+                        icon={<IconCreditCard size={18} stroke={1.8} />}
+                        inputProps={{
+                          type: "text",
+                          placeholder: "Customer account reference",
+                          value: formData.mpesaReference,
+                          onChange: (event) => updateField("mpesaReference", event.target.value),
+                        }}
+                      />
+                      <div className="sm:col-span-2">
+                        <AuthField
+                          label="Account Name"
+                          icon={<IconUser size={18} stroke={1.8} />}
+                          inputProps={{
+                            type: "text",
+                            placeholder: "Name for M-Pesa confirmations",
+                            value: formData.mpesaAccountName,
+                            onChange: (event) => updateField("mpesaAccountName", event.target.value),
+                          }}
+                        />
+                      </div>
                     </div>
                   ) : (
-                    <div className="mt-3 space-y-2 text-sm font-medium text-foreground">
-                      <p>Card Holder: {formData.cardHolderName || "-"}</p>
-                      <p>Billing Email: {formData.billingEmail || "-"}</p>
-                      <p>
-                        Card: {detectCardBrand(formData.cardNumber.replace(/\D/g, ""))} ending{" "}
-                        {formData.cardNumber.replace(/\D/g, "").slice(-4) || "----"}
-                      </p>
-                      <p>Expiry: {formData.cardExpiry || "-"}</p>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <AuthField
+                        label="Card Holder Name"
+                        icon={<IconUser size={18} stroke={1.8} />}
+                        inputProps={{
+                          type: "text",
+                          placeholder: "Full name on the card",
+                          value: formData.cardHolderName,
+                          onChange: (event) => updateField("cardHolderName", event.target.value),
+                        }}
+                      />
+                      <AuthField
+                        label="Billing Email"
+                        icon={<IconMail size={18} stroke={1.8} />}
+                        inputProps={{
+                          type: "email",
+                          placeholder: "billing@futurebilling.app",
+                          value: formData.billingEmail,
+                          onChange: (event) => updateField("billingEmail", event.target.value),
+                        }}
+                      />
+                      <div className="sm:col-span-2">
+                        <AuthField
+                          label="Card Number"
+                          icon={<IconCreditCard size={18} stroke={1.8} />}
+                          inputProps={{
+                            type: "text",
+                            placeholder: "4242 4242 4242 4242",
+                            value: formData.cardNumber,
+                            onChange: (event) => updateField("cardNumber", event.target.value),
+                          }}
+                        />
+                      </div>
+                      <AuthField
+                        label="Expiry"
+                        icon={<IconCreditCard size={18} stroke={1.8} />}
+                        inputProps={{
+                          type: "text",
+                          placeholder: "MM/YY",
+                          value: formData.cardExpiry,
+                          onChange: (event) => updateField("cardExpiry", event.target.value),
+                        }}
+                      />
+                      <AuthField
+                        label="CVC"
+                        icon={<IconLock size={18} stroke={1.8} />}
+                        inputProps={{
+                          type: "password",
+                          placeholder: "123",
+                          value: formData.cardCvc,
+                          onChange: (event) => updateField("cardCvc", event.target.value),
+                        }}
+                      />
                     </div>
                   )}
                 </div>
-              </div>
-            ) : null}
+              ) : null}
 
-            <div className="flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-              {step > 1 ? (
+              {/* Step 5 – Review & Launch */}
+              {step === 5 ? (
+                <div className="space-y-6">
+                  <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-primary/15 text-primary">
+                    <IconCheck size={38} stroke={3} />
+                  </div>
+                  <div className="text-center">
+                    <h3 className="text-2xl font-medium tracking-light text-foreground">Everything looks ready</h3>
+                    <p className="mt-3 text-sm leading-6 text-foreground/70">
+                      Review your setup details below, then complete onboarding to activate your account.
+                    </p>
+                  </div>
+
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {[
+                      { label: "Username", value: formData.username },
+                      { label: "Email", value: formData.email },
+                      { label: "Installation", value: formData.location },
+                      { label: "Plan", value: `${selectedPlan.name} · ${selectedPlan.price} / ${selectedPlan.cycle}` },
+                      { label: "Payment", value: formData.paymentMethod === "mpesa" ? "M-Pesa" : "Card" },
+                      { label: "Auth", value: googlePrefill ? "Google + onboarding" : "Email + password" },
+                    ].map((item) => (
+                      <div
+                        key={item.label}
+                        className="rounded-3xl border border-border bg-card/85 p-4"
+                      >
+                        <p className="text-xs font-medium uppercase tracking-[0.22em] text-foreground/40">{item.label}</p>
+                        <p className="mt-2 text-sm font-medium text-foreground">{item.value}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="rounded-3xl border border-border bg-card/85 p-5">
+                    <p className="text-xs font-medium uppercase tracking-[0.22em] text-foreground/40">Payment Gateway Details</p>
+                    {formData.paymentMethod === "mpesa" ? (
+                      <div className="mt-3 space-y-2 text-sm font-medium text-foreground">
+                        <p>Phone: {formData.mpesaPhone || "-"}</p>
+                        <p>Reference: {formData.mpesaReference || "-"}</p>
+                        <p>Account Name: {formData.mpesaAccountName || "-"}</p>
+                      </div>
+                    ) : (
+                      <div className="mt-3 space-y-2 text-sm font-medium text-foreground">
+                        <p>Card Holder: {formData.cardHolderName || "-"}</p>
+                        <p>Billing Email: {formData.billingEmail || "-"}</p>
+                        <p>
+                          Card: {detectCardBrand(formData.cardNumber.replace(/\D/g, ""))} ending{" "}
+                          {formData.cardNumber.replace(/\D/g, "").slice(-4) || "----"}
+                        </p>
+                        <p>Expiry: {formData.cardExpiry || "-"}</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ) : null}
+
+              {/* Navigation Buttons */}
+              <div className="flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+                {step > 1 ? (
+                  <button
+                    type="button"
+                    onClick={prevStep}
+                    className={cn(
+                      "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border px-5 py-3 text-[15px] font-medium transition-all",
+                      "border-border bg-background hover:border-primary/50 hover:bg-primary/5 text-foreground/80 hover:text-foreground"
+                    )}
+                  >
+                    <IconChevronLeft size={18} />
+                    Previous
+                  </button>
+                ) : (
+                  <div />
+                )}
+
                 <button
-                  type="button"
-                  onClick={prevStep}
+                  type="submit"
+                  disabled={isLoading}
                   className={cn(
-                    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border px-5 py-3 text-sm font-medium transition-all",
-                    "border-border bg-background hover:border-primary/50 hover:bg-primary/5 text-foreground/80 hover:text-foreground"
+                    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-[15px] font-medium tracking-wide transition-all",
+                    "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70"
                   )}
                 >
-                  <IconChevronLeft size={18} />
-                  Previous
+                  {isLoading ? "Saving..." : step === 5 ? "Complete Setup" : "Continue"}
+                  <IconArrowRight size={18} />
                 </button>
-              ) : (
-                <div />
-              )}
+              </div>
+            </form>
 
-              <button
-                type="submit"
-                disabled={isLoading}
+            <div className="mt-8 border-t border-border pt-6 text-center">
+              <p className="text-xs font-medium uppercase tracking-[0.28em] text-foreground/40">Already have an account?</p>
+              <Link
+                href="/login"
                 className={cn(
-                  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-medium tracking-wide transition-all",
-                  "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:-translate-y-0.5 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70"
+                  "mt-4 inline-flex cursor-pointer items-center justify-center rounded-2xl border px-6 py-3 text-[15px] font-medium transition-all",
+                  "border-border text-foreground/80 hover:text-foreground hover:border-primary/50 hover:bg-primary/5 shadow-sm"
                 )}
               >
-                {isLoading ? "Saving..." : step === 5 ? "Complete Setup" : "Continue"}
-                <IconArrowRight size={18} />
-              </button>
+                Back to Login
+              </Link>
             </div>
-          </form>
-
-          <div className="mt-8 border-t border-border pt-6 text-center">
-            <p className="text-xs font-medium uppercase tracking-[0.28em] text-foreground/40">Already have an account?</p>
-            <Link
-              href="/login"
-              className={cn(
-                "mt-4 inline-flex cursor-pointer items-center justify-center rounded-2xl border px-6 py-3 text-sm font-medium transition-all",
-                "border-border text-foreground/80 hover:text-foreground hover:border-primary/50 hover:bg-primary/5"
-              )}
-            >
-              Back to Login
-            </Link>
           </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 }
@@ -692,17 +727,16 @@ function AuthField({
   icon: React.ReactNode;
   inputProps: React.InputHTMLAttributes<HTMLInputElement>;
 }) {
-    
   return (
     <label className="block">
-      <span className={cn("mb-2 block text-sm font-medium tracking-light text-foreground/85")}>{label}</span>
+      <span className="mb-2 block text-sm font-medium tracking-light text-foreground/85">{label}</span>
       <div
         className={cn(
           "group flex items-center rounded-3xl border shadow-sm transition-all focus-within:ring-4",
           "border-border bg-background focus-within:border-primary focus-within:ring-primary/15"
         )}
       >
-        <div className={cn("pl-4 transition-colors text-foreground/40 group-focus-within:text-primary")}>
+        <div className="pl-4 transition-colors text-foreground/40 group-focus-within:text-primary">
           {icon}
         </div>
         <input
@@ -728,16 +762,15 @@ function PaymentTab({
   icon: React.ReactNode;
   label: string;
 }) {
-    
   return (
     <button
       type="button"
       onClick={onClick}
       className={cn(
-        "inline-flex cursor-pointer items-center justify-center gap-3 rounded-3xl border px-5 py-4 text-sm font-medium tracking-wide transition-all",
+        "inline-flex cursor-pointer items-center justify-center gap-3 rounded-3xl border px-5 py-4 text-[15px] font-medium tracking-wide transition-all",
         active
-            ? "border-primary bg-primary/10 text-foreground"
-            : "border-border bg-background text-foreground/60 hover:border-primary/40 hover:bg-primary/5"
+          ? "border-primary bg-primary/10 text-foreground"
+          : "border-border bg-background text-foreground/60 hover:border-primary/40 hover:bg-primary/5"
       )}
     >
       {icon}

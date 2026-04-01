@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { Suspense } from "react";
 import { Sidebar } from "./Sidebar";
 import { MobileNav } from "./MobileNav";
 import { Customizer } from "./Customizer";
@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { useCustomizer } from "./CustomizerContext";
 import TopBar from "./TopBar";
 import { FloatingSupportChat } from "@/components/ui/FloatingSupportChat";
+import { usePathname } from "next/navigation";
 
 export default function DashboardLayout({
   children,
@@ -17,6 +18,8 @@ export default function DashboardLayout({
   user?: any;
 }) {
   const { layoutTheme, contentWidth, navbarType } = useCustomizer();
+  const pathname = usePathname();
+  const isAdminRoute = pathname?.startsWith("/dashboard/admin");
 
   return (
     <div className={cn(
@@ -24,7 +27,9 @@ export default function DashboardLayout({
       layoutTheme === "bordered" && "p-2 sm:p-4 gap-2 sm:gap-4"
     )}>
       {/* Desktop Sidebar */}
-      <Sidebar user={user} />
+      <Suspense fallback={<div className="w-20 lg:w-64 bg-sidebar border-r h-screen" />}>
+        <Sidebar user={user} />
+      </Suspense>
 
       <div className={cn(
         "flex-1 flex flex-col min-w-0 transition-all duration-300",
@@ -58,12 +63,14 @@ export default function DashboardLayout({
       </div>
 
       {/* Mobile Bottom Navigation */}
-      <MobileNav />
+      <Suspense fallback={null}>
+        <MobileNav />
+      </Suspense>
 
       {/* Template Customizer (Floating Button + Drawer) */}
       <Customizer />
 
-      <FloatingSupportChat />
+      {!isAdminRoute && <FloatingSupportChat />}
     </div>
   );
 }

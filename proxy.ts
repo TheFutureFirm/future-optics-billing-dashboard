@@ -22,11 +22,32 @@ export function proxy(request: NextRequest) {
       // Redirect to login if unauthenticated
       return NextResponse.redirect(new URL('/login', request.url));
     }
+
+    // Admin route guard
+    if (pathname.startsWith('/dashboard/admin')) {
+      try {
+        const parsedSession = JSON.parse(decodeURIComponent(session));
+        if (parsedSession.role !== 'superadmin') {
+          return NextResponse.redirect(new URL('/dashboard', request.url));
+        }
+      } catch {
+        // If session parsing fails, fallback to login
+        return NextResponse.redirect(new URL('/login', request.url));
+      }
+    }
   }
 
   // If trying to access login page while authenticated, redirect to dashboard
   if (pathname === '/login' || pathname === '/') {
     if (session) {
+      try {
+        const parsedSession = JSON.parse(decodeURIComponent(session));
+        if (parsedSession.role === 'superadmin') {
+          return NextResponse.redirect(new URL('/dashboard/admin', request.url));
+        }
+      } catch {
+        // Fallback to regular dashboard if parsing fails but session exists
+      }
       return NextResponse.redirect(new URL('/dashboard', request.url));
     }
   }

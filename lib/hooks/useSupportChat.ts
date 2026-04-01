@@ -105,6 +105,21 @@ export function useSendSupportMessage(threadId?: string | null) {
   });
 }
 
+export function useResolveSupportThread() {
+  const queryClient = useQueryClient();
+
+  return useMutation<{ id: string; status: string }, Error, { threadId: string; status?: "resolved" | "open" }>({
+    mutationFn: ({ threadId, status = "resolved" }) =>
+      supportFetch(`/api/v1/support/${threadId}`, {
+        method: "PATCH",
+        body: JSON.stringify({ status }),
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["support"] });
+    },
+  });
+}
+
 export function useUploadSupportAttachments(threadId?: string | null) {
   return useMutation<ChatAttachment[], Error, { threadId?: string; files: File[] }>({
     mutationFn: async ({ threadId: overrideThreadId, files }) => {

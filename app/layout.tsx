@@ -1,3 +1,4 @@
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -44,7 +45,9 @@ export default function RootLayout({
         >
           <QueryProvider>
             <CustomizerProvider>
-              {children}
+              <Suspense fallback={null}>
+                {children}
+              </Suspense>
               <Toaster />
             </CustomizerProvider>
           </QueryProvider>

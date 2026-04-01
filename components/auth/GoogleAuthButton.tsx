@@ -133,7 +133,12 @@ export function GoogleAuthButton({
       },
     });
 
-    client.requestCode();
+    try {
+      client.requestCode();
+    } catch (err) {
+      console.error("Failed to open Google login popup:", err);
+      onError?.("Failed to open login popup. Please disable your popup blocker or use http://localhost:3000 instead of a network IP.");
+    }
   };
 
   return (

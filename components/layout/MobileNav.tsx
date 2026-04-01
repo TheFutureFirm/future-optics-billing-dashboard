@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   IconLayoutDashboard,
   IconUsers,
@@ -20,19 +20,23 @@ import {
   IconLogout,
   IconCircleFilled,
   IconHeadset,
+  IconTicket,
+  IconShieldLock,
+  IconArrowLeft,
 } from "@tabler/icons-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useCurrentUser } from "@/lib/hooks/useApi";
 
-// Fully synced with Sidebar.tsx structure
 interface NavItem {
   title: string;
   url?: string;
   icon: any;
   children?: { title: string; url: string }[];
+  type?: "heading" | "link";
 }
 
-const navItems: NavItem[] = [
+const companyNavItems: NavItem[] = [
   { title: "Dashboard", url: "/dashboard", icon: IconLayoutDashboard },
   {
     title: "CRM",
@@ -107,21 +111,56 @@ const navItems: NavItem[] = [
   },
 ];
 
+const adminNavItems: NavItem[] = [
+  { title: "Dashboard", url: "/dashboard/admin", icon: IconLayoutDashboard },
+  { title: "MANAGEMENT", icon: IconLayoutDashboard, type: "heading" },
+  { title: "Companies", url: "/dashboard/admin/companies", icon: IconWorld },
+  { title: "Plans", url: "/dashboard/admin/plans", icon: IconPackage },
+  { title: "Orders", url: "/dashboard/admin/orders", icon: IconTicket },
+  { title: "Support Tickets", url: "/dashboard/admin/support-tickets", icon: IconHeadset },
+  { title: "SYSTEM SETUP", icon: IconSettings, type: "heading" },
+  { title: "Permissions", url: "/dashboard/admin/permissions", icon: IconShieldLock },
+  { title: "Referral Program", url: "/dashboard/admin/referral", icon: IconUsers },
+  { title: "Coupons", url: "/dashboard/admin/coupons", icon: IconTicket },
+  {
+    title: "Settings",
+    icon: IconSettings,
+    children: [
+      { title: "Brand Settings", url: "/dashboard/admin/settings?tab=brand" },
+      { title: "Email Settings", url: "/dashboard/admin/settings?tab=email" },
+      { title: "Payment Settings", url: "/dashboard/admin/settings?tab=payment" },
+      { title: "Pusher Settings", url: "/dashboard/admin/settings?tab=pusher" },
+      { title: "ReCaptcha Settings", url: "/dashboard/admin/settings?tab=recaptcha" },
+      { title: "Cookie Settings", url: "/dashboard/admin/settings?tab=cookie" },
+      { title: "Cache Settings", url: "/dashboard/admin/settings?tab=cache" },
+    ]
+  },
+];
+
 export function MobileNav() {
   const pathname = usePathname();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const proxyCompany = searchParams?.get("proxyCompany");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
+  const { data: currentUser } = useCurrentUser();
+
+  const isSuperAdmin = currentUser?.role === "superadmin";
+  const isAdmin = isSuperAdmin && !proxyCompany;
+  const navItems = isAdmin ? adminNavItems : companyNavItems;
+
+  // Preserve proxyCompany param in all nav links when in proxy mode
+  const proxyUrl = (url: string) => {
+    if (!proxyCompany) return url;
+    const separator = url.includes("?") ? "&" : "?";
+    return `${url}${separator}proxyCompany=${encodeURIComponent(proxyCompany)}`;
+  };
 
   const handleLogout = async () => {
     try {
-      const response = await fetch("/api/auth/logout", {
-        method: "POST",
-      });
-
-      if (response.ok) {
-        router.push("/login");
-      }
+      const response = await fetch("/api/auth/logout", { method: "POST" });
+      if (response.ok) router.push("/login");
     } catch (error) {
       console.error("Logout failed:", error);
     }
@@ -131,15 +170,11 @@ export function MobileNav() {
     e.preventDefault();
     e.stopPropagation();
     setExpandedItems((prev) =>
-      prev.includes(title)
-        ? prev.filter((item) => item !== title)
-        : [...prev, title]
+      prev.includes(title) ? prev.filter((item) => item !== title) : [...prev, title]
     );
   };
 
-  // Top level visible floating bar in mobile (Quick Access)
-  // We'll extract only the first 4 root or parent items to show in the pill.
-  const quickAccessItems = navItems.slice(0, 4);
+  const quickAccessItems = navItems.filter((i) => i.type !== "heading").slice(0, 4);
 
   return (
     <>
@@ -150,15 +185,13 @@ export function MobileNav() {
               const isActive =
                 pathname === item.url ||
                 item.children?.some((child) => pathname === child.url);
-              
-              // Only allow top level clicking on the quickbar if it has no children.
-              // If it has children, we'll open the mobile menu entirely so they can pick a child.
+
               const handleClick = (e: any) => {
                 if (item.children && item.children.length > 0) {
                   e.preventDefault();
                   setIsMenuOpen(true);
-                  if(!expandedItems.includes(item.title)) {
-                    setExpandedItems(prev => [...prev, item.title]);
+                  if (!expandedItems.includes(item.title)) {
+                    setExpandedItems((prev) => [...prev, item.title]);
                   }
                 } else {
                   setIsMenuOpen(false);
@@ -168,7 +201,7 @@ export function MobileNav() {
               return (
                 <li key={item.title}>
                   <Link
-                    href={item.url || "#"}
+                    href={proxyUrl(item.url || "#")}
                     onClick={handleClick}
                     className={cn(
                       "flex items-center justify-center p-2.5 rounded-xl transition-all duration-300",
@@ -193,11 +226,7 @@ export function MobileNav() {
                     : "text-foreground/40 hover:text-foreground/60",
                 )}
               >
-                {isMenuOpen ? (
-                  <IconX size={22} />
-                ) : (
-                  <IconMenu2 size={22} />
-                )}
+                {isMenuOpen ? <IconX size={22} /> : <IconMenu2 size={22} />}
               </button>
             </li>
           </ul>
@@ -217,99 +246,126 @@ export function MobileNav() {
                 <IconCircleFilled className="text-white" size={24} />
               </div>
               <h2 className="text-2xl font-medium text-foreground tracking-wide">
-                THE FUTURE
+                {proxyCompany || "THE FUTURE"}
               </h2>
-              <p className="text-foreground/40 text-[12px] uppercase tracking-widest mt-1">Billing & Management</p>
+              <p className="text-foreground/40 text-[12px] uppercase tracking-widest mt-1">
+                {proxyCompany ? "Company Workspace" : "Billing & Management"}
+              </p>
             </div>
 
             <div className="space-y-2">
               <h3 className="text-[12px] font-medium text-foreground/20 uppercase tracking-[0.2em] mb-4 px-2">
                 NAVIGATION
               </h3>
-              
-              {navItems.map((item) => {
-                  const isActive = pathname === item.url || item.children?.some(c => pathname === c.url);
-                  const isExpanded = expandedItems.includes(item.title);
-                  const hasChildren = item.children && item.children.length > 0;
 
+              {navItems.map((item, idx) => {
+                if (item.type === "heading") {
                   return (
-                    <div key={item.title} className="flex flex-col">
-                      <div className="flex items-center gap-2">
-                         <Link
-                          href={item.url || "#"}
-                          onClick={(e) => {
-                            if (hasChildren) {
-                              toggleExpand(item.title, e as any);
-                            } else {
-                              setIsMenuOpen(false);
-                            }
-                          }}
-                          className={cn(
-                            "flex-1 flex items-center gap-4 p-3.5 rounded-2xl transition-all border",
-                             isActive
-                              ? "bg-primary/10 border-primary/20 text-primary"
-                              : "hover:bg-card border-transparent hover:border-border text-foreground/70"
-                          )}
-                        >
-                          <div className={cn(
-                            "h-9 w-9 rounded-xl flex items-center justify-center transition-colors shadow-sm",
-                            isActive ? "bg-primary text-white shadow-primary/30" : "bg-card border border-white/5 text-foreground/50"
-                          )}>
-                            <item.icon size={20} />
-                          </div>
-                          <span className="font-medium text-[15px]">
-                            {item.title}
-                          </span>
-                        </Link>
-                        
-                        {hasChildren && (
-                          <button 
-                            onClick={(e) => toggleExpand(item.title, e)}
-                            className={cn(
-                              "p-3.5 rounded-2xl border border-transparent transition-all",
-                              isExpanded ? "bg-card border-border text-primary" : "text-foreground/40 hover:bg-card hover:border-border"
-                            )}
-                          >
-                             {isExpanded ? <IconChevronUp size={20} /> : <IconChevronDown size={20} />}
-                          </button>
-                        )}
-                      </div>
-
-                      <AnimatePresence>
-                        {hasChildren && isExpanded && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            className="overflow-hidden"
-                          >
-                            <div className="pl-14 pr-4 pb-3 mt-2 space-y-1.5 border-l ml-6 border-border/50">
-                              {item.children?.map(child => (
-                                <Link
-                                  key={child.url}
-                                  href={child.url}
-                                  onClick={() => setIsMenuOpen(false)}
-                                  className={cn(
-                                    "block p-2.5 rounded-xl text-[14px] font-normal transition-colors",
-                                    pathname === child.url 
-                                      ? "text-primary font-medium"
-                                      : "text-foreground/60 hover:text-primary hover:bg-primary/5"
-                                  )}
-                                >
-                                  {child.title}
-                                </Link>
-                              ))}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                    <div key={`heading-${idx}`} className="pt-6 pb-2 px-3 text-[12px] font-medium text-foreground/40 uppercase tracking-[0.2em] mt-2">
+                      {item.title}
                     </div>
                   );
-                })}
+                }
+
+                const isActive = pathname === item.url || item.children?.some((c) => pathname === c.url);
+                const isExpanded = expandedItems.includes(item.title);
+                const hasChildren = item.children && item.children.length > 0;
+
+                return (
+                  <div key={item.title} className="flex flex-col">
+                    <div className="flex items-center gap-2">
+                      <Link
+                        href={proxyUrl(item.url || "#")}
+                        onClick={(e) => {
+                          if (hasChildren) {
+                            toggleExpand(item.title, e as any);
+                          } else {
+                            setIsMenuOpen(false);
+                          }
+                        }}
+                        className={cn(
+                          "flex-1 flex items-center gap-4 p-3.5 rounded-2xl transition-all border",
+                          isActive
+                            ? "bg-primary/10 border-primary/20 text-primary"
+                            : "hover:bg-card border-transparent hover:border-border text-foreground/70"
+                        )}
+                      >
+                        <div className={cn(
+                          "h-9 w-9 rounded-xl flex items-center justify-center transition-colors shadow-sm",
+                          isActive ? "bg-primary text-white shadow-primary/30" : "bg-card border border-white/5 text-foreground/50"
+                        )}>
+                          <item.icon size={20} />
+                        </div>
+                        <span className="font-medium text-[15px]">
+                          {item.title}
+                        </span>
+                      </Link>
+
+                      {hasChildren && (
+                        <button
+                          onClick={(e) => toggleExpand(item.title, e)}
+                          className={cn(
+                            "p-3.5 rounded-2xl border border-transparent transition-all",
+                            isExpanded ? "bg-card border-border text-primary" : "text-foreground/40 hover:bg-card hover:border-border"
+                          )}
+                        >
+                          {isExpanded ? <IconChevronUp size={20} /> : <IconChevronDown size={20} />}
+                        </button>
+                      )}
+                    </div>
+
+                    <AnimatePresence>
+                      {hasChildren && isExpanded && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          className="overflow-hidden"
+                        >
+                          <div className="pl-14 pr-4 pb-3 mt-2 space-y-1.5 border-l ml-6 border-border/50">
+                            {item.children?.map((child) => (
+                              <Link
+                                key={child.url}
+                                href={proxyUrl(child.url)}
+                                onClick={() => setIsMenuOpen(false)}
+                                className={cn(
+                                  "block p-2.5 rounded-xl text-[14px] font-normal transition-colors",
+                                  pathname === child.url
+                                    ? "text-primary font-medium"
+                                    : "text-foreground/60 hover:text-primary hover:bg-primary/5"
+                                )}
+                              >
+                                {child.title}
+                              </Link>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+
+              {/* Exit Company Session (proxy mode only) */}
+              {proxyCompany && (
+                <Link
+                  href="/dashboard/admin/companies"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="w-full flex items-center gap-4 p-3.5 rounded-2xl hover:bg-amber-500/10 transition-all mt-4 text-amber-500 group border border-transparent hover:border-amber-500/20"
+                >
+                  <div className="h-9 w-9 rounded-xl border border-amber-500/20 bg-amber-500/10 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition-all text-amber-500 shadow-sm">
+                    <IconArrowLeft size={20} />
+                  </div>
+                  <div>
+                    <span className="font-medium text-[15px] block">Exit Company</span>
+                    <span className="text-[11px] text-foreground/40 tracking-wide">Return to Super Admin</span>
+                  </div>
+                </Link>
+              )}
 
               <button
                 onClick={handleLogout}
-                className="w-full flex items-center gap-4 p-3.5 rounded-2xl hover:bg-red-500/10 transition-all mt-6 text-red-500 group border border-transparent hover:border-red-500/20"
+                className="w-full flex items-center gap-4 p-3.5 rounded-2xl hover:bg-red-500/10 transition-all mt-3 text-red-500 group border border-transparent hover:border-red-500/20"
               >
                 <div className="h-9 w-9 rounded-xl border border-red-500/20 bg-red-500/10 flex items-center justify-center group-hover:bg-red-500 group-hover:text-white transition-all text-red-500 shadow-sm">
                   <IconLogout size={20} />

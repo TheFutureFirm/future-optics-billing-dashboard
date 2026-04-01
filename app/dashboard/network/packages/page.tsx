@@ -5,7 +5,7 @@ import DashboardLayout from "@/components/layout/DashboardLayout";
 import { DashboardHeader } from "@/components/ui/DashboardHeader";
 import { SearchFilterBar } from "@/components/ui/SearchFilterBar";
 import { Button } from "@/components/ui/button";
-import { IconRefresh } from "@tabler/icons-react";
+import { IconPackage, IconRefresh } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import { usePackages } from "@/lib/hooks/useApi";
 
@@ -57,44 +57,59 @@ export default function PackagesPage() {
           }
         />
 
-        <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl overflow-hidden shadow-default">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[900px]">
-              <thead>
-                <tr className="bg-white/5 border-b border-white/10 dark:border-white/5">
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">Name</th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">Bandwidth</th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">Price</th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">Validity</th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">Type</th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/5">
-                {isLoading ? (
-                  <tr>
-                    <td colSpan={6} className="px-6 py-10 text-center text-foreground/50 text-sm">Loading packages from the API...</td>
-                  </tr>
-                ) : currentData.length > 0 ? (
-                  currentData.map((item) => (
-                    <tr key={item.id} className="group hover:bg-primary/5 transition-all duration-300">
-                      <td className="px-6 py-4 text-[13px] md:text-[14px] font-medium text-foreground/80">{item.name}</td>
-                      <td className="px-6 py-4 text-[13px] md:text-[14px] font-mono text-foreground/70">{item.bandwidth}</td>
-                      <td className="px-6 py-4 text-[13px] md:text-[14px] font-mono text-foreground/90">{item.price}</td>
-                      <td className="px-6 py-4 text-[13px] md:text-[14px] font-mono text-foreground/70">{item.validity}</td>
-                      <td className="px-6 py-4"><span className="inline-flex items-center justify-center px-2 py-0.5 rounded text-[11px] font-medium border bg-cyan-500/10 text-cyan-500 border-cyan-500/20">{item.type}</span></td>
-                      <td className="px-6 py-4"><span className={cn("inline-flex items-center justify-center px-2 py-0.5 rounded text-[11px] font-medium border", "bg-green-500/10 text-green-500 border-green-500/20")}>{item.status}</span></td>
-                    </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td colSpan={6} className="px-6 py-10 text-center text-foreground/50 text-sm">No packages were returned by the API for this filter.</td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
+        {isLoading ? (
+          <div className="flex items-center justify-center py-20">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
           </div>
-        </div>
+        ) : currentData.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {currentData.map((item) => (
+              <div 
+                key={item.id} 
+                className="group relative overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] hover:-translate-y-1 hover:border-primary/40"
+              >
+                <div className="absolute inset-0 bg-linear-to-br from-primary/10 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                
+                <div className="relative z-10 flex h-full flex-col">
+                  <div className="flex items-start justify-between">
+                    <span className="inline-flex items-center justify-center rounded-lg border border-primary/20 bg-primary/10 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-primary backdrop-blur-md">
+                      {item.type}
+                    </span>
+                    <span 
+                      className={cn(
+                        "inline-flex h-2.5 w-2.5 rounded-full ring-4 shadow-sm", 
+                        item.status === "Active" ? "bg-green-500 ring-green-500/20" : "bg-gray-500 ring-gray-500/20"
+                      )} 
+                      title={item.status}
+                    />
+                  </div>
+                  
+                  <div className="mt-6 mb-4">
+                    <h3 className="text-xl font-semibold tracking-tight text-foreground truncate">{item.name}</h3>
+                    <p className="mt-1 text-sm font-medium text-foreground/50 flex align-center gap-1.5 opacity-80">
+                      <span className="inline-block w-3 h-3 rounded-full border-2 border-primary/40 mt-[3px]" />
+                      Bandwidth: {item.bandwidth}
+                    </p>
+                  </div>
+                  
+                  <div className="mt-auto pt-5 border-t border-border/60">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-2xl font-medium tracking-tight text-foreground whitespace-nowrap">{item.price}</span>
+                    </div>
+                    <span className="text-[11px] font-medium uppercase tracking-[0.15em] text-foreground/40 mt-1 block">
+                      / {item.validity}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center py-20 rounded-3xl border border-dashed border-border/60 bg-card/40">
+            <IconPackage size={48} stroke={1.5} className="text-foreground/20 mb-4" />
+            <p className="text-sm font-medium text-foreground/50">No packages match your search filter.</p>
+          </div>
+        )}
       </div>
     </DashboardLayout>
   );

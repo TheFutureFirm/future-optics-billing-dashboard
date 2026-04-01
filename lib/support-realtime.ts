@@ -4,6 +4,7 @@ export type SupportEventType =
   | "ready"
   | "ping"
   | "thread.created"
+  | "thread.updated"
   | "message.created"
   | "presence.updated"
   | "typing.updated";
