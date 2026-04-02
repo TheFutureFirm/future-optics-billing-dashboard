@@ -71,7 +71,7 @@ const newReturn = `  return (
                           {isComplete ? <IconCheck size={18} stroke={3} /> : <div className="[&>svg]:stroke-[2.5px] [&>svg]:w-[1.2rem]">{item.icon}</div>}
                         </div>
                         <div className="hidden min-w-0 xl:block">
-                          <p className={cn("text-[11px] font-medium uppercase tracking-[0.22em]", isActive || isComplete ? "text-foreground" : "text-foreground/40")}>{item.label}</p>
+                          <p className={cn("text-[11px] font-medium uppercase tracking-wide", isActive || isComplete ? "text-foreground" : "text-foreground/40")}>{item.label}</p>
                         </div>
                       </div>
                       {index < steps.length - 1 ? (

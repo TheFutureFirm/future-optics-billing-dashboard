@@ -28,10 +28,16 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useCurrentUser } from "@/lib/hooks/useApi";
 
+type NavIcon = React.ComponentType<{
+  size?: number;
+  className?: string;
+  stroke?: number;
+}>;
+
 interface NavItem {
   title: string;
   url?: string;
-  icon: any;
+  icon: NavIcon;
   children?: { title: string; url: string }[];
   type?: "heading" | "link";
 }
@@ -52,9 +58,7 @@ const companyNavItems: NavItem[] = [
   {
     title: "Messages",
     icon: IconMessages,
-    children: [
-      { title: "Bulk SMS", url: "/dashboard/messages/bulk-sms" },
-    ],
+    children: [{ title: "Bulk SMS", url: "/dashboard/messages/bulk-sms" }],
   },
   {
     title: "Finance",
@@ -83,11 +87,26 @@ const companyNavItems: NavItem[] = [
     title: "Settings",
     icon: IconSettings,
     children: [
-      { title: "Company Settings", url: "/dashboard/setup/system-settings?tab=company" },
-      { title: "Payment Settings", url: "/dashboard/setup/system-settings?tab=payment" },
-      { title: "SMS Settings", url: "/dashboard/setup/system-settings?tab=sms" },
-      { title: "Whatsapp Settings", url: "/dashboard/setup/system-settings?tab=whatsapp" },
-      { title: "System Settings", url: "/dashboard/setup/system-settings?tab=system" },
+      {
+        title: "Company Settings",
+        url: "/dashboard/setup/system-settings?tab=company",
+      },
+      {
+        title: "Payment Settings",
+        url: "/dashboard/setup/system-settings?tab=payment",
+      },
+      {
+        title: "SMS Settings",
+        url: "/dashboard/setup/system-settings?tab=sms",
+      },
+      {
+        title: "Whatsapp Settings",
+        url: "/dashboard/setup/system-settings?tab=whatsapp",
+      },
+      {
+        title: "System Settings",
+        url: "/dashboard/setup/system-settings?tab=system",
+      },
       { title: "Referral Program", url: "/dashboard/setup/referral" },
       { title: "Audit Logs", url: "/dashboard/setup/audit-logs" },
     ],
@@ -115,26 +134,45 @@ const adminNavItems: NavItem[] = [
   { title: "Dashboard", url: "/dashboard/admin", icon: IconLayoutDashboard },
   { title: "MANAGEMENT", icon: IconLayoutDashboard, type: "heading" },
   { title: "Companies", url: "/dashboard/admin/companies", icon: IconWorld },
-  { title: "Communities", url: "/dashboard/admin/communities", icon: IconMessages },
+  {
+    title: "Communities",
+    url: "/dashboard/admin/communities",
+    icon: IconMessages,
+  },
   { title: "Plans", url: "/dashboard/admin/plans", icon: IconPackage },
   { title: "Orders", url: "/dashboard/admin/orders", icon: IconTicket },
-  { title: "Support Tickets", url: "/dashboard/admin/support-tickets", icon: IconHeadset },
+  {
+    title: "Support Tickets",
+    url: "/dashboard/admin/support-tickets",
+    icon: IconHeadset,
+  },
   { title: "SYSTEM SETUP", icon: IconSettings, type: "heading" },
-  { title: "Permissions", url: "/dashboard/admin/permissions", icon: IconShieldLock },
-  { title: "Referral Program", url: "/dashboard/admin/referral", icon: IconUsers },
+  {
+    title: "Permissions",
+    url: "/dashboard/admin/permissions",
+    icon: IconShieldLock,
+  },
+  {
+    title: "Referral Program",
+    url: "/dashboard/admin/referral",
+    icon: IconUsers,
+  },
   { title: "Coupons", url: "/dashboard/admin/coupons", icon: IconTicket },
   {
     title: "Settings",
     icon: IconSettings,
     children: [
-      { title: "Brand Settings", url: "/dashboard/admin/settings?tab=brand" },
-      { title: "Email Settings", url: "/dashboard/admin/settings?tab=email" },
-      { title: "Payment Settings", url: "/dashboard/admin/settings?tab=payment" },
-      { title: "Pusher Settings", url: "/dashboard/admin/settings?tab=pusher" },
-      { title: "ReCaptcha Settings", url: "/dashboard/admin/settings?tab=recaptcha" },
-      { title: "Cookie Settings", url: "/dashboard/admin/settings?tab=cookie" },
-      { title: "Cache Settings", url: "/dashboard/admin/settings?tab=cache" },
-    ]
+      { title: "Brand Settings", url: "/dashboard/admin/settings/brand" },
+      { title: "Email Settings", url: "/dashboard/admin/settings/email" },
+      { title: "Payment Settings", url: "/dashboard/admin/settings/payment" },
+      { title: "Pusher Settings", url: "/dashboard/admin/settings/pusher" },
+      {
+        title: "ReCaptcha Settings",
+        url: "/dashboard/admin/settings/recaptcha",
+      },
+      { title: "Cookie Settings", url: "/dashboard/admin/settings/cookie" },
+      { title: "Cache Settings", url: "/dashboard/admin/settings/cache" },
+    ],
   },
 ];
 
@@ -171,11 +209,15 @@ export function MobileNav() {
     e.preventDefault();
     e.stopPropagation();
     setExpandedItems((prev) =>
-      prev.includes(title) ? prev.filter((item) => item !== title) : [...prev, title]
+      prev.includes(title)
+        ? prev.filter((item) => item !== title)
+        : [...prev, title],
     );
   };
 
-  const quickAccessItems = navItems.filter((i) => i.type !== "heading").slice(0, 4);
+  const quickAccessItems = navItems
+    .filter((i) => i.type !== "heading")
+    .slice(0, 4);
 
   return (
     <>
@@ -187,7 +229,7 @@ export function MobileNav() {
                 pathname === item.url ||
                 item.children?.some((child) => pathname === child.url);
 
-              const handleClick = (e: any) => {
+              const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
                 if (item.children && item.children.length > 0) {
                   e.preventDefault();
                   setIsMenuOpen(true);
@@ -205,7 +247,7 @@ export function MobileNav() {
                     href={proxyUrl(item.url || "#")}
                     onClick={handleClick}
                     className={cn(
-                      "flex items-center justify-center p-2.5 rounded-xl transition-all duration-300",
+                      "flex cursor-pointer items-center justify-center p-2.5 rounded-xl transition-all duration-300",
                       isActive
                         ? "text-primary bg-primary/10 shadow-lg shadow-primary/5"
                         : "text-foreground/40 hover:text-foreground/60",
@@ -221,7 +263,7 @@ export function MobileNav() {
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className={cn(
-                  "flex items-center justify-center p-2.5 rounded-xl transition-all duration-300",
+                  "flex cursor-pointer items-center justify-center p-2.5 rounded-xl transition-all duration-300",
                   isMenuOpen
                     ? "text-primary bg-primary/10"
                     : "text-foreground/40 hover:text-foreground/60",
@@ -246,29 +288,34 @@ export function MobileNav() {
               <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 mb-4">
                 <IconCircleFilled className="text-white" size={24} />
               </div>
-              <h2 className="text-2xl font-medium text-foreground tracking-wide">
+              <h2 className="text-2xl font-normal text-foreground tracking-[0.14em]">
                 {proxyCompany || "THE FUTURE"}
               </h2>
-              <p className="text-foreground/40 text-[12px] uppercase tracking-widest mt-1">
+              <p className="text-foreground/40 text-[12px] uppercase tracking-wide mt-1">
                 {proxyCompany ? "Company Workspace" : "Billing & Management"}
               </p>
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-[12px] font-medium text-foreground/20 uppercase tracking-[0.2em] mb-4 px-2">
+              <h3 className="text-[12px] font-normal text-foreground/20 uppercase tracking-[0.24em] mb-4 px-2">
                 NAVIGATION
               </h3>
 
               {navItems.map((item, idx) => {
                 if (item.type === "heading") {
                   return (
-                    <div key={`heading-${idx}`} className="pt-6 pb-2 px-3 text-[12px] font-medium text-foreground/40 uppercase tracking-[0.2em] mt-2">
+                    <div
+                      key={`heading-${idx}`}
+                      className="pt-6 pb-2 px-3 text-[12px] font-normal text-foreground/40 uppercase tracking-[0.24em] mt-2"
+                    >
                       {item.title}
                     </div>
                   );
                 }
 
-                const isActive = pathname === item.url || item.children?.some((c) => pathname === c.url);
+                const isActive =
+                  pathname === item.url ||
+                  item.children?.some((c) => pathname === c.url);
                 const isExpanded = expandedItems.includes(item.title);
                 const hasChildren = item.children && item.children.length > 0;
 
@@ -279,25 +326,29 @@ export function MobileNav() {
                         href={proxyUrl(item.url || "#")}
                         onClick={(e) => {
                           if (hasChildren) {
-                            toggleExpand(item.title, e as any);
+                            toggleExpand(item.title, e);
                           } else {
                             setIsMenuOpen(false);
                           }
                         }}
                         className={cn(
-                          "flex-1 flex items-center gap-4 p-3.5 rounded-2xl transition-all border",
+                          "flex-1 flex cursor-pointer items-center gap-4 p-3.5 rounded-2xl transition-all border",
                           isActive
                             ? "bg-primary/10 border-primary/20 text-primary"
-                            : "hover:bg-card border-transparent hover:border-border text-foreground/70"
+                            : "hover:bg-card border-transparent hover:border-border text-foreground/70",
                         )}
                       >
-                        <div className={cn(
-                          "h-9 w-9 rounded-xl flex items-center justify-center transition-colors shadow-sm",
-                          isActive ? "bg-primary text-white shadow-primary/30" : "bg-card border border-border/60 text-foreground/50"
-                        )}>
+                        <div
+                          className={cn(
+                            "h-9 w-9 rounded-xl flex items-center justify-center transition-colors shadow-sm",
+                            isActive
+                              ? "bg-primary text-white shadow-primary/30"
+                              : "bg-card border border-border/60 text-foreground/50",
+                          )}
+                        >
                           <item.icon size={20} />
                         </div>
-                        <span className="font-medium text-[15px]">
+                        <span className="font-normal tracking-wide text-[15px]">
                           {item.title}
                         </span>
                       </Link>
@@ -306,11 +357,17 @@ export function MobileNav() {
                         <button
                           onClick={(e) => toggleExpand(item.title, e)}
                           className={cn(
-                            "p-3.5 rounded-2xl border border-transparent transition-all",
-                            isExpanded ? "bg-card border-border text-primary" : "text-foreground/40 hover:bg-card hover:border-border"
+                            "p-3.5 rounded-2xl border border-transparent transition-all cursor-pointer",
+                            isExpanded
+                              ? "bg-card border-border text-primary"
+                              : "text-foreground/40 hover:bg-card hover:border-border",
                           )}
                         >
-                          {isExpanded ? <IconChevronUp size={20} /> : <IconChevronDown size={20} />}
+                          {isExpanded ? (
+                            <IconChevronUp size={20} />
+                          ) : (
+                            <IconChevronDown size={20} />
+                          )}
                         </button>
                       )}
                     </div>
@@ -330,10 +387,10 @@ export function MobileNav() {
                                 href={proxyUrl(child.url)}
                                 onClick={() => setIsMenuOpen(false)}
                                 className={cn(
-                                  "block p-2.5 rounded-xl text-[14px] font-normal transition-colors",
+                                  "block cursor-pointer p-2.5 rounded-xl text-[14px] font-normal transition-colors",
                                   pathname === child.url
-                                    ? "text-primary font-medium"
-                                    : "text-foreground/60 hover:text-primary hover:bg-primary/5"
+                                    ? "text-primary"
+                                    : "text-foreground/60 hover:text-primary hover:bg-primary/5",
                                 )}
                               >
                                 {child.title}
@@ -358,20 +415,24 @@ export function MobileNav() {
                     <IconArrowLeft size={20} />
                   </div>
                   <div>
-                    <span className="font-medium text-[15px] block">Exit Company</span>
-                    <span className="text-[11px] text-foreground/40 tracking-wide">Return to Super Admin</span>
+                    <span className="font-normal tracking-wide text-[15px] block">
+                      Exit Company
+                    </span>
+                    <span className="text-[11px] text-foreground/40 tracking-[0.14em]">
+                      Return to Super Admin
+                    </span>
                   </div>
                 </Link>
               )}
 
               <button
                 onClick={handleLogout}
-                className="w-full flex items-center gap-4 p-3.5 rounded-2xl hover:bg-red-500/10 transition-all mt-3 text-red-500 group border border-transparent hover:border-red-500/20"
+                className="w-full flex cursor-pointer items-center gap-4 p-3.5 rounded-2xl hover:bg-red-500/10 transition-all mt-3 text-red-500 group border border-transparent hover:border-red-500/20"
               >
                 <div className="h-9 w-9 rounded-xl border border-red-500/20 bg-red-500/10 flex items-center justify-center group-hover:bg-red-500 group-hover:text-white transition-all text-red-500 shadow-sm">
                   <IconLogout size={20} />
                 </div>
-                <span className="font-medium text-[15px]">Log out</span>
+                <span className="font-normal tracking-wide text-[15px]">Log out</span>
               </button>
             </div>
           </motion.div>

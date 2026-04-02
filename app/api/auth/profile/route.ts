@@ -16,7 +16,7 @@ export async function PUT(req: NextRequest) {
     const fullName = String(body.fullName || "").trim();
     const email = String(body.email || "").trim();
     const phone = String(body.phone || "").trim();
-    const role = String(body.role || currentUser.role || "").trim();
+    const role = String(currentUser.role || "").trim();
 
     if (!fullName) {
       return NextResponse.json(

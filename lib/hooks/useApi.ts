@@ -1,15 +1,13 @@
 /**
- * React Query hooks for the Future Optics Billing Dashboard.
- * 
- * These hooks communicate with the Next.js API proxy routes defined in app/api/,
- * which in turn proxy requests to the external Ekinpay API, or a local MongoDB database.
- *
- * Usage:
- *   const { data, isLoading, error } = useCustomers({ page: 1, limit: 50 });
- *   const mutation = useCreateCustomer();
- *   mutation.mutate(payload);
+ * React Query hooks for the Future Billing dashboard.
  */
 
+import type {
+  AdminSettingsPayload,
+  CustomerActionPayload,
+  TransactionRecord,
+  TransactionsView,
+} from "@/lib/api-client";
 import {
   useQuery,
   useMutation,
@@ -240,6 +238,12 @@ export interface CurrentUser {
   phone?: string;
 }
 
+export interface UpdateCurrentUserProfilePayload {
+  fullName: string;
+  email?: string;
+  phone?: string;
+}
+
 export function useCurrentUser() {
   return useQuery<CurrentUser>({
     queryKey: ["auth", "me"],
@@ -252,7 +256,7 @@ export function useCurrentUser() {
 export function useUpdateCurrentUserProfile() {
   const queryClient = useQueryClient();
 
-  return useMutation<CurrentUser, Error, Pick<CurrentUser, "fullName" | "email" | "phone" | "role">>({
+  return useMutation<CurrentUser, Error, UpdateCurrentUserProfilePayload>({
     mutationFn: (payload) =>
       apiFetch("/api/v1/auth/profile", {
         method: "PUT",
@@ -262,6 +266,7 @@ export function useUpdateCurrentUserProfile() {
       queryClient.setQueryData(["auth", "me"], user);
       queryClient.invalidateQueries({ queryKey: ["support"] });
       queryClient.invalidateQueries({ queryKey: ["community"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-data", "profiles"] });
     },
   });
 }
@@ -289,7 +294,7 @@ export function useTickets() {
 
 export function useCreateTicket() {
   const queryClient = useQueryClient();
-  return useMutation<Ticket, Error, any>({
+  return useMutation<Ticket, Error, Record<string, unknown>>({
     mutationFn: (payload) =>
       apiFetch("/api/v1/tickets", {
         method: "POST",
@@ -337,7 +342,7 @@ export function useLeads() {
 
 export function useCreateLead() {
   const queryClient = useQueryClient();
-  return useMutation<Lead, Error, any>({
+  return useMutation<Lead, Error, Record<string, unknown>>({
     mutationFn: (payload) =>
       apiFetch("/api/v1/leads", {
         method: "POST",
@@ -442,13 +447,112 @@ export function useDeleteDashboardItem(resource: string) {
   });
 }
 
-export function useTransactions(params?: { customerId?: string | number }) {
+export function useTransactions(params?: { view?: TransactionsView }) {
   const queryString = buildQueryString(params);
 
-  return useQuery<any[]>({
+  return useQuery<TransactionRecord[]>({
     queryKey: ["transactions", params],
     queryFn: () =>
       apiFetch(`/api/v1/transactions${queryString ? `?${queryString}` : ""}`),
     staleTime: 60_000,
+  });
+}
+
+export function useCustomerAction() {
+  const queryClient = useQueryClient();
+
+  return useMutation<void, Error, { id: string | number; payload: CustomerActionPayload }>({
+    mutationFn: ({ id, payload }) =>
+      apiFetch(`/api/v1/customers/${id}/action`, {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ["customers"] });
+      queryClient.invalidateQueries({ queryKey: ["customers", id] });
+      queryClient.invalidateQueries({ queryKey: ["analytics"] });
+      queryClient.invalidateQueries({ queryKey: ["transactions"] });
+    },
+  });
+}
+
+export function useAdminSettings() {
+  return useQuery<AdminSettingsPayload>({
+    queryKey: ["admin-settings"],
+    queryFn: () => apiFetch("/api/v1/admin/settings"),
+    staleTime: 60_000,
+  });
+}
+
+export function useAdminSettingsCategory(category?: string) {
+  return useQuery<AdminSettingsPayload>({
+    queryKey: ["admin-settings", "category", category],
+    queryFn: () => apiFetch(`/api/v1/admin/settings/category/${category}`),
+    enabled: Boolean(category),
+    staleTime: 60_000,
+  });
+}
+
+export function useAdminSetting(key?: string) {
+  return useQuery<AdminSettingsPayload>({
+    queryKey: ["admin-settings", "key", key],
+    queryFn: () => apiFetch(`/api/v1/admin/settings/${key}`),
+    enabled: Boolean(key),
+    staleTime: 60_000,
+  });
+}
+
+export function useUpdateAdminSettings() {
+  const queryClient = useQueryClient();
+
+  return useMutation<AdminSettingsPayload, Error, AdminSettingsPayload>({
+    mutationFn: (payload) =>
+      apiFetch("/api/v1/admin/settings", {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-settings"] });
+    },
+  });
+}
+
+export function useDeleteAdminSetting() {
+  const queryClient = useQueryClient();
+
+  return useMutation<void, Error, string>({
+    mutationFn: (key) =>
+      apiFetch(`/api/v1/admin/settings/${key}`, {
+        method: "DELETE",
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-settings"] });
+    },
+  });
+}
+
+export function useUpdateAdminSettingsCategory<T extends Record<string, any>>(category: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation<T, Error, T>({
+    mutationFn: (payload) =>
+      apiFetch(`/api/v1/admin/settings/category/${category}`, {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-settings"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-settings", "category", category] });
+    },
+  });
+}
+
+export function useVerifyAdminSettingsAction(action: "email" | "pusher" | "recaptcha") {
+  return useMutation<{ success: boolean; message: string }, Error, Record<string, any>>({
+    mutationFn: (payload) =>
+      apiFetch(`/api/v1/admin/settings/verify/${action}`, {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }),
   });
 }

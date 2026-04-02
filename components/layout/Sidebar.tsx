@@ -14,32 +14,33 @@ import {
   IconUserCode,
   IconChevronRight,
   IconChevronLeft,
-  IconMenu2,
-  IconBell,
   IconLogout,
   IconCircle,
-  IconNews,
-  IconHeart,
   IconHeadset,
   IconTicket,
   IconShieldLock,
 } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 import { useCurrentUser } from "@/lib/hooks/useApi";
+
+type NavIcon = React.ComponentType<{
+  size?: number;
+  className?: string;
+  stroke?: number;
+}>;
 
 interface NavItem {
   title: string;
   url?: string;
-  icon: any;
+  icon: NavIcon;
   children?: { title: string; url: string }[];
   type?: "heading" | "link";
 }
@@ -60,9 +61,7 @@ const companyNavItems: NavItem[] = [
   {
     title: "Messages",
     icon: IconMessages,
-    children: [
-      { title: "Bulk SMS", url: "/dashboard/messages/bulk-sms" },
-    ],
+    children: [{ title: "Bulk SMS", url: "/dashboard/messages/bulk-sms" }],
   },
   {
     title: "Finance",
@@ -91,11 +90,26 @@ const companyNavItems: NavItem[] = [
     title: "Settings",
     icon: IconSettings,
     children: [
-      { title: "Company Settings", url: "/dashboard/setup/system-settings?tab=company" },
-      { title: "Payment Settings", url: "/dashboard/setup/system-settings?tab=payment" },
-      { title: "SMS Settings", url: "/dashboard/setup/system-settings?tab=sms" },
-      { title: "Whatsapp Settings", url: "/dashboard/setup/system-settings?tab=whatsapp" },
-      { title: "System Settings", url: "/dashboard/setup/system-settings?tab=system" },
+      {
+        title: "Company Settings",
+        url: "/dashboard/setup/system-settings?tab=company",
+      },
+      {
+        title: "Payment Settings",
+        url: "/dashboard/setup/system-settings?tab=payment",
+      },
+      {
+        title: "SMS Settings",
+        url: "/dashboard/setup/system-settings?tab=sms",
+      },
+      {
+        title: "Whatsapp Settings",
+        url: "/dashboard/setup/system-settings?tab=whatsapp",
+      },
+      {
+        title: "System Settings",
+        url: "/dashboard/setup/system-settings?tab=system",
+      },
       { title: "Referral Program", url: "/dashboard/setup/referral" },
       { title: "Audit Logs", url: "/dashboard/setup/audit-logs" },
     ],
@@ -108,7 +122,7 @@ const companyNavItems: NavItem[] = [
       { title: "Role", url: "/dashboard/setup/users/role" },
     ],
   },
-  
+
   {
     title: "Support",
     icon: IconHeadset,
@@ -124,41 +138,51 @@ const adminNavItems: NavItem[] = [
   { title: "Dashboard", url: "/dashboard/admin", icon: IconLayoutDashboard },
   { title: "MANAGEMENT", icon: IconLayoutDashboard, type: "heading" },
   { title: "Companies", url: "/dashboard/admin/companies", icon: IconWorld },
-  { title: "Communities", url: "/dashboard/admin/communities", icon: IconMessages },
+  {
+    title: "Communities",
+    url: "/dashboard/admin/communities",
+    icon: IconMessages,
+  },
   { title: "Plans", url: "/dashboard/admin/plans", icon: IconPackage },
   { title: "Orders", url: "/dashboard/admin/orders", icon: IconTicket },
-  { title: "Support Tickets", url: "/dashboard/admin/support-tickets", icon: IconHeadset },
+  {
+    title: "Support Tickets",
+    url: "/dashboard/admin/support-tickets",
+    icon: IconHeadset,
+  },
   { title: "SYSTEM SETUP", icon: IconSettings, type: "heading" },
-  { title: "Permissions", url: "/dashboard/admin/permissions", icon: IconShieldLock },
-  { title: "Referral Program", url: "/dashboard/admin/referral", icon: IconUsers },
+  {
+    title: "Permissions",
+    url: "/dashboard/admin/permissions",
+    icon: IconShieldLock,
+  },
+  {
+    title: "Referral Program",
+    url: "/dashboard/admin/referral",
+    icon: IconUsers,
+  },
   { title: "Coupons", url: "/dashboard/admin/coupons", icon: IconTicket },
-  { 
-    title: "Settings", 
+  {
+    title: "Settings",
     icon: IconSettings,
     children: [
-      { title: "Brand Settings", url: "/dashboard/admin/settings?tab=brand" },
-      { title: "Email Settings", url: "/dashboard/admin/settings?tab=email" },
-      { title: "Payment Settings", url: "/dashboard/admin/settings?tab=payment" },
-      { title: "Pusher Settings", url: "/dashboard/admin/settings?tab=pusher" },
-      { title: "ReCaptcha Settings", url: "/dashboard/admin/settings?tab=recaptcha" },
-      { title: "Cookie Settings", url: "/dashboard/admin/settings?tab=cookie" },
-      { title: "Cache Settings", url: "/dashboard/admin/settings?tab=cache" },
-    ]
+      { title: "Brand Settings", url: "/dashboard/admin/settings/brand" },
+      { title: "Email Settings", url: "/dashboard/admin/settings/email" },
+      { title: "Payment Settings", url: "/dashboard/admin/settings/payment" },
+      { title: "Pusher Settings", url: "/dashboard/admin/settings/pusher" },
+      {
+        title: "ReCaptcha Settings",
+        url: "/dashboard/admin/settings/recaptcha",
+      },
+      { title: "Cookie Settings", url: "/dashboard/admin/settings/cookie" },
+      { title: "Cache Settings", url: "/dashboard/admin/settings/cache" },
+    ],
   },
 ];
 
 import { useCustomizer } from "./CustomizerContext";
 
-interface SidebarProps {
-  isMobileOpen?: boolean;
-  onMobileClose?: () => void;
-}
-
-export function Sidebar({
-  user,
-}: {
-  user?: any;
-}) {
+export function Sidebar({ user }: { user?: { role?: string } | null }) {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -166,10 +190,13 @@ export function Sidebar({
 
   const { menuType, setMenuType, layoutTheme } = useCustomizer();
   const isCollapsed = menuType === "collapsed";
-  const [defaultValue, setDefaultValue] = useState<string | undefined>(undefined);
+  const [expandedValue, setExpandedValue] = useState<string | undefined>(
+    undefined,
+  );
   const { data: currentUser } = useCurrentUser();
 
-  const isSuperAdmin = currentUser?.role === "superadmin" || user?.role === "superadmin";
+  const isSuperAdmin =
+    currentUser?.role === "superadmin" || user?.role === "superadmin";
   const isAdmin = isSuperAdmin && !proxyCompany;
   const navItems = isAdmin ? adminNavItems : companyNavItems;
 
@@ -198,22 +225,13 @@ export function Sidebar({
     }
   };
 
-  // Auto-expand the section if the current path is within it
-  useEffect(() => {
-    const activeItem = navItems.find((item) =>
-      item.children?.some((child) => pathname === child.url),
-    );
-    if (activeItem) {
-      setDefaultValue(activeItem.title);
-    }
-  }, [pathname]);
+  const defaultValue = navItems.find((item) =>
+    item.children?.some((child) => pathname === child.url),
+  )?.title;
 
   const sidebarContent = (
     <div
-      className={cn(
-        "flex h-full flex-col py-6",
-        isCollapsed ? "px-2" : "px-4"
-      )}
+      className={cn("flex h-full flex-col py-6", isCollapsed ? "px-2" : "px-4")}
     >
       {/* Logo/Brand */}
       <div
@@ -227,7 +245,7 @@ export function Sidebar({
             <IconCircle className="text-white fill-white" size={16} />
           </div>
           {!isCollapsed && (
-            <span className="text-[14.5px] font-medium tracking-wide text-foreground truncate max-w-[160px]">
+            <span className="text-[14.5px] font-normal tracking-[0.14em] text-foreground truncate max-w-[160px]">
               {proxyCompany || "THE FUTURE"}
             </span>
           )}
@@ -237,8 +255,8 @@ export function Sidebar({
       <Accordion
         type="single"
         collapsible
-        value={defaultValue || ""}
-        onValueChange={setDefaultValue}
+        value={expandedValue ?? defaultValue ?? ""}
+        onValueChange={setExpandedValue}
         className="space-y-1.5 flex-1 overflow-y-auto no-scrollbar"
       >
         {navItems.map((item, idx) => {
@@ -246,7 +264,10 @@ export function Sidebar({
             return isCollapsed ? (
               <div key={idx} className="h-px bg-border/50 my-4 mx-2" />
             ) : (
-              <div key={idx} className="pt-6 pb-2 px-3 text-[13px] font-medium text-foreground/70 uppercase tracking-[0.2em]">
+              <div
+                key={idx}
+                className="pt-6 pb-2 px-3 text-[13px] font-normal text-foreground/70 uppercase tracking-[0.24em]"
+              >
                 {item.title}
               </div>
             );
@@ -255,7 +276,8 @@ export function Sidebar({
           const isActive =
             pathname === item.url ||
             item.children?.some((child) => pathname === child.url);
-          const hasChildren = item.children && item.children.length > 0 && !isCollapsed;
+          const hasChildren =
+            item.children && item.children.length > 0 && !isCollapsed;
 
           // If collapsed and has children, render as clickable link (simplified for this design)
           if (isCollapsed && item.children && item.children.length > 0) {
@@ -288,7 +310,9 @@ export function Sidebar({
                     isActive
                       ? "bg-primary text-white shadow-lg shadow-primary/25"
                       : "text-foreground/60 hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/20 transition-all",
-                    isCollapsed ? "justify-center h-10 w-10 mx-auto" : "py-2 px-3",
+                    isCollapsed
+                      ? "justify-center h-10 w-10 mx-auto"
+                      : "py-2 px-3",
                   )}
                 >
                   <item.icon size={20} className="shrink-0" />
@@ -311,10 +335,10 @@ export function Sidebar({
             >
               <AccordionTrigger
                 className={cn(
-                  "relative group flex items-center rounded-xl transition-all duration-200 hover:no-underline py-2 px-3",
+                  "relative group flex items-center rounded-xl transition-all duration-200 hover:no-underline py-2 px-3 cursor-pointer",
                   isActive
                     ? "text-primary bg-primary/5 dark:text-white"
-                    : "text-foreground/60 hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/20 transition-all"
+                    : "text-foreground/60 hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/20 transition-all",
                 )}
               >
                 <div className="flex items-center flex-1">
@@ -333,13 +357,20 @@ export function Sidebar({
                         <Link
                           href={proxyUrl(child.url)}
                           className={cn(
-                            "flex items-center gap-3 px-3 py-2 rounded-lg text-[13.5px] font-normal transition-colors duration-150",
+                            "flex items-center gap-3 px-3 py-2 rounded-lg text-[13.5px] font-normal transition-colors duration-150 cursor-pointer",
                             isChildActive
                               ? "text-primary"
                               : "text-foreground/70 hover:text-primary",
                           )}
                         >
-                          <IconCircle size={8} className={cn(isChildActive ? "text-primary" : "text-foreground/20")} />
+                          <IconCircle
+                            size={8}
+                            className={cn(
+                              isChildActive
+                                ? "text-primary"
+                                : "text-foreground/20",
+                            )}
+                          />
                           {child.title}
                         </Link>
                       </li>
@@ -359,7 +390,7 @@ export function Sidebar({
           <Link
             href="/dashboard/admin/companies"
             className={cn(
-              "flex w-full cursor-pointer items-center rounded-xl px-3 py-2 text-amber-500 hover:bg-amber-500/10 transition-all duration-200 text-sm font-medium tracking-wide",
+              "flex w-full cursor-pointer items-center rounded-xl px-3 py-2 text-amber-500 hover:bg-amber-500/10 transition-all duration-200 text-sm font-normal tracking-wide",
               isCollapsed ? "justify-center" : "justify-start",
             )}
             title="Exit company session"
@@ -391,13 +422,15 @@ export function Sidebar({
         animate={{ width: isCollapsed ? 80 : 256 }}
         className={cn(
           "h-screen sticky top-0 transition-none z-30 lg:flex hidden flex-col border-r shadow-sm transition-all duration-300",
-          layoutTheme === "semi-dark" ? "bg-[#1B1E2E] text-white border-border/60" : "bg-sidebar border-border",
-          layoutTheme === "bordered" && "border-r-2"
+          layoutTheme === "semi-dark"
+            ? "bg-[#1B1E2E] text-white border-border/60"
+            : "bg-sidebar border-border",
+          layoutTheme === "bordered" && "border-r-2",
         )}
       >
         <div className="flex-1 flex flex-col relative h-full">
           {sidebarContent}
-          
+
           {/* Collapse Toggle Button (Desktop) */}
           <button
             onClick={toggleSidebar}

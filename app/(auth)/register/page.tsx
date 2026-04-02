@@ -32,14 +32,62 @@ interface GooglePrefill {
 
 const GOOGLE_PREFILL_KEY = "future-billing-google-prefill";
 const PACKAGE_PLANS = [
-  { id: "free-plan", name: "Free Plan", price: "KES 0", cycle: "Lifetime", customers: "5 Customers" },
-  { id: "starter", name: "Starter", price: "KES 1,500", cycle: "Per Month", customers: "100 Customers" },
-  { id: "standard", name: "Standard", price: "KES 3,900", cycle: "Per Month", customers: "300 Customers" },
-  { id: "gold", name: "Gold", price: "KES 5,500", cycle: "Per Month", customers: "500 Customers" },
-  { id: "unlimited", name: "UNLIMITED", price: "KES 10,000", cycle: "Per Month", customers: "Unlimited Customers" },
-  { id: "annual-unlimited", name: "Annual unlimited", price: "KES 0", cycle: "Per Year", customers: "10000 Customers" },
-  { id: "150", name: "150", price: "KES 2,250", cycle: "Per Month", customers: "150 Customers" },
-  { id: "200", name: "200", price: "KES 3,000", cycle: "Per Month", customers: "200 Customers" },
+  {
+    id: "free-plan",
+    name: "Free Plan",
+    price: "KES 0",
+    cycle: "Lifetime",
+    customers: "5 Customers",
+  },
+  {
+    id: "starter",
+    name: "Starter",
+    price: "KES 1,500",
+    cycle: "Per Month",
+    customers: "100 Customers",
+  },
+  {
+    id: "standard",
+    name: "Standard",
+    price: "KES 3,900",
+    cycle: "Per Month",
+    customers: "300 Customers",
+  },
+  {
+    id: "gold",
+    name: "Gold",
+    price: "KES 5,500",
+    cycle: "Per Month",
+    customers: "500 Customers",
+  },
+  {
+    id: "unlimited",
+    name: "UNLIMITED",
+    price: "KES 10,000",
+    cycle: "Per Month",
+    customers: "Unlimited Customers",
+  },
+  {
+    id: "annual-unlimited",
+    name: "Annual unlimited",
+    price: "KES 0",
+    cycle: "Per Year",
+    customers: "10000 Customers",
+  },
+  {
+    id: "150",
+    name: "150",
+    price: "KES 2,250",
+    cycle: "Per Month",
+    customers: "150 Customers",
+  },
+  {
+    id: "200",
+    name: "200",
+    price: "KES 3,000",
+    cycle: "Per Month",
+    customers: "200 Customers",
+  },
 ] as const;
 
 function readGooglePrefill() {
@@ -71,7 +119,9 @@ export default function RegistrationPage() {
   const router = useRouter();
   const [step, setStep] = useState<Step>(1);
   const [isLoading, setIsLoading] = useState(false);
-  const [googlePrefill, setGooglePrefill] = useState<GooglePrefill | null>(() => readGooglePrefill());
+  const [googlePrefill, setGooglePrefill] = useState<GooglePrefill | null>(() =>
+    readGooglePrefill(),
+  );
   const [formData, setFormData] = useState(() => {
     const prefill = readGooglePrefill();
 
@@ -102,7 +152,9 @@ export default function RegistrationPage() {
     { id: 4 as Step, label: "Payment", icon: <IconCreditCard size={17} /> },
     { id: 5 as Step, label: "Launch", icon: <IconRocket size={17} /> },
   ];
-  const selectedPlan = PACKAGE_PLANS.find((plan) => plan.id === formData.package) || PACKAGE_PLANS[2];
+  const selectedPlan =
+    PACKAGE_PLANS.find((plan) => plan.id === formData.package) ||
+    PACKAGE_PLANS[2];
 
   const updateField = (field: keyof typeof formData, value: string) => {
     setFormData((current) => ({ ...current, [field]: value }));
@@ -143,7 +195,12 @@ export default function RegistrationPage() {
 
       if (formData.paymentMethod === "card") {
         const digitsOnly = formData.cardNumber.replace(/\D/g, "");
-        if (!formData.cardHolderName.trim() || digitsOnly.length < 12 || !formData.cardExpiry.trim() || formData.cardCvc.trim().length < 3) {
+        if (
+          !formData.cardHolderName.trim() ||
+          digitsOnly.length < 12 ||
+          !formData.cardExpiry.trim() ||
+          formData.cardCvc.trim().length < 3
+        ) {
           toast.error("Complete the card gateway setup details.");
           return false;
         }
@@ -186,7 +243,8 @@ export default function RegistrationPage() {
               last4: sanitizedCardNumber.slice(-4),
               brand: detectCardBrand(sanitizedCardNumber),
               expiry: formData.cardExpiry.trim(),
-              billingEmail: formData.billingEmail.trim() || formData.email.trim(),
+              billingEmail:
+                formData.billingEmail.trim() || formData.email.trim(),
             };
 
       const response = await fetch("/api/v1/auth/register", {
@@ -218,7 +276,10 @@ export default function RegistrationPage() {
       router.refresh();
     } catch (error) {
       toast.error("Registration failed", {
-        description: error instanceof Error ? error.message : "Unable to complete registration",
+        description:
+          error instanceof Error
+            ? error.message
+            : "Unable to complete registration",
       });
       setIsLoading(false);
     }
@@ -233,9 +294,12 @@ export default function RegistrationPage() {
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/10 blur-[100px] rounded-full translate-x-1/2 translate-y-1/2 pointer-events-none" />
 
           <div className="relative z-10 mt-8">
-            <h1 className="text-4xl font-medium tracking-light text-foreground">Launch Your Network</h1>
+            <h1 className="text-4xl font-medium tracking-wide text-foreground">
+              Launch Your Network
+            </h1>
             <p className="mt-5 text-[15px] leading-relaxed text-foreground/70 max-w-sm">
-              Join ISPs across Kenya utilizing Future Billing to automate payments, scale efficiently, and delight customers.
+              Join ISPs across Kenya utilizing Future Billing to automate
+              payments, scale efficiently, and delight customers.
             </p>
           </div>
 
@@ -243,13 +307,25 @@ export default function RegistrationPage() {
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2 rounded-3xl border border-border/60 bg-background/40 p-5 backdrop-blur-md">
                 <IconPhone className="text-primary mb-3" size={24} stroke={2} />
-                <h4 className="font-medium text-foreground text-sm">M-Pesa Automation</h4>
-                <p className="text-xs text-foreground/60 leading-relaxed">Instant STK push for Hotspot &amp; PPPoE billing.</p>
+                <h4 className="font-medium text-foreground text-sm">
+                  M-Pesa Automation
+                </h4>
+                <p className="text-xs text-foreground/60 leading-relaxed">
+                  Instant STK push for Hotspot &amp; PPPoE billing.
+                </p>
               </div>
               <div className="space-y-2 rounded-3xl border border-border/60 bg-background/40 p-5 backdrop-blur-md">
-                <IconRocket className="text-primary mb-3" size={24} stroke={2} />
-                <h4 className="font-medium text-foreground text-sm">Rapid Scale</h4>
-                <p className="text-xs text-foreground/60 leading-relaxed">Built for high-volume AAA deployments.</p>
+                <IconRocket
+                  className="text-primary mb-3"
+                  size={24}
+                  stroke={2}
+                />
+                <h4 className="font-medium text-foreground text-sm">
+                  Rapid Scale
+                </h4>
+                <p className="text-xs text-foreground/60 leading-relaxed">
+                  Built for high-volume AAA deployments.
+                </p>
               </div>
             </div>
           </div>
@@ -263,13 +339,16 @@ export default function RegistrationPage() {
             {/* Header */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-8">
               <div>
-                <p className="text-xs font-medium uppercase tracking-[0.3em] text-primary">Create Account</p>
-                <h2 className="mt-3 text-3xl font-medium tracking-light text-foreground">
+                <p className="text-xs font-medium uppercase tracking-[0.3em] text-primary">
+                  Create Account
+                </p>
+                <h2 className="mt-3 text-3xl font-medium tracking-wide text-foreground">
                   Start your onboarding
                 </h2>
               </div>
               <div className="rounded-2xl hidden md:block border border-border bg-background/85 px-4 py-2 text-xs font-mormal text-foreground/70 shadow-sm backdrop-blur-sm shrink-0">
-                Step <span className="font-medium text-foreground">{step}</span> of 5
+                Step <span className="font-medium text-foreground">{step}</span>{" "}
+                of 5
               </div>
             </div>
 
@@ -285,21 +364,42 @@ export default function RegistrationPage() {
                       <div
                         className={cn(
                           "flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border text-sm font-medium transition-all shadow-sm",
-                          isComplete && "border-primary bg-primary text-primary-foreground",
-                          isActive && !isComplete && "border-primary bg-primary text-primary-foreground",
-                          !isActive && !isComplete && "border-border bg-background text-foreground/40"
+                          isComplete &&
+                            "border-primary bg-primary text-primary-foreground",
+                          isActive &&
+                            !isComplete &&
+                            "border-primary bg-primary text-primary-foreground",
+                          !isActive &&
+                            !isComplete &&
+                            "border-border bg-background text-foreground/40",
                         )}
                       >
-                        {isComplete ? <IconCheck size={17} stroke={3} /> : item.icon}
+                        {isComplete ? (
+                          <IconCheck size={17} stroke={3} />
+                        ) : (
+                          item.icon
+                        )}
                       </div>
                       <div className="hidden min-w-0 xl:block">
-                        <p className={cn("text-[11px] font-medium uppercase tracking-[0.22em] truncate", isActive || isComplete ? "text-foreground" : "text-foreground/40")}>
+                        <p
+                          className={cn(
+                            "text-[11px] font-medium uppercase tracking-wide truncate",
+                            isActive || isComplete
+                              ? "text-foreground"
+                              : "text-foreground/40",
+                          )}
+                        >
                           {item.label}
                         </p>
                       </div>
                     </div>
                     {index < steps.length - 1 ? (
-                      <div className={cn("hidden h-px flex-1 xl:block", step > item.id ? "bg-primary" : "bg-border/60")} />
+                      <div
+                        className={cn(
+                          "hidden h-px flex-1 xl:block",
+                          step > item.id ? "bg-primary" : "bg-border/60",
+                        )}
+                      />
                     ) : null}
                   </div>
                 );
@@ -324,15 +424,20 @@ export default function RegistrationPage() {
                   <GoogleAuthButton
                     mode="register"
                     disabled={isLoading}
-                    label={googlePrefill ? "Google Connected" : "Continue with Google"}
+                    label={
+                      googlePrefill
+                        ? "Google Connected"
+                        : "Continue with Google"
+                    }
                     className={cn(
                       "flex w-full items-center justify-center gap-3 rounded-2xl border px-4 py-3 text-[15px] font-medium shadow-sm transition-all",
-                      "border-border bg-background hover:border-primary/50 hover:bg-primary/5 text-foreground/80 hover:text-foreground"
+                      "border-border bg-background hover:border-primary/50 hover:bg-primary/5 text-foreground/80 hover:text-foreground",
                     )}
                     onSuccess={(result) => {
                       if (result.redirectTo === "/dashboard") {
                         toast.success("Welcome back", {
-                          description: "This Google account already has an active workspace.",
+                          description:
+                            "This Google account already has an active workspace.",
                         });
                         router.push("/dashboard");
                         router.refresh();
@@ -344,16 +449,23 @@ export default function RegistrationPage() {
                         return;
                       }
 
-                      window.sessionStorage.setItem(GOOGLE_PREFILL_KEY, JSON.stringify(profile));
+                      window.sessionStorage.setItem(
+                        GOOGLE_PREFILL_KEY,
+                        JSON.stringify(profile),
+                      );
                       setGooglePrefill(profile);
                       setFormData((current) => ({
                         ...current,
-                        username: current.username || profile.username || profile.email.split("@")[0],
+                        username:
+                          current.username ||
+                          profile.username ||
+                          profile.email.split("@")[0],
                         email: profile.email || current.email,
                       }));
 
                       toast.success("Google connected", {
-                        description: "Finish the remaining onboarding steps to activate the account.",
+                        description:
+                          "Finish the remaining onboarding steps to activate the account.",
                       });
                     }}
                     onError={(message) => {
@@ -365,13 +477,18 @@ export default function RegistrationPage() {
 
                   {googlePrefill ? (
                     <div className="rounded-3xl border border-primary/25 bg-primary/10 p-4 text-sm leading-6 text-foreground/85">
-                      Signing up as <span className="font-medium">{googlePrefill.email}</span>. Google verified your identity — finish onboarding to activate the workspace.
+                      Signing up as{" "}
+                      <span className="font-medium">{googlePrefill.email}</span>
+                      . Google verified your identity — finish onboarding to
+                      activate the workspace.
                     </div>
                   ) : null}
 
                   <div className="flex items-center gap-4">
                     <div className="h-px flex-1 bg-border/80" />
-                    <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-foreground/40">or</span>
+                    <span className="text-[11px] font-medium uppercase tracking-wide text-foreground/40">
+                      or
+                    </span>
                     <div className="h-px flex-1 bg-border/80" />
                   </div>
 
@@ -383,7 +500,8 @@ export default function RegistrationPage() {
                         type: "text",
                         placeholder: "future-team",
                         value: formData.username,
-                        onChange: (event) => updateField("username", event.target.value),
+                        onChange: (event) =>
+                          updateField("username", event.target.value),
                       }}
                     />
                     <AuthField
@@ -393,7 +511,8 @@ export default function RegistrationPage() {
                         type: "email",
                         placeholder: "team@futurebilling.app",
                         value: formData.email,
-                        onChange: (event) => updateField("email", event.target.value),
+                        onChange: (event) =>
+                          updateField("email", event.target.value),
                       }}
                     />
                   </div>
@@ -407,7 +526,8 @@ export default function RegistrationPage() {
                           type: "password",
                           placeholder: "Minimum 8 characters",
                           value: formData.password,
-                          onChange: (event) => updateField("password", event.target.value),
+                          onChange: (event) =>
+                            updateField("password", event.target.value),
                         }}
                       />
                       <AuthField
@@ -417,7 +537,8 @@ export default function RegistrationPage() {
                           type: "password",
                           placeholder: "Repeat your password",
                           value: formData.confirmPassword,
-                          onChange: (event) => updateField("confirmPassword", event.target.value),
+                          onChange: (event) =>
+                            updateField("confirmPassword", event.target.value),
                         }}
                       />
                     </div>
@@ -435,22 +556,25 @@ export default function RegistrationPage() {
                       type: "text",
                       placeholder: "Nairobi, Westlands, Waiyaki Way...",
                       value: formData.location,
-                      onChange: (event) => updateField("location", event.target.value),
+                      onChange: (event) =>
+                        updateField("location", event.target.value),
                     }}
                   />
 
                   <label className="block">
-                    <span className="mb-2 block text-sm font-medium tracking-light text-foreground/80">
+                    <span className="mb-2 block text-sm font-medium tracking-wide text-foreground/80">
                       Special Instructions
                     </span>
                     <textarea
                       value={formData.installationNotes}
-                      onChange={(event) => updateField("installationNotes", event.target.value)}
+                      onChange={(event) =>
+                        updateField("installationNotes", event.target.value)
+                      }
                       placeholder="Anything your installation team should know before arriving?"
                       className={cn(
                         "min-h-36 w-full rounded-3xl border px-4 py-4 text-sm font-medium shadow-sm outline-none transition-all focus:ring-4",
                         "border-border bg-background text-foreground placeholder:text-foreground/40",
-                        "focus:border-primary focus:ring-primary/15"
+                        "focus:border-primary focus:ring-primary/15",
                       )}
                     />
                   </label>
@@ -473,15 +597,17 @@ export default function RegistrationPage() {
                             "cursor-pointer rounded-[28px] border p-5 text-left transition-all",
                             active
                               ? "border-primary/60 bg-primary/10 text-foreground shadow-[0_18px_40px_var(--color-primary)]"
-                              : "border-border bg-card/90 text-foreground/80 hover:border-primary/40 hover:bg-primary/5"
+                              : "border-border bg-card/90 text-foreground/80 hover:border-primary/40 hover:bg-primary/5",
                           )}
                         >
-                          <p className="text-sm font-medium uppercase tracking-[0.22em] text-primary">
+                          <p className="text-sm font-medium uppercase tracking-wide text-primary">
                             {pkg.name}
                           </p>
-                          <p className="mt-4 text-3xl font-medium tracking-light">
+                          <p className="mt-4 text-3xl font-medium tracking-wide">
                             {pkg.price}
-                            <span className="ml-1 text-sm font-medium text-foreground/50">/{pkg.cycle}</span>
+                            <span className="ml-1 text-sm font-medium text-foreground/50">
+                              /{pkg.cycle}
+                            </span>
                           </p>
                           <div className="mt-4 space-y-2 text-sm leading-6 text-foreground/70">
                             <p>Both PPPoE &amp; Hotspot</p>
@@ -501,7 +627,9 @@ export default function RegistrationPage() {
               {step === 4 ? (
                 <div className="space-y-8">
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-[0.28em] text-foreground/40">Payment Method</p>
+                    <p className="text-xs font-medium uppercase tracking-wide text-foreground/40">
+                      Payment Method
+                    </p>
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
                       <PaymentTab
                         active={formData.paymentMethod === "mpesa"}
@@ -527,7 +655,8 @@ export default function RegistrationPage() {
                           type: "tel",
                           placeholder: "+254 7xx xxx xxx",
                           value: formData.mpesaPhone,
-                          onChange: (event) => updateField("mpesaPhone", event.target.value),
+                          onChange: (event) =>
+                            updateField("mpesaPhone", event.target.value),
                         }}
                       />
                       <AuthField
@@ -537,7 +666,8 @@ export default function RegistrationPage() {
                           type: "text",
                           placeholder: "Customer account reference",
                           value: formData.mpesaReference,
-                          onChange: (event) => updateField("mpesaReference", event.target.value),
+                          onChange: (event) =>
+                            updateField("mpesaReference", event.target.value),
                         }}
                       />
                       <div className="sm:col-span-2">
@@ -548,7 +678,11 @@ export default function RegistrationPage() {
                             type: "text",
                             placeholder: "Name for M-Pesa confirmations",
                             value: formData.mpesaAccountName,
-                            onChange: (event) => updateField("mpesaAccountName", event.target.value),
+                            onChange: (event) =>
+                              updateField(
+                                "mpesaAccountName",
+                                event.target.value,
+                              ),
                           }}
                         />
                       </div>
@@ -562,7 +696,8 @@ export default function RegistrationPage() {
                           type: "text",
                           placeholder: "Full name on the card",
                           value: formData.cardHolderName,
-                          onChange: (event) => updateField("cardHolderName", event.target.value),
+                          onChange: (event) =>
+                            updateField("cardHolderName", event.target.value),
                         }}
                       />
                       <AuthField
@@ -572,7 +707,8 @@ export default function RegistrationPage() {
                           type: "email",
                           placeholder: "billing@futurebilling.app",
                           value: formData.billingEmail,
-                          onChange: (event) => updateField("billingEmail", event.target.value),
+                          onChange: (event) =>
+                            updateField("billingEmail", event.target.value),
                         }}
                       />
                       <div className="sm:col-span-2">
@@ -583,7 +719,8 @@ export default function RegistrationPage() {
                             type: "text",
                             placeholder: "4242 4242 4242 4242",
                             value: formData.cardNumber,
-                            onChange: (event) => updateField("cardNumber", event.target.value),
+                            onChange: (event) =>
+                              updateField("cardNumber", event.target.value),
                           }}
                         />
                       </div>
@@ -594,7 +731,8 @@ export default function RegistrationPage() {
                           type: "text",
                           placeholder: "MM/YY",
                           value: formData.cardExpiry,
-                          onChange: (event) => updateField("cardExpiry", event.target.value),
+                          onChange: (event) =>
+                            updateField("cardExpiry", event.target.value),
                         }}
                       />
                       <AuthField
@@ -604,7 +742,8 @@ export default function RegistrationPage() {
                           type: "password",
                           placeholder: "123",
                           value: formData.cardCvc,
-                          onChange: (event) => updateField("cardCvc", event.target.value),
+                          onChange: (event) =>
+                            updateField("cardCvc", event.target.value),
                         }}
                       />
                     </div>
@@ -619,9 +758,12 @@ export default function RegistrationPage() {
                     <IconCheck size={38} stroke={3} />
                   </div>
                   <div className="text-center">
-                    <h3 className="text-2xl font-medium tracking-light text-foreground">Everything looks ready</h3>
+                    <h3 className="text-2xl font-medium tracking-wide text-foreground">
+                      Everything looks ready
+                    </h3>
                     <p className="mt-3 text-sm leading-6 text-foreground/70">
-                      Review your setup details below, then complete onboarding to activate your account.
+                      Review your setup details below, then complete onboarding
+                      to activate your account.
                     </p>
                   </div>
 
@@ -630,22 +772,42 @@ export default function RegistrationPage() {
                       { label: "Username", value: formData.username },
                       { label: "Email", value: formData.email },
                       { label: "Installation", value: formData.location },
-                      { label: "Plan", value: `${selectedPlan.name} · ${selectedPlan.price} / ${selectedPlan.cycle}` },
-                      { label: "Payment", value: formData.paymentMethod === "mpesa" ? "M-Pesa" : "Card" },
-                      { label: "Auth", value: googlePrefill ? "Google + onboarding" : "Email + password" },
+                      {
+                        label: "Plan",
+                        value: `${selectedPlan.name} · ${selectedPlan.price} / ${selectedPlan.cycle}`,
+                      },
+                      {
+                        label: "Payment",
+                        value:
+                          formData.paymentMethod === "mpesa"
+                            ? "M-Pesa"
+                            : "Card",
+                      },
+                      {
+                        label: "Auth",
+                        value: googlePrefill
+                          ? "Google + onboarding"
+                          : "Email + password",
+                      },
                     ].map((item) => (
                       <div
                         key={item.label}
                         className="rounded-3xl border border-border bg-card/85 p-4"
                       >
-                        <p className="text-xs font-medium uppercase tracking-[0.22em] text-foreground/40">{item.label}</p>
-                        <p className="mt-2 text-sm font-medium text-foreground">{item.value}</p>
+                        <p className="text-xs font-medium uppercase tracking-wide text-foreground/40">
+                          {item.label}
+                        </p>
+                        <p className="mt-2 text-sm font-medium text-foreground">
+                          {item.value}
+                        </p>
                       </div>
                     ))}
                   </div>
 
                   <div className="rounded-3xl border border-border bg-card/85 p-5">
-                    <p className="text-xs font-medium uppercase tracking-[0.22em] text-foreground/40">Payment Gateway Details</p>
+                    <p className="text-xs font-medium uppercase tracking-wide text-foreground/40">
+                      Payment Gateway Details
+                    </p>
                     {formData.paymentMethod === "mpesa" ? (
                       <div className="mt-3 space-y-2 text-sm font-medium text-foreground">
                         <p>Phone: {formData.mpesaPhone || "-"}</p>
@@ -657,8 +819,13 @@ export default function RegistrationPage() {
                         <p>Card Holder: {formData.cardHolderName || "-"}</p>
                         <p>Billing Email: {formData.billingEmail || "-"}</p>
                         <p>
-                          Card: {detectCardBrand(formData.cardNumber.replace(/\D/g, ""))} ending{" "}
-                          {formData.cardNumber.replace(/\D/g, "").slice(-4) || "----"}
+                          Card:{" "}
+                          {detectCardBrand(
+                            formData.cardNumber.replace(/\D/g, ""),
+                          )}{" "}
+                          ending{" "}
+                          {formData.cardNumber.replace(/\D/g, "").slice(-4) ||
+                            "----"}
                         </p>
                         <p>Expiry: {formData.cardExpiry || "-"}</p>
                       </div>
@@ -675,7 +842,7 @@ export default function RegistrationPage() {
                     onClick={prevStep}
                     className={cn(
                       "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border px-5 py-3 text-[15px] font-medium transition-all",
-                      "border-border bg-background hover:border-primary/50 hover:bg-primary/5 text-foreground/80 hover:text-foreground"
+                      "border-border bg-background hover:border-primary/50 hover:bg-primary/5 text-foreground/80 hover:text-foreground",
                     )}
                   >
                     <IconChevronLeft size={18} />
@@ -690,22 +857,28 @@ export default function RegistrationPage() {
                   disabled={isLoading}
                   className={cn(
                     "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-6 py-3 text-[15px] font-medium tracking-wide transition-all",
-                    "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70"
+                    "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70",
                   )}
                 >
-                  {isLoading ? "Saving..." : step === 5 ? "Complete Setup" : "Continue"}
+                  {isLoading
+                    ? "Saving..."
+                    : step === 5
+                      ? "Complete Setup"
+                      : "Continue"}
                   <IconArrowRight size={18} />
                 </button>
               </div>
             </form>
 
             <div className="mt-8 border-t border-border pt-6 text-center">
-              <p className="text-xs font-medium uppercase tracking-[0.28em] text-foreground/40">Already have an account?</p>
+              <p className="text-xs font-medium uppercase tracking-wide text-foreground/40">
+                Already have an account?
+              </p>
               <Link
                 href="/login"
                 className={cn(
                   "mt-4 inline-flex cursor-pointer items-center justify-center rounded-2xl border px-6 py-2 text-[15px] font-medium transition-all",
-                  "border-border text-foreground/80 hover:text-foreground hover:border-primary/50 hover:bg-primary/5 shadow-sm"
+                  "border-border text-foreground/80 hover:text-foreground hover:border-primary/50 hover:bg-primary/5 shadow-sm",
                 )}
               >
                 Back to Login
@@ -729,11 +902,13 @@ function AuthField({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-medium tracking-light text-foreground/85">{label}</span>
+      <span className="mb-2 block text-sm font-medium tracking-wide text-foreground/85">
+        {label}
+      </span>
       <div
         className={cn(
           "group flex items-center rounded-3xl border shadow-sm transition-all focus-within:ring-4",
-          "border-border bg-background focus-within:border-primary focus-within:ring-primary/15"
+          "border-border bg-background focus-within:border-primary focus-within:ring-primary/15",
         )}
       >
         <div className="pl-4 transition-colors text-foreground/40 group-focus-within:text-primary">
@@ -743,7 +918,7 @@ function AuthField({
           {...inputProps}
           className={cn(
             "w-full bg-transparent px-3 py-3.5 text-sm font-medium focus:outline-none",
-            "text-foreground placeholder:text-foreground/30"
+            "text-foreground placeholder:text-foreground/30",
           )}
         />
       </div>
@@ -770,7 +945,7 @@ function PaymentTab({
         "inline-flex cursor-pointer items-center justify-center gap-3 rounded-3xl border px-5 py-4 text-[15px] font-medium tracking-wide transition-all",
         active
           ? "border-primary bg-primary/10 text-foreground"
-          : "border-border bg-background text-foreground/60 hover:border-primary/40 hover:bg-primary/5"
+          : "border-border bg-background text-foreground/60 hover:border-primary/40 hover:bg-primary/5",
       )}
     >
       {icon}

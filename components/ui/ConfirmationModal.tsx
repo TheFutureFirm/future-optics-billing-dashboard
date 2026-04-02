@@ -78,13 +78,21 @@ export function ConfirmationModal({
                 {/* Header */}
                 <div className="p-8 flex items-start justify-between">
                   <div className="flex items-center gap-5">
-                    <div className={cn("p-3 rounded-2xl border border-border/60", styles.icon)}>
+                    <div
+                      className={cn(
+                        "p-3 rounded-2xl border border-border/60",
+                        styles.icon,
+                      )}
+                    >
                       <IconAlertTriangle
                         className={cn("w-5 h-5", styles.iconColor)}
                       />
                     </div>
                     <div>
-                      <Dialog.Title as="h3" className="text-xl font-medium text-foreground uppercase tracking-normal">
+                      <Dialog.Title
+                        as="h3"
+                        className="text-xl font-medium text-foreground uppercase tracking-wide"
+                      >
                         {title}
                       </Dialog.Title>
                     </div>
@@ -120,7 +128,7 @@ export function ConfirmationModal({
                       className={cn(
                         "flex-1 h-10 rounded-2xl font-medium transition-all shadow-lg cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider text-xs",
                         styles.button,
-                        isLoading ? "opacity-60 cursor-not-allowed" : ""
+                        isLoading ? "opacity-60 cursor-not-allowed" : "",
                       )}
                     >
                       {isLoading ? (

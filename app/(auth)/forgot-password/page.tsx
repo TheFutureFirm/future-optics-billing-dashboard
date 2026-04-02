@@ -3,7 +3,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { IconArrowLeft, IconArrowRight, IconMail, IconUserSearch } from "@tabler/icons-react";
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconMail,
+  IconUserSearch,
+} from "@tabler/icons-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -51,7 +56,10 @@ export default function ForgotPasswordPage() {
       setIsLoading(false);
     } catch (error) {
       toast.error("Reset request failed", {
-        description: error instanceof Error ? error.message : "Unable to start password reset",
+        description:
+          error instanceof Error
+            ? error.message
+            : "Unable to start password reset",
       });
       setIsLoading(false);
     }
@@ -67,10 +75,15 @@ export default function ForgotPasswordPage() {
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
             <IconUserSearch size={24} />
           </div>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-primary">Recover Access</p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground">Forgot your password?</h1>
+          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+            Recover Access
+          </p>
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground">
+            Forgot your password?
+          </h1>
           <p className="mt-3 max-w-xl text-sm leading-6 text-foreground/70">
-            Enter the email or username tied to your account. We’ll prepare a reset flow for you right away.
+            Enter the email or username tied to your account. We’ll prepare a
+            reset flow for you right away.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-6">
@@ -97,7 +110,7 @@ export default function ForgotPasswordPage() {
               disabled={isLoading}
               className={cn(
                 "inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-semibold tracking-wide transition-all",
-                "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:-translate-y-0.5 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70"
+                "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:-translate-y-0.5 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70",
               )}
             >
               {isLoading ? "Preparing reset..." : "Continue"}

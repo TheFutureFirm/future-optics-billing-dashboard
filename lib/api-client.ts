@@ -32,6 +32,52 @@ export interface PaginatedResponse<T> extends ApiResponse<T[]> {
   };
 }
 
+export type TransactionsView = "daily" | "period";
+
+export type CustomerActionName =
+  | "activate"
+  | "pause"
+  | "refresh"
+  | "deposit"
+  | "extend"
+  | "edit_expiry"
+  | "change_plan"
+  | "delete";
+
+export interface CustomerActionPayload {
+  action: CustomerActionName;
+  amount?: number;
+  months?: number;
+  expiry?: string;
+  packageId?: number;
+}
+
+export interface TransactionRecord {
+  _id?: string;
+  id?: string | number;
+  customer?: string;
+  account?: string;
+  packageTitle?: string;
+  packageName?: string;
+  phone?: string;
+  msisdn?: string;
+  trx?: string;
+  code?: string;
+  transactionId?: string;
+  amount?: number | string;
+  amountPaid?: number | string;
+  status?: string;
+  date?: string;
+  createdAt?: string;
+  transactionDate?: string;
+  paybill?: string;
+  till?: string;
+  name?: string;
+  customerName?: string;
+}
+
+export type AdminSettingsPayload = Record<string, unknown>;
+
 // Token cache (server-side only — this module is only used in route handlers / server actions)
 let _cachedToken: string | null = null;
 let _tokenExpiry: number = 0;
@@ -187,6 +233,7 @@ export async function getCustomers(params?: {
   search?: string;
   status?: string;
   service?: string;
+  type?: "fixed" | "hotspot";
 }) {
   const qs = new URLSearchParams();
   if (params?.page) qs.set("page", String(params.page));
@@ -194,6 +241,7 @@ export async function getCustomers(params?: {
   if (params?.search) qs.set("search", params.search);
   if (params?.status) qs.set("status", params.status);
   if (params?.service) qs.set("service", params.service);
+  if (params?.type) qs.set("type", params.type);
 
   return apiRequest<EkinpayCustomer[]>(`/api/v1/customers?${qs}`);
 }
@@ -233,6 +281,16 @@ export async function updateCustomerStatus(id: string | number, status: "on" | "
   return apiRequest(`/api/v1/customers/${id}/status`, {
     method: "PATCH",
     body: JSON.stringify({ status }),
+  });
+}
+
+export async function performCustomerAction(
+  id: string | number,
+  payload: CustomerActionPayload,
+) {
+  return apiRequest(`/api/v1/customers/${id}/action`, {
+    method: "POST",
+    body: JSON.stringify(payload),
   });
 }
 
@@ -282,9 +340,33 @@ export async function getAnalytics() {
 
 // ─── Transactions ─────────────────────────────────────────────────────────────
 
-export async function getTransactions(customerId?: string | number) {
-  const path = customerId
-    ? `/api/v1/customers/${customerId}/payments`
-    : "/api/v1/transactions";
-  return apiRequest(path);
+export async function getTransactions(view: TransactionsView = "period") {
+  const path =
+    view === "daily" ? "/api/v1/transactions/daily" : "/api/v1/transactions/period";
+  return apiRequest<TransactionRecord[]>(path);
+}
+
+export async function getAdminSettings() {
+  return apiRequest<AdminSettingsPayload>("/api/v1/admin/settings");
+}
+
+export async function updateAdminSettings(payload: AdminSettingsPayload) {
+  return apiRequest<AdminSettingsPayload>("/api/v1/admin/settings", {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function getAdminSettingsCategory(category: string) {
+  return apiRequest<AdminSettingsPayload>(`/api/v1/admin/settings/category/${category}`);
+}
+
+export async function getAdminSetting(key: string) {
+  return apiRequest<AdminSettingsPayload>(`/api/v1/admin/settings/${key}`);
+}
+
+export async function deleteAdminSetting(key: string) {
+  return apiRequest(`/api/v1/admin/settings/${key}`, {
+    method: "DELETE",
+  });
 }

@@ -4,8 +4,8 @@ import { getTransactions } from "@/lib/api-client";
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
-    const customerId = searchParams.get("customerId") || undefined;
-    const result = await getTransactions(customerId);
+    const view = searchParams.get("view") === "daily" ? "daily" : "period";
+    const result = await getTransactions(view);
     return NextResponse.json(result);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to fetch transactions";

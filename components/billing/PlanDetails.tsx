@@ -69,8 +69,8 @@ export default function PlanDetails() {
                 />
               </div>
               <p className="text-xs mt-2 opacity-70">
-                <span className="font-mono">18</span> days remaining until
-                your plan requires update
+                <span className="font-mono">18</span> days remaining until your
+                plan requires update
               </p>
             </div>
           </div>

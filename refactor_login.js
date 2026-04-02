@@ -1,7 +1,8 @@
-const fs = require('fs');
+const fs = require("fs");
 
-const path = 'c:/Users/denni/Documents/future-billing/app/(auth)/login/page.tsx';
-let content = fs.readFileSync(path, 'utf8');
+const path =
+  "c:/Users/denni/Documents/future-billing/app/(auth)/login/page.tsx";
+let content = fs.readFileSync(path, "utf8");
 
 const newReturn = `  return (
     <div className="mx-auto w-full overflow-hidden rounded-[2.5rem] border border-border bg-card/82 dark:bg-card/92 shadow-[0_24px_80px_rgba(15,23,42,0.08)] dark:shadow-[0_28px_90px_rgba(8,10,18,0.58)] backdrop-blur-xl">
@@ -79,7 +80,7 @@ const newReturn = `  return (
 
             <div className="flex items-center gap-4 py-2">
               <div className={cn("h-px flex-1 bg-border/80")} />
-              <span className={cn("text-[11px] font-medium uppercase tracking-[0.28em] text-foreground/40")}>
+              <span className={cn("text-[11px] font-medium uppercase tracking-wide text-foreground/40")}>
                 or
               </span>
               <div className={cn("h-px flex-1 bg-border/80")} />
@@ -186,8 +187,9 @@ const newReturn = `  return (
   );`;
 
 // Find the return statement and replace it entirely
-const regex = /return\s*\(\s*<div className="mx-[^]*?<\/div>\s*\);\s*}\s*function/m;
-content = content.replace(regex, newReturn + '\n}\n\nfunction');
+const regex =
+  /return\s*\(\s*<div className="mx-[^]*?<\/div>\s*\);\s*}\s*function/m;
+content = content.replace(regex, newReturn + "\n}\n\nfunction");
 
-fs.writeFileSync(path, content, 'utf8');
-console.log('Login page refactored successfully.');
+fs.writeFileSync(path, content, "utf8");
+console.log("Login page refactored successfully.");
