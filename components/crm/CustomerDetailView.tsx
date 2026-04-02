@@ -175,7 +175,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-auto">
-              <div className="bg-background/40 border border-white/5 rounded-md overflow-hidden w-full">
+              <div className="bg-background/40 border border-border/60 rounded-md overflow-hidden w-full">
                 <table className="w-full text-left text-[13px]">
                   <tbody className="divide-y divide-white/5">
                     {[
@@ -197,7 +197,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
               
               <div className="flex flex-col">
                 <h3 className="text-sm font-normal text-foreground mb-3">Child Accounts</h3>
-                <div className="h-full min-h-[140px] rounded-md border border-white/5 flex items-center justify-center p-6 text-foreground/40 text-sm font-normal">
+                <div className="h-full min-h-[140px] rounded-md border border-border/60 flex items-center justify-center p-6 text-foreground/40 text-sm font-normal">
                    No child accounts found
                 </div>
               </div>
@@ -261,7 +261,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
 
       {/* Tabs & Content */}
       <div className="space-y-4">
-        <div className="flex items-center gap-3 w-full border-b border-white/5 pb-2">
+        <div className="flex items-center gap-3 w-full border-b border-border/60 pb-2">
           {[
             { id: "traffic", label: "Traffic", icon: IconChartBar },
             { id: "transactions", label: "Transactions", icon: IconReceipt },
@@ -331,14 +331,14 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
 
               <div className="flex flex-col min-h-[300px]">
                 <h4 className="text-sm font-normal text-foreground/60 w-full text-left mb-6">Monthly Data Usage</h4>
-                <div className="flex-1 border-l border-b border-white/5 relative mt-4">
+                <div className="flex-1 border-l border-b border-border/60 relative mt-4">
                     <div className="absolute -left-12 bottom-[0%] text-[12px] text-foreground/40 font-mono">{usageScale[0]}</div>
                     <div className="absolute -left-12 bottom-[33%] text-[12px] text-foreground/40 font-mono">{usageScale[1]}</div>
                     <div className="absolute -left-12 bottom-[66%] text-[12px] text-foreground/40 font-mono">{usageScale[2]}</div>
                     <div className="absolute -left-12 bottom-full text-[12px] text-foreground/40 font-mono">{usageScale[3]}</div>
-                    <div className="absolute w-full border-t border-white/5 bottom-[33%]"></div>
-                    <div className="absolute w-full border-t border-white/5 bottom-[66%]"></div>
-                    <div className="absolute w-full border-t border-white/5 bottom-full"></div>
+                    <div className="absolute w-full border-t border-border/60 bottom-[33%]"></div>
+                    <div className="absolute w-full border-t border-border/60 bottom-[66%]"></div>
+                    <div className="absolute w-full border-t border-border/60 bottom-full"></div>
                 </div>
               </div>
             </div>
@@ -365,10 +365,10 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
               </div>
 
               {/* Data Table */}
-              <div className="overflow-x-auto border border-white/5 rounded-md mt-4">
+              <div className="overflow-x-auto border border-border/60 rounded-md mt-4">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-white/5 border-b border-white/5">
+                    <tr className="bg-white/5 border-b border-border/60">
                       {activeTab === "transactions" && ["TRANS ID", "MPESA CODE", "AMOUNT", "PHONE NUMBER", "PACKAGE ID", "DATE", "METHOD", "STATUS"].map(h => (
                         <th key={h} className="px-4 py-3 text-[12px] font-normal text-foreground/60">{h} <SortArrows/></th>
                       ))}

@@ -78,7 +78,7 @@ export function ConfirmationModal({
                 {/* Header */}
                 <div className="p-8 flex items-start justify-between">
                   <div className="flex items-center gap-5">
-                    <div className={cn("p-3 rounded-2xl border border-white/5", styles.icon)}>
+                    <div className={cn("p-3 rounded-2xl border border-border/60", styles.icon)}>
                       <IconAlertTriangle
                         className={cn("w-5 h-5", styles.iconColor)}
                       />

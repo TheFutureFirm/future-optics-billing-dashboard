@@ -195,7 +195,7 @@ export default function ProfilePage() {
                   Saving here updates the session-backed identity used by the profile page, top bar, support chat, and community chat.
                 </div>
 
-                <div className="pt-4 border-t border-white/5 flex justify-end">
+                <div className="pt-4 border-t border-border/60 flex justify-end">
                   <button
                     onClick={() => void handleSave()}
                     disabled={updateProfile.isPending || !isDirty}

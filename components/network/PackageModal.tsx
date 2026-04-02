@@ -47,7 +47,7 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
   };
 
   const Toggle = ({ name, label, checked }: { name: string, label: string, checked: boolean }) => (
-    <div className="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
+    <div className="flex items-center justify-between py-2 border-b border-border/60 last:border-0">
       <span className="text-[12px] font-medium text-foreground/80">{label}</span>
       <label className="relative inline-flex items-center cursor-pointer">
         <input type="checkbox" name={name} checked={checked} onChange={handleChange} className="sr-only peer" />
@@ -212,10 +212,10 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
           
         </div>
 
-        <div className="bg-background/30 rounded-xl p-4 border border-white/5 space-y-1 mt-4">
+        <div className="bg-background/30 rounded-xl p-4 border border-border/60 space-y-1 mt-4">
           <Toggle name="dataLimit" label="Data Limit" checked={formData.dataLimit} />
           
-          <div className="grid grid-cols-2 gap-4 pt-3 pb-1 border-b border-white/5">
+          <div className="grid grid-cols-2 gap-4 pt-3 pb-1 border-b border-border/60">
             <div className="space-y-1.5">
               <label className="text-[12px] font-medium text-foreground/80">Tax Percentage (Optional)</label>
               <input 

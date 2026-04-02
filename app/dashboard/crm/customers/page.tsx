@@ -129,7 +129,7 @@ export default function CustomersPage() {
         {/* Stats Row */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="bg-card backdrop-blur-md border border-white/10 dark:border-white/5 rounded-2xl p-6 flex items-center justify-between group hover:border-primary/20 transition-all shadow-sm">
+            <div key={stat.label} className="bg-card backdrop-blur-md border border-white/10 dark:border-border/60 rounded-2xl p-6 flex items-center justify-between group hover:border-primary/20 transition-all shadow-sm">
               <div>
                 <p className="text-[11px] font-normal text-foreground/50 uppercase tracking-wider mb-1.5">{stat.label}</p>
                 <h3 className="text-3xl font-mono font-medium tracking-normal">{stat.val}</h3>
@@ -142,7 +142,7 @@ export default function CustomersPage() {
         </div>
 
         {/* Filters Grid */}
-        <div className="bg-card/40 backdrop-blur-md border border-white/10 dark:border-white/5 rounded-2xl p-6 shadow-sm">
+        <div className="bg-card/40 backdrop-blur-md border border-white/10 dark:border-border/60 rounded-2xl p-6 shadow-sm">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { label: "Site", options: filterOptions.sites, icon: IconUsers },
@@ -188,10 +188,10 @@ export default function CustomersPage() {
           }
         />
 
-        <div className="bg-card border my-18 border-white/10 dark:border-white/5 rounded-2xl overflow-x-auto shadow-sm no-scrollbar">
+        <div className="bg-card border my-18 border-white/10 dark:border-border/60 rounded-2xl overflow-x-auto shadow-sm no-scrollbar">
           <table className="w-full text-left border-collapse min-w-[1000px]">
             <thead>
-              <tr className="bg-white/5 border-b border-white/10 dark:border-white/5">
+              <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
                 <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">Full Name</th>
                 <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">Account</th>
                 <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">Phone</th>

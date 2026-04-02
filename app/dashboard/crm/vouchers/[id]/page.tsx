@@ -85,7 +85,7 @@ export default function VoucherDetailsPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-4 bg-card border border-white/10 dark:border-white/5 rounded-2xl p-6 shadow-sm flex flex-col justify-center">
+          <div className="lg:col-span-4 bg-card border border-white/10 dark:border-border/60 rounded-2xl p-6 shadow-sm flex flex-col justify-center">
             <h3 className="text-[13px] font-medium text-foreground/80 mb-4">Package Details</h3>
             <div className="space-y-3">
               <p className="text-sm"><span className="font-medium text-foreground/60 mr-2">Name:</span>{voucher?.packageName || "-"}</p>
@@ -94,18 +94,18 @@ export default function VoucherDetailsPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-8 bg-card border border-white/10 dark:border-white/5 rounded-2xl p-6 shadow-sm flex flex-col justify-center">
+          <div className="lg:col-span-8 bg-card border border-white/10 dark:border-border/60 rounded-2xl p-6 shadow-sm flex flex-col justify-center">
             <h3 className="text-[13px] font-medium text-foreground/80 mb-4">Voucher Statistics</h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div className="bg-background/40 border border-white/5 rounded-xl p-5">
+              <div className="bg-background/40 border border-border/60 rounded-xl p-5">
                 <span className="text-3xl font-mono font-medium block mb-1">{voucher?.totalVouchers || codes.length || 0}</span>
                 <span className="text-xs text-foreground/50">Total Vouchers</span>
               </div>
-              <div className="bg-background/40 border border-white/5 rounded-xl p-5">
+              <div className="bg-background/40 border border-border/60 rounded-xl p-5">
                 <span className="text-3xl font-mono font-medium block mb-1">{voucher?.unused ?? codes.filter((code: any) => code.status === "Unused").length}</span>
                 <span className="text-xs text-foreground/50">Unused Vouchers</span>
               </div>
-              <div className="bg-background/40 border border-white/5 rounded-xl p-5">
+              <div className="bg-background/40 border border-border/60 rounded-xl p-5">
                 <span className="text-3xl font-mono font-medium block mb-1">{voucher?.used ?? codes.filter((code: any) => code.status === "Used").length}</span>
                 <span className="text-xs text-foreground/50">Used Vouchers</span>
               </div>
@@ -113,11 +113,11 @@ export default function VoucherDetailsPage() {
           </div>
         </div>
 
-        <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl overflow-hidden shadow-sm">
+        <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[1000px]">
               <thead>
-                <tr className="bg-white/5 border-b border-white/10 dark:border-white/5">
+                <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
                   <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">Code</th>
                   <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">Status</th>
                   <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">Used By</th>

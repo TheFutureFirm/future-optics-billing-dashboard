@@ -37,22 +37,22 @@ export default function ACSManagementPage() {
         <DashboardHeader title="ACS Management" subtitle="TR-069 device inventory loaded from the API" />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl p-5 shadow-sm">
+          <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl p-5 shadow-sm">
             <div className="flex justify-between items-start mb-4"><div className="p-2.5 bg-primary/10 text-primary rounded-xl"><IconRouter size={20} /></div><span className="text-[11px] font-medium bg-green-500/10 text-green-500 px-2 py-0.5 rounded uppercase tracking-wider">API</span></div>
             <h3 className="text-3xl font-mono font-medium text-foreground mb-1">{entries.length}</h3>
             <p className="text-[13px] font-medium text-foreground/60 uppercase tracking-widest">Total Managed CPEs</p>
           </div>
-          <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl p-5 shadow-sm">
+          <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl p-5 shadow-sm">
             <div className="flex justify-between items-start mb-4"><div className="p-2.5 bg-green-500/10 text-green-500 rounded-xl"><IconActivity size={20} /></div></div>
             <h3 className="text-3xl font-mono font-medium text-foreground mb-1">{onlineCount}</h3>
             <p className="text-[13px] font-medium text-foreground/60 uppercase tracking-widest">Online Nodes</p>
           </div>
-          <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl p-5 shadow-sm">
+          <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl p-5 shadow-sm">
             <div className="flex justify-between items-start mb-4"><div className="p-2.5 bg-amber-500/10 text-amber-500 rounded-xl"><IconCloudDownload size={20} /></div></div>
             <h3 className="text-3xl font-mono font-medium text-foreground mb-1">{pendingUpgrades}</h3>
             <p className="text-[13px] font-medium text-foreground/60 uppercase tracking-widest">Pending FW Upgrades</p>
           </div>
-          <div className="bg-primary border border-white/10 dark:border-white/5 rounded-2xl p-5 shadow-sm flex flex-col justify-center items-center text-center relative overflow-hidden group cursor-pointer hover:bg-primary-hover transition-colors">
+          <div className="bg-primary border border-white/10 dark:border-border/60 rounded-2xl p-5 shadow-sm flex flex-col justify-center items-center text-center relative overflow-hidden group cursor-pointer hover:bg-primary-hover transition-colors">
             <IconSettings size={32} className="text-white mb-2 group-hover:rotate-90 transition-transform duration-500" />
             <h3 className="text-lg font-medium text-white">Global Policy</h3>
             <p className="text-xs text-white/80 mt-1">Mass configure TR-069 nodes</p>
@@ -69,11 +69,11 @@ export default function ACSManagementPage() {
           rightElement={<Button variant="outline" className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-medium uppercase tracking-wider gap-2 px-4 transition-all cursor-pointer"><IconCloudDownload size={18} /> Push Firmware Base</Button>}
         />
 
-        <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl overflow-hidden shadow-default">
+        <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl overflow-hidden shadow-default">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[950px]">
               <thead>
-                <tr className="bg-white/5 border-b border-white/10 dark:border-white/5">
+                <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
                   <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">MAC Address</th>
                   <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">Customer</th>
                   <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">IP Address</th>

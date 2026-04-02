@@ -155,7 +155,7 @@ export function FloatingSupportChat() {
               <div key={msg.id} className={cn("flex items-end gap-2", msg.isOwn ? "flex-row-reverse" : "flex-row")}>
                 <UserAvatar name={msg.author?.fullName || msg.author?.username || (msg.from === "support" ? "Support Team" : "You")} size="sm" className="shrink-0" />
                 <div className={cn("flex flex-col max-w-[80%]", msg.isOwn ? "items-end" : "items-start")}>
-                  <div className={cn("px-4 py-2 rounded-2xl text-[13px] shadow-sm", msg.isOwn ? "bg-primary text-white rounded-br-sm" : "bg-white/5 border border-white/5 text-foreground rounded-bl-sm")}>
+                  <div className={cn("px-4 py-2 rounded-2xl text-[13px] shadow-sm", msg.isOwn ? "bg-primary text-white rounded-br-sm" : "bg-white/5 border border-border/60 text-foreground rounded-bl-sm")}>
                     {msg.text ? <p>{msg.text}</p> : null}
                     {msg.attachments?.length ? (
                       <div className="mt-2 space-y-2">

@@ -280,12 +280,12 @@ export default function AdminCompaniesPage() {
                     </Button>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 border-t border-white/5 pt-4">
+                  <div className="grid grid-cols-3 gap-2 border-t border-border/60 pt-4">
                     <div className="text-center">
                        <p className="text-[10px] text-foreground/40 uppercase tracking-widest mb-1">Expiry</p>
                        <p className="text-xs font-mono text-foreground/80">{company.expiryDate}</p>
                     </div>
-                    <div className="text-center border-x border-white/5">
+                    <div className="text-center border-x border-border/60">
                        <p className="text-[10px] text-foreground/40 uppercase tracking-widest mb-1">Users</p>
                        <p className="text-xs font-mono text-foreground/80">{company.users.toLocaleString()}</p>
                     </div>
@@ -350,7 +350,7 @@ export default function AdminCompaniesPage() {
                </div>
              </div>
              
-             <div className="pt-4 flex items-center justify-end gap-3 border-t border-white/5 mt-6">
+             <div className="pt-4 flex items-center justify-end gap-3 border-t border-border/60 mt-6">
                 <Button type="button" variant="outline" onClick={() => setIsCreateModalOpen(false)} className="h-10 rounded-xl border-white/10 bg-transparent text-xs uppercase tracking-wider cursor-pointer">
                   Cancel
                 </Button>
@@ -392,7 +392,7 @@ export default function AdminCompaniesPage() {
                </div>
              </div>
              
-             <div className="pt-4 flex items-center justify-end gap-3 border-t border-white/5 mt-6">
+             <div className="pt-4 flex items-center justify-end gap-3 border-t border-border/60 mt-6">
                 <Button type="button" variant="outline" onClick={() => setIsEditModalOpen(false)} className="h-10 rounded-xl border-white/10 bg-transparent text-xs uppercase tracking-wider cursor-pointer">
                   Cancel
                 </Button>

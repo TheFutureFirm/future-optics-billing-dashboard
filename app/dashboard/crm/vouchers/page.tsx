@@ -110,11 +110,11 @@ export default function VouchersPage() {
         </div>
 
         {/* Table Container */}
-        <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl overflow-hidden shadow-sm">
+        <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[900px]">
               <thead>
-                <tr className="bg-white/5 border-b border-white/10 dark:border-white/5">
+                <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
                   <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">Package Name</th>
                   <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">Price</th>
                   <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">Validity</th>

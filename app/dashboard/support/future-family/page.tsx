@@ -210,7 +210,7 @@ export default function FutureFamilyPage() {
             { label: "Live Active", value: isFetching ? "Syncing" : "Connected", icon: IconBroadcast, color: "text-cyan-400", border: "hover:border-cyan-500/20", glow: "from-cyan-500/0 via-cyan-500/40 to-cyan-500/0" },
           ].map((stat) => (
             <div key={stat.label} className={cn(
-              "group relative bg-card/40 backdrop-blur-3xl border border-white/5 rounded-2xl p-4 flex items-center gap-4 transition-all duration-300 hover:-translate-y-0.5",
+              "group relative bg-card/40 backdrop-blur-3xl border border-border/60 rounded-2xl p-4 flex items-center gap-4 transition-all duration-300 hover:-translate-y-0.5",
               stat.border
             )}>
               <div className={cn("absolute inset-x-0 top-0 h-px bg-linear-to-r opacity-0 group-hover:opacity-100 transition-opacity", stat.glow)} />
@@ -226,17 +226,17 @@ export default function FutureFamilyPage() {
         </div>
 
         {/* Visual Separator */}
-        <div className="w-full border-t border-white/5 pt-12" />
+        <div className="w-full border-t border-border/60 pt-12" />
 
         {/* Main Interface Layout */}
         <div className="flex gap-5 flex-1 min-h-0 overflow-hidden relative">
 
           {/* === SIDEBAR: Rooms === */}
           <aside className={cn(
-            "w-full lg:w-[320px] shrink-0 bg-card/50 backdrop-blur-3xl border border-white/5 lg:rounded-3xl flex flex-col overflow-hidden transition-all duration-300",
+            "w-full lg:w-[320px] shrink-0 bg-card/50 backdrop-blur-3xl border border-border/60 lg:rounded-3xl flex flex-col overflow-hidden transition-all duration-300",
             activeMobileView === "list" ? "translate-x-0" : "-translate-x-full lg:translate-x-0 hidden lg:flex"
           )}>
-            <div className="p-5 border-b border-white/5 space-y-4">
+            <div className="p-5 border-b border-border/60 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-medium tracking-wide">Channels</h3>
                 <Button onClick={() => setShowCreateRoom(!showCreateRoom)} size="sm" className="h-8 px-3 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all text-[11px] font-medium uppercase tracking-widest">
@@ -245,7 +245,7 @@ export default function FutureFamilyPage() {
               </div>
 
               {showCreateRoom && (
-                <div className="space-y-3 bg-white/5 p-4 rounded-2xl border border-white/5 animate-in slide-in-from-top-2">
+                <div className="space-y-3 bg-white/5 p-4 rounded-2xl border border-border/60 animate-in slide-in-from-top-2">
                   <input value={newChannel.name} onChange={e => setNewChannel(p => ({ ...p, name: e.target.value }))} placeholder="Room Name" className="w-full h-9 rounded-xl bg-background/50 border border-white/10 px-3 text-xs focus:outline-none focus:ring-1 focus:ring-primary/40" />
                   <textarea value={newChannel.topic} onChange={e => setNewChannel(p => ({ ...p, topic: e.target.value }))} placeholder="Topic..." rows={2} className="w-full rounded-xl bg-background/50 border border-white/10 px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-primary/40 resize-none" />
                   <Button onClick={handleCreateChannel} disabled={createChannel.isPending} className="w-full h-9 rounded-xl text-xs font-medium uppercase tracking-widest bg-primary text-white shadow-lg shadow-primary/20">
@@ -281,13 +281,13 @@ export default function FutureFamilyPage() {
 
           {/* === MAIN: Chat === */}
           <main className={cn(
-            "flex-1 bg-card/50 backdrop-blur-3xl border border-white/5 lg:rounded-3xl flex flex-col overflow-hidden min-w-0 h-full transition-all duration-300",
+            "flex-1 bg-card/50 backdrop-blur-3xl border border-border/60 lg:rounded-3xl flex flex-col overflow-hidden min-w-0 h-full transition-all duration-300",
             activeMobileView === "chat" ? "translate-x-0" : (activeMobileView === "list" ? "hidden lg:flex" : "hidden lg:flex")
           )}>
             {activeChannel ? (
               <>
                 {/* Chat Header */}
-                <header className="px-5 py-4 border-b border-white/5 bg-white/5 flex items-center justify-between shrink-0">
+                <header className="px-5 py-4 border-b border-border/60 bg-white/5 flex items-center justify-between shrink-0">
                   <div className="flex items-center gap-3 min-w-0">
                     <button onClick={() => setActiveMobileView("list")} className="lg:hidden p-2 -ml-2 text-foreground/40 hover:text-foreground cursor-pointer transition-colors">
                       <IconArrowLeft size={20} />
@@ -322,7 +322,7 @@ export default function FutureFamilyPage() {
                             <div className="max-w-[85%] space-y-1.5">
                                <div className={cn(
                                  "rounded-2xl px-4 py-3 shadow-2xl relative transition-all duration-300",
-                                 m.kind === "announcement" ? "bg-amber-500/10 border border-amber-500/20 text-foreground" : (self ? "bg-primary text-white rounded-br-sm shadow-primary/20" : "bg-white/5 border border-white/5 text-foreground/90 rounded-bl-sm backdrop-blur-2xl")
+                                 m.kind === "announcement" ? "bg-amber-500/10 border border-amber-500/20 text-foreground" : (self ? "bg-primary text-white rounded-br-sm shadow-primary/20" : "bg-white/5 border border-border/60 text-foreground/90 rounded-bl-sm backdrop-blur-2xl")
                                )}>
                                   <div className={cn("flex items-center gap-2 mb-1.5 text-[10px] font-medium tracking-wide", self ? "text-white/60" : "text-foreground/30")}>
                                      <span>{m.author.fullName || m.author.username}</span>
@@ -339,7 +339,7 @@ export default function FutureFamilyPage() {
                                {/* Reactions */}
                                <div className={cn("flex flex-wrap gap-1.5", self ? "justify-end" : "justify-start")}>
                                   {groupReactions(m.reactions || []).map(r => (
-                                    <button key={r.emoji} onClick={() => void handleReaction(m.id, r.emoji)} className="bg-white/5 border border-white/5 px-2 py-1 rounded-lg text-[10px] hover:border-primary/40 transition-all cursor-pointer">
+                                    <button key={r.emoji} onClick={() => void handleReaction(m.id, r.emoji)} className="bg-white/5 border border-border/60 px-2 py-1 rounded-lg text-[10px] hover:border-primary/40 transition-all cursor-pointer">
                                       {r.emoji} {r.count}
                                     </button>
                                   ))}
@@ -363,9 +363,9 @@ export default function FutureFamilyPage() {
                 </div>
 
                 {/* PREMIUM INPUT BAR */}
-                <div className="p-5 bg-white/2 border-t border-white/5 shrink-0">
-                  <div className="bg-background/40 border border-white/5 rounded-[24px] overflow-hidden focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/5 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
-                    <div className="px-5 py-1.5 text-[10px] font-mono text-foreground/20 border-b border-white/5 flex items-center justify-between">
+                <div className="p-5 bg-white/2 border-t border-border/60 shrink-0">
+                  <div className="bg-background/40 border border-border/60 rounded-[24px] overflow-hidden focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/5 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
+                    <div className="px-5 py-1.5 text-[10px] font-mono text-foreground/20 border-b border-border/60 flex items-center justify-between">
                        <span>{typingText || "Community Mode"}</span>
                        {announcementMode && <span className="text-amber-400 uppercase tracking-widest font-bold">Public Announcement</span>}
                     </div>
@@ -408,10 +408,10 @@ export default function FutureFamilyPage() {
 
           {/* === ASIDE: Pulse/Members === */}
           <aside className={cn(
-            "w-full lg:w-[280px] shrink-0 bg-card/50 backdrop-blur-3xl border border-white/5 lg:rounded-3xl flex flex-col overflow-hidden transition-all duration-300",
+            "w-full lg:w-[280px] shrink-0 bg-card/50 backdrop-blur-3xl border border-border/60 lg:rounded-3xl flex flex-col overflow-hidden transition-all duration-300",
             activeMobileView === "info" ? "translate-x-0" : (activeMobileView === "chat" ? "hidden lg:flex" : "hidden lg:flex")
           )}>
-             <div className="p-5 border-b border-white/5 flex items-center justify-between">
+             <div className="p-5 border-b border-border/60 flex items-center justify-between">
                 <h3 className="text-sm font-medium tracking-wide">Community Pulse</h3>
                 <button onClick={() => setActiveMobileView("chat")} className="lg:hidden p-2 -mr-2 text-foreground/40 cursor-pointer"><IconArrowLeft size={18} /></button>
              </div>
@@ -432,7 +432,7 @@ export default function FutureFamilyPage() {
                    </div>
                 </div>
 
-                <div className="space-y-3 pt-6 border-t border-white/5">
+                <div className="space-y-3 pt-6 border-t border-border/60">
                    <p className="text-[10px] uppercase tracking-widest text-foreground/30 font-bold">Resources</p>
                    <div className="space-y-4">
                       {resources.map(r => (

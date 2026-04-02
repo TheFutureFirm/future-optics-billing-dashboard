@@ -83,10 +83,10 @@ export default function OrderDetailsPage() {
           
           {/* Main Details Column */}
           <div className="lg:col-span-2 space-y-8">
-             <div className="group relative bg-card/60 backdrop-blur-3xl border border-white/5 rounded-3xl p-8 shadow-sm overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:border-white/10">
+             <div className="group relative bg-card/60 backdrop-blur-3xl border border-border/60 rounded-3xl p-8 shadow-sm overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:border-white/10">
                 <div className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-white/5 gap-4 relative z-10">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-border/60 gap-4 relative z-10">
                   <div>
                     <h3 className="text-xl font-medium tracking-wide text-foreground mb-1.5">Receipt Highlights</h3>
                     <p className="text-xs text-foreground/50 tracking-wide font-mono">Processed on {order.date}</p>
@@ -101,7 +101,7 @@ export default function OrderDetailsPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-8 border-b border-white/5 relative z-10">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-8 border-b border-border/60 relative z-10">
                    <div>
                      <p className="text-[10px] uppercase font-medium tracking-widest text-foreground/40 mb-2">Amount Paid</p>
                      <p className="text-2xl font-medium font-mono tracking-wide text-foreground">
@@ -163,10 +163,10 @@ export default function OrderDetailsPage() {
                     </div>
 
                     <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                      <div className={cn("flex items-center justify-center w-10 h-10 rounded-full border-4 border-card shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-lg relative z-10", isSuccess ? "bg-emerald-500 text-white shadow-emerald-500/20" : "bg-white/5 text-foreground/40 shadow-none border-white/5")}>
+                      <div className={cn("flex items-center justify-center w-10 h-10 rounded-full border-4 border-card shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-lg relative z-10", isSuccess ? "bg-emerald-500 text-white shadow-emerald-500/20" : "bg-white/5 text-foreground/40 shadow-none border-border/60")}>
                         {isSuccess ? <IconCheck size={18} stroke={2.5} /> : <IconReceipt2 size={18} stroke={1.5} />}
                       </div>
-                      <div className={cn("w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] border p-5 rounded-2xl shadow-sm transition-all", isSuccess ? "bg-emerald-500/10 border-emerald-500/20 hover:bg-emerald-500/20" : "bg-white/5 border-white/5 opacity-60")}>
+                      <div className={cn("w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] border p-5 rounded-2xl shadow-sm transition-all", isSuccess ? "bg-emerald-500/10 border-emerald-500/20 hover:bg-emerald-500/20" : "bg-white/5 border-border/60 opacity-60")}>
                         <div className="flex items-center justify-between mb-2">
                           <h5 className={cn("font-medium text-[13px] tracking-wide", isSuccess ? "text-emerald-400" : "text-foreground/50")}>Service Provisioned</h5>
                         </div>
@@ -185,8 +185,8 @@ export default function OrderDetailsPage() {
           <div className="space-y-8">
 
              {/* Company Snippet */}
-             <div className="bg-card/60 backdrop-blur-3xl border border-white/5 rounded-3xl shadow-sm p-8 transition-all duration-300 hover:border-white/10">
-                <div className="flex items-center gap-4 border-b border-white/5 pb-5 mb-5">
+             <div className="bg-card/60 backdrop-blur-3xl border border-border/60 rounded-3xl shadow-sm p-8 transition-all duration-300 hover:border-white/10">
+                <div className="flex items-center gap-4 border-b border-border/60 pb-5 mb-5">
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20 shrink-0">
                     <IconBuildingSkyscraper size={24} stroke={1.5} />
                   </div>
@@ -223,7 +223,7 @@ export default function OrderDetailsPage() {
              </div>
 
              {/* Action Panel */}
-             <div className="bg-card/60 backdrop-blur-3xl border border-white/5 rounded-3xl shadow-sm p-8 space-y-4 transition-all duration-300 hover:border-white/10">
+             <div className="bg-card/60 backdrop-blur-3xl border border-border/60 rounded-3xl shadow-sm p-8 space-y-4 transition-all duration-300 hover:border-white/10">
                  <h4 className="text-[11px] font-medium uppercase tracking-widest text-foreground/50 mb-5">Administrative Actions</h4>
                  
                  <Button className="w-full justify-start h-12 bg-primary/10 text-primary border border-primary/20 hover:bg-primary hover:text-white rounded-xl text-[11px] font-medium uppercase tracking-widest transition-all cursor-pointer shadow-none relative overflow-hidden group">

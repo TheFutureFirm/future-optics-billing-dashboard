@@ -47,7 +47,7 @@ export default function AdminStatsGrid() {
         <div 
           key={i} 
           className={cn(
-            "group relative bg-card/40 backdrop-blur-3xl border border-white/5 rounded-2xl p-4 flex items-center gap-4 overflow-hidden transition-all duration-300",
+            "group relative bg-card/40 backdrop-blur-3xl border border-border/60 rounded-2xl p-4 flex items-center gap-4 overflow-hidden transition-all duration-300",
             "hover:-translate-y-0.5 hover:shadow-lg hover:bg-card/60 cursor-pointer",
             stat.borderColor
           )}

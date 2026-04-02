@@ -28,7 +28,7 @@ export function ExtendExpiryModal({ isOpen, onClose, customerName }: ExtendExpir
     >
       <div className="space-y-6">
         {/* Calendar Picker */}
-        <div className="bg-background/40 rounded-2xl border border-white/5 p-4 space-y-4">
+        <div className="bg-background/40 rounded-2xl border border-border/60 p-4 space-y-4">
           <div className="flex items-center justify-between px-2">
             <button className="p-1.5 rounded-lg hover:bg-white/5 text-foreground/40 transition-colors">
               <IconChevronLeft size={18} />

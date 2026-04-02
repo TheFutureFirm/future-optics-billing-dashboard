@@ -75,7 +75,7 @@ export default function TicketsPage() {
             { label: "Tickets Due", val: tickets.filter(t => t.status === "Assigned").length.toString(), icon: IconTool, color: "text-teal-500", bg: "bg-teal-500/10", border: "border-teal-500/20" },
             { label: "Converted Tickets", val: "0", icon: IconCheckbox, color: "text-green-500", bg: "bg-green-500/10", border: "border-green-500/20" },
           ].map((stat, i) => (
-            <div key={i} className="bg-card backdrop-blur-md border border-white/10 dark:border-white/5 rounded-2xl p-6 flex items-center justify-between group hover:border-primary/20 transition-all shadow-sm">
+            <div key={i} className="bg-card backdrop-blur-md border border-white/10 dark:border-border/60 rounded-2xl p-6 flex items-center justify-between group hover:border-primary/20 transition-all shadow-sm">
               <div>
                 <p className="text-[11px] font-normal text-foreground/50 uppercase tracking-wider mb-1.5">{stat.label}</p>
                 <h3 className="text-3xl font-mono font-medium tracking-normal">{stat.val}</h3>
@@ -88,9 +88,9 @@ export default function TicketsPage() {
         </div>
 
         {/* Table Container */}
-        <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl overflow-hidden shadow-sm">
+        <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl overflow-hidden shadow-sm">
           {/* Header */}
-          <div className="p-6 border-b border-white/10 dark:border-white/5 bg-background/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="p-6 border-b border-white/10 dark:border-border/60 bg-background/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <select className="bg-background/50 border border-white/10 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-primary/40 appearance-none cursor-pointer">
                 <option>10</option>
@@ -117,7 +117,7 @@ export default function TicketsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[900px]">
               <thead>
-                <tr className="bg-white/5 border-b border-white/10 dark:border-white/5">
+                <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
                   <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">Ticket #</th>
                   <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">Subject</th>
                   <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">Customer</th>
@@ -189,7 +189,7 @@ export default function TicketsPage() {
             </table>
             
             {/* Pagination Footer */}
-            <div className="px-6 py-4 border-t border-white/10 dark:border-white/5 bg-background/30 text-xs text-foreground/50">
+            <div className="px-6 py-4 border-t border-white/10 dark:border-border/60 bg-background/30 text-xs text-foreground/50">
               Showing 1 to {tickets.length} of {tickets.length} entries
             </div>
           </div>

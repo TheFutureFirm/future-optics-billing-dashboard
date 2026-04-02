@@ -99,7 +99,7 @@ export function SiteModal({ isOpen, onClose, onSubmit, isLoading }: SiteModalPro
           </div>
         </div>
 
-        <div className="pt-4 flex justify-end gap-3 border-t border-white/5 mt-6">
+        <div className="pt-4 flex justify-end gap-3 border-t border-border/60 mt-6">
           <Button type="button" variant="outline" onClick={onClose} className="px-6 rounded-xl border-white/10 hover:bg-white/5 cursor-pointer">
             Cancel
           </Button>

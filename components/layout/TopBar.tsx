@@ -65,7 +65,7 @@ export default function TopBar() {
         <div className="h-6 w-px bg-white/10 hidden sm:block" />
 
         {/* System Online / Refresh (Moved from DashboardHeader) */}
-        <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-background/50 backdrop-blur-md rounded-xl border border-white/5">
+        <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-background/50 backdrop-blur-md rounded-xl border border-border/60">
           <div className="flex items-center gap-1.5">
             <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
             <span className="text-[10px] font-medium text-foreground/40 uppercase tracking-widest">System Online</span>

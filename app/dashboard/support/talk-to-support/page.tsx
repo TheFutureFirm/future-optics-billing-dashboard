@@ -179,7 +179,7 @@ export default function TalkToSupportPage() {
             { label: "WhatsApp", value: "Open WhatsApp", icon: IconBrandWhatsapp, color: "text-green-400", border: "hover:border-green-500/20", glow: "from-green-500/0 via-green-500/40 to-green-500/0" },
           ].map((stat) => (
             <div key={stat.label} className={cn(
-              "group relative bg-card/40 backdrop-blur-3xl border border-white/5 rounded-2xl p-4 flex items-center gap-4 transition-all duration-300 hover:-translate-y-0.5 shadow-lg",
+              "group relative bg-card/40 backdrop-blur-3xl border border-border/60 rounded-2xl p-4 flex items-center gap-4 transition-all duration-300 hover:-translate-y-0.5 shadow-lg",
               stat.border
             )}>
               <div className={cn("absolute inset-x-0 top-0 h-px bg-linear-to-r opacity-0 group-hover:opacity-100 transition-opacity", stat.glow)} />
@@ -195,15 +195,15 @@ export default function TalkToSupportPage() {
         </div>
 
         {/* Visual Separator */}
-        <div className="w-full border-t border-white/5 pt-12" />
+        <div className="w-full border-t border-border/60 pt-12" />
 
         <div className="flex gap-5 flex-1 min-h-0 overflow-hidden relative">
           {/* Thread List Sidebar */}
           <aside className={cn(
-            "w-full lg:w-[320px] shrink-0 bg-card/50 backdrop-blur-3xl border border-white/5 lg:rounded-3xl flex flex-col overflow-hidden transition-all duration-300",
+            "w-full lg:w-[320px] shrink-0 bg-card/50 backdrop-blur-3xl border border-border/60 lg:rounded-3xl flex flex-col overflow-hidden transition-all duration-300",
             showMobileList ? "translate-x-0" : "-translate-x-full lg:translate-x-0 hidden lg:flex"
           )}>
-            <div className="p-5 border-b border-white/5 space-y-4">
+            <div className="p-5 border-b border-border/60 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-medium tracking-wide flex items-center gap-2">
                    <IconHistory size={16} className="text-primary" /> Active Threads
@@ -214,7 +214,7 @@ export default function TalkToSupportPage() {
               </div>
 
               {showNewThread && (
-                <div className="space-y-2 bg-white/5 p-3 rounded-2xl border border-white/5 animate-in slide-in-from-top-2">
+                <div className="space-y-2 bg-white/5 p-3 rounded-2xl border border-border/60 animate-in slide-in-from-top-2">
                    <input value={subject} onChange={e => setSubject(e.target.value)} placeholder="Subject..." className="w-full h-8 rounded-lg bg-background/50 border border-white/10 px-3 text-xs focus:outline-none" />
                    <Button onClick={async () => { const t = await createThread.mutateAsync({ subject }); setSelectedThreadId(t.id); setSubject(""); setShowNewThread(false); setShowMobileList(false); }} className="w-full h-8 rounded-lg bg-primary text-white text-xs">Start</Button>
                 </div>
@@ -222,7 +222,7 @@ export default function TalkToSupportPage() {
 
               <div className="relative">
                  <IconSearch size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground/30" />
-                 <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Search..." className="w-full h-9 bg-white/5 border border-white/5 rounded-xl pl-9 pr-4 text-xs focus:outline-none focus:ring-1 focus:ring-primary/20" />
+                 <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Search..." className="w-full h-9 bg-white/5 border border-border/60 rounded-xl pl-9 pr-4 text-xs focus:outline-none focus:ring-1 focus:ring-primary/20" />
               </div>
             </div>
 
@@ -252,13 +252,13 @@ export default function TalkToSupportPage() {
 
           {/* Main Chat Interface */}
           <section className={cn(
-            "flex-1 bg-card/50 backdrop-blur-3xl border border-white/5 lg:rounded-3xl flex flex-col overflow-hidden min-w-0 h-full transition-all duration-300",
+            "flex-1 bg-card/50 backdrop-blur-3xl border border-border/60 lg:rounded-3xl flex flex-col overflow-hidden min-w-0 h-full transition-all duration-300",
             !showMobileList ? "translate-x-0" : "translate-x-full lg:translate-x-0 hidden lg:flex"
           )}>
             {activeThread ? (
               <>
                 {/* Chat Header */}
-                <header className="px-5 py-4 border-b border-white/5 bg-white/5 flex items-center justify-between shrink-0">
+                <header className="px-5 py-4 border-b border-border/60 bg-white/5 flex items-center justify-between shrink-0">
                   <div className="flex items-center gap-3 min-w-0">
                     <button onClick={() => setShowMobileList(true)} className="lg:hidden p-2 -ml-2 text-foreground/40 hover:text-foreground cursor-pointer transition-colors">
                       <IconArrowLeft size={20} />
@@ -290,7 +290,7 @@ export default function TalkToSupportPage() {
                          <div className="max-w-[85%] space-y-1.5">
                             <div className={cn(
                               "rounded-2xl px-4 py-3 shadow-2xl relative transition-all duration-300",
-                              m.isOwn ? "bg-primary text-white rounded-br-sm shadow-primary/20" : "bg-white/5 border border-white/5 text-foreground/90 rounded-bl-sm backdrop-blur-2xl"
+                              m.isOwn ? "bg-primary text-white rounded-br-sm shadow-primary/20" : "bg-white/5 border border-border/60 text-foreground/90 rounded-bl-sm backdrop-blur-2xl"
                             )}>
                                <p className="text-[13.5px] leading-relaxed whitespace-pre-wrap">{m.text}</p>
                                {m.attachments?.map(a => (
@@ -313,9 +313,9 @@ export default function TalkToSupportPage() {
                 </div>
 
                 {/* PREMIUM INPUT BAR */}
-                <div className="p-5 bg-white/2 border-t border-white/5 shrink-0">
-                  <div className="bg-background/40 border border-white/5 rounded-[24px] overflow-hidden focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
-                    <div className="px-5 py-1.5 text-[10px] font-mono text-foreground/20 border-b border-white/5 flex items-center justify-between uppercase tracking-widest">
+                <div className="p-5 bg-white/2 border-t border-border/60 shrink-0">
+                  <div className="bg-background/40 border border-border/60 rounded-[24px] overflow-hidden focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
+                    <div className="px-5 py-1.5 text-[10px] font-mono text-foreground/20 border-b border-border/60 flex items-center justify-between uppercase tracking-widest">
                        <span>{typingLabel || "Encryption Active"}</span>
                     </div>
                     <div className="flex items-end gap-2 p-3.5">

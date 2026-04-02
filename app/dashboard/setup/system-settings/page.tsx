@@ -217,7 +217,7 @@ function SystemSettingsContent() {
                  { label: "Mpesa Personal Till/Buy Goods", state: mpesaPersonalTillEnabled, setter: setMpesaPersonalTillEnabled },
                  { label: "Bank and Sacco", state: bankSaccoEnabled, setter: setBankSaccoEnabled },
                ].map((item, idx) => (
-                 <div key={idx} className="flex justify-between items-center py-4 border-b border-white/5 hover:bg-white/5 transition-colors px-3 rounded-xl cursor-pointer" onClick={() => item.setter(!item.state)}>
+                 <div key={idx} className="flex justify-between items-center py-4 border-b border-border/60 hover:bg-white/5 transition-colors px-3 rounded-xl cursor-pointer" onClick={() => item.setter(!item.state)}>
                    <div className="flex items-center gap-4">
                      <span className="text-[14px] font-medium text-foreground/90">{item.label}</span>
                      <div className={cn("w-10 h-5 rounded-full relative transition-colors", item.state ? "bg-primary" : "bg-white/10")}>
@@ -264,14 +264,14 @@ function SystemSettingsContent() {
               </div>
             </div>
 
-            <div className="pt-6 border-t border-white/5 flex-1">
+            <div className="pt-6 border-t border-border/60 flex-1">
               <h4 className="text-[15px] font-medium text-foreground mb-4">Notification Settings</h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-4">
                 {['newCustomer', 'newInvoice', 'paymentReminder', 'balanceDeposit', 'newPayment', 'expiryNotification'].map((key) => {
                   const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
                   const val = smsNotifications[key as keyof typeof smsNotifications];
                   return (
-                    <div key={key} className="flex justify-between items-center py-2 px-4 rounded-xl border border-white/5 bg-background/30 cursor-pointer hover:bg-white/5 transition-colors" onClick={() => setSmsNotifications({...smsNotifications, [key]: !val})}>
+                    <div key={key} className="flex justify-between items-center py-2 px-4 rounded-xl border border-border/60 bg-background/30 cursor-pointer hover:bg-white/5 transition-colors" onClick={() => setSmsNotifications({...smsNotifications, [key]: !val})}>
                       <span className="text-[13px] font-medium text-foreground/80">{label}</span>
                       <div className={cn("w-10 h-5 rounded-full relative transition-colors", val ? "bg-primary" : "bg-white/10")}>
                         <div className={cn("absolute top-0.5 left-0.5 bg-white w-4 h-4 rounded-full transition-transform", val ? "translate-x-5" : "translate-x-0")} />
@@ -303,14 +303,14 @@ function SystemSettingsContent() {
               <input type="url" placeholder="Enter Whatsapp Url" className="w-full bg-background/50 border border-white/10 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary/40 text-foreground" />
             </div>
 
-            <div className="pt-6 border-t border-white/5 flex-1">
+            <div className="pt-6 border-t border-border/60 flex-1">
               <h4 className="text-[15px] font-medium text-foreground mb-4">Notification Settings</h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-4">
                 {['newCustomer', 'newInvoice', 'paymentReminder', 'balanceDeposit', 'newPayment', 'expiryNotification'].map((key) => {
                   const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
                   const val = waNotifications[key as keyof typeof waNotifications];
                   return (
-                    <div key={key} className="flex justify-between items-center py-2 px-4 rounded-xl border border-white/5 bg-background/30 cursor-pointer hover:bg-white/5 transition-colors" onClick={() => setWaNotifications({...waNotifications, [key]: !val})}>
+                    <div key={key} className="flex justify-between items-center py-2 px-4 rounded-xl border border-border/60 bg-background/30 cursor-pointer hover:bg-white/5 transition-colors" onClick={() => setWaNotifications({...waNotifications, [key]: !val})}>
                       <span className="text-[13px] font-medium text-foreground/80">{label}</span>
                       <div className={cn("w-10 h-5 rounded-full relative transition-colors", val ? "bg-primary" : "bg-white/10")}>
                         <div className={cn("absolute top-0.5 left-0.5 bg-white w-4 h-4 rounded-full transition-transform", val ? "translate-x-5" : "translate-x-0")} />
@@ -343,7 +343,7 @@ function SystemSettingsContent() {
       <div className="space-y-6 h-full flex flex-col">
         <DashboardHeader title={getActiveTabLabel()} />
 
-        <div className="flex-1 bg-card border border-white/10 dark:border-white/5 rounded-2xl p-8 shadow-sm mb-8">
+        <div className="flex-1 bg-card border border-white/10 dark:border-border/60 rounded-2xl p-8 shadow-sm mb-8">
           {renderTabContent()}
         </div>
       </div>

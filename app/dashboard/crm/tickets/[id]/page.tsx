@@ -40,7 +40,7 @@ export default function TicketDetailsPage() {
   if (isLoading) {
     return (
       <DashboardLayout>
-        <div className="flex bg-card rounded-2xl border border-white/5 items-center justify-center min-h-[500px] text-foreground/50">
+        <div className="flex bg-card rounded-2xl border border-border/60 items-center justify-center min-h-[500px] text-foreground/50">
           <IconLoader2 className="animate-spin mr-2" /> Loading ticket details...
         </div>
       </DashboardLayout>
@@ -66,7 +66,7 @@ export default function TicketDetailsPage() {
       <div className="space-y-6">
         
         {/* Header line with title on the left and actions on the right */}
-        <div className="flex items-center justify-between bg-card border border-white/10 dark:border-white/5 rounded-2xl p-6 shadow-sm">
+        <div className="flex items-center justify-between bg-card border border-white/10 dark:border-border/60 rounded-2xl p-6 shadow-sm">
           <h2 className="text-xl font-medium tracking-normal text-foreground">Installation Ticket Details</h2>
           <div className="flex items-center gap-3">
             <Button 
@@ -88,8 +88,8 @@ export default function TicketDetailsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           
           {/* Ticket Information */}
-          <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
-            <h3 className="text-[12px] font-medium text-foreground/40 uppercase tracking-[0.2em] border-b border-white/5 pb-3">Ticket Information</h3>
+          <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+            <h3 className="text-[12px] font-medium text-foreground/40 uppercase tracking-[0.2em] border-b border-border/60 pb-3">Ticket Information</h3>
             <div className="space-y-3 pt-1">
               <p className="text-sm"><span className="font-medium text-foreground/80">Subject:</span> {ticket.subject}</p>
               <p className="text-sm flex items-center gap-2">
@@ -107,7 +107,7 @@ export default function TicketDetailsPage() {
               <p className="text-sm"><span className="font-medium text-foreground/80">Installation Date:</span> <span className="font-mono text-foreground/70">{ticket.dueDate}</span></p>
               <div>
                 <span className="font-medium text-foreground/80 text-sm">Description:</span>
-                <div className="mt-2 bg-background/50 border border-white/5 rounded-xl p-4 text-sm text-foreground/70 min-h-[80px]">
+                <div className="mt-2 bg-background/50 border border-border/60 rounded-xl p-4 text-sm text-foreground/70 min-h-[80px]">
                   {ticket.description}
                 </div>
               </div>
@@ -116,8 +116,8 @@ export default function TicketDetailsPage() {
 
           <div className="flex flex-col gap-6">
             {/* Lead / Customer Info */}
-            <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
-              <h3 className="text-[12px] font-medium text-foreground/40 uppercase tracking-[0.2em] border-b border-white/5 pb-3">Lead Information</h3>
+            <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+              <h3 className="text-[12px] font-medium text-foreground/40 uppercase tracking-[0.2em] border-b border-border/60 pb-3">Lead Information</h3>
               <div className="space-y-3 pt-1">
                 <p className="text-sm"><span className="font-medium text-foreground/80">Name:</span> {ticket.customer}</p>
                 <p className="text-sm"><span className="font-medium text-foreground/80">Email:</span> <span className="font-mono text-foreground/70">{ticket.email}</span></p>
@@ -126,8 +126,8 @@ export default function TicketDetailsPage() {
             </div>
 
             {/* Assignment Details */}
-            <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
-              <h3 className="text-[12px] font-medium text-foreground/40 uppercase tracking-[0.2em] border-b border-white/5 pb-3">Assignment Details</h3>
+            <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+              <h3 className="text-[12px] font-medium text-foreground/40 uppercase tracking-[0.2em] border-b border-border/60 pb-3">Assignment Details</h3>
               <div className="space-y-3 pt-1">
                 <p className="text-sm"><span className="font-medium text-foreground/80">Assigned To:</span> {ticket.technician}</p>
                 <p className="text-sm"><span className="font-medium text-foreground/80">Created By:</span> {ticket.createdBy}</p>
@@ -138,8 +138,8 @@ export default function TicketDetailsPage() {
         </div>
 
         {/* Update Status Panel */}
-        <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl p-6 shadow-sm">
-           <h3 className="text-[12px] font-medium text-foreground/40 uppercase tracking-[0.2em] border-b border-white/5 pb-4 mb-4">Update Ticket Status</h3>
+        <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl p-6 shadow-sm">
+           <h3 className="text-[12px] font-medium text-foreground/40 uppercase tracking-[0.2em] border-b border-border/60 pb-4 mb-4">Update Ticket Status</h3>
            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
               <div className="space-y-2 grow">
                 <label className="text-[11px] font-medium text-foreground/60 uppercase tracking-wider">Status</label>

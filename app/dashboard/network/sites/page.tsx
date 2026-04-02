@@ -40,11 +40,11 @@ export default function SitesPage() {
           }
         />
 
-        <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl overflow-hidden shadow-default">
+        <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl overflow-hidden shadow-default">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[900px]">
               <thead>
-                <tr className="bg-white/5 border-b border-white/10 dark:border-white/5">
+                <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
                   <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">Site Name</th>
                   <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">Location</th>
                   <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase tracking-widest">Connection</th>

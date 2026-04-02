@@ -391,7 +391,7 @@ export function Sidebar({
         animate={{ width: isCollapsed ? 80 : 256 }}
         className={cn(
           "h-screen sticky top-0 transition-none z-30 lg:flex hidden flex-col border-r shadow-sm transition-all duration-300",
-          layoutTheme === "semi-dark" ? "bg-[#1B1E2E] text-white border-white/5" : "bg-sidebar border-border",
+          layoutTheme === "semi-dark" ? "bg-[#1B1E2E] text-white border-border/60" : "bg-sidebar border-border",
           layoutTheme === "bordered" && "border-r-2"
         )}
       >

@@ -101,7 +101,7 @@ export default function AdminPlansPage() {
         />
 
         {/* Visual Separator */}
-        <div className="w-full border-t border-white/5 pt-12" />
+        <div className="w-full border-t border-border/60 pt-12" />
 
         <SearchFilterBar
           searchQuery={searchQuery}
@@ -126,7 +126,7 @@ export default function AdminPlansPage() {
               <div 
                 key={plan.id} 
                 className={cn(
-                  "group relative flex flex-col rounded-3xl border border-white/5 bg-card/60 backdrop-blur-3xl p-7 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl h-full overflow-hidden",
+                  "group relative flex flex-col rounded-3xl border border-border/60 bg-card/60 backdrop-blur-3xl p-7 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl h-full overflow-hidden",
                   // Hover border color mapping
                   plan.bg.replace("bg-", "hover:border-").replace("/20", "/50")
                 )}
@@ -198,7 +198,7 @@ export default function AdminPlansPage() {
                 <div className="relative z-10 pt-6 mt-auto">
                    <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/10 to-transparent" />
                    <div className="flex items-center justify-between gap-3 opacity-60 group-hover:opacity-100 transition-opacity duration-300">
-                     <button className="flex-1 h-11 flex items-center justify-center gap-2 rounded-xl bg-white/5 border border-white/5 text-foreground hover:bg-white/10 hover:text-white transition-all cursor-pointer font-medium text-xs uppercase tracking-wider">
+                     <button className="flex-1 h-11 flex items-center justify-center gap-2 rounded-xl bg-white/5 border border-border/60 text-foreground hover:bg-white/10 hover:text-white transition-all cursor-pointer font-medium text-xs uppercase tracking-wider">
                        <IconEdit size={16} /> Edit
                      </button>
                      <button 
@@ -294,7 +294,7 @@ export default function AdminPlansPage() {
                />
              </div>
 
-             <div className="flex items-center justify-between border-t border-white/5 pt-6 pb-2">
+             <div className="flex items-center justify-between border-t border-border/60 pt-6 pb-2">
                <div className="flex items-center gap-3">
                  <span className="text-xs font-medium uppercase tracking-widest text-foreground/60">Plan Visibility (on/off)</span>
                  <Switch
@@ -315,7 +315,7 @@ export default function AdminPlansPage() {
                </div>
              </div>
              
-             <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/5">
+             <div className="flex items-center justify-end gap-3 pt-4 border-t border-border/60">
                 <Button type="button" variant="outline" onClick={() => setIsCreateModalOpen(false)} className="h-10 rounded-xl border-white/10 bg-transparent text-xs uppercase tracking-wider cursor-pointer font-medium hover:bg-white/5 text-foreground/80">
                   Cancel
                 </Button>

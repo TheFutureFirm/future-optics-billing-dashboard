@@ -50,7 +50,7 @@ export function AddExtraClientsModal({ isOpen, onClose, onSubmit, isLoading }: A
           </div>
         </div>
 
-        <div className="flex justify-between items-center text-[11px] text-foreground/50 border-b border-white/5 pb-4">
+        <div className="flex justify-between items-center text-[11px] text-foreground/50 border-b border-border/60 pb-4">
            <span>Cost per additional client per day: <b className="text-foreground/70">KES 1.50</b></span>
            <span>Remaining days in your plan: <b className="text-foreground/70">days</b></span>
         </div>
@@ -62,7 +62,7 @@ export function AddExtraClientsModal({ isOpen, onClose, onSubmit, isLoading }: A
           </div>
         </div>
 
-        <div className="space-y-1.5 pt-2 border-t border-white/5 mt-4">
+        <div className="space-y-1.5 pt-2 border-t border-border/60 mt-4">
           <label className="text-[12px] font-medium text-foreground/80">Mpesa Phone Number <span className="text-red-500">*</span></label>
           <input 
             type="tel"

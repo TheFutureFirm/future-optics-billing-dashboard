@@ -228,7 +228,7 @@ export default function AdminSupportTicketsPage() {
             { label: "Unread", value: stats.unread, icon: IconMoodSmile, color: "text-amber-400", border: "hover:border-amber-500/20", glow: "from-amber-500/0 via-amber-500/40 to-amber-500/0" },
           ].map((stat) => (
             <div key={stat.label} className={cn(
-              "group relative bg-card/40 backdrop-blur-3xl border border-white/5 rounded-2xl p-4 flex items-center gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg",
+              "group relative bg-card/40 backdrop-blur-3xl border border-border/60 rounded-2xl p-4 flex items-center gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg",
               stat.border
             )}>
               <div className={cn("absolute inset-x-0 top-0 h-px bg-linear-to-r opacity-0 group-hover:opacity-100 transition-opacity", stat.glow)} />
@@ -244,21 +244,21 @@ export default function AdminSupportTicketsPage() {
         </div>
 
         {/* Visual Separator */}
-        <div className="w-full border-t border-white/5 pt-12" />
+        <div className="w-full border-t border-border/60 pt-12" />
 
         <div className="flex gap-5 flex-1 min-h-0 overflow-hidden relative">
 
           {/* === Sidebar: Thread List === */}
           <div className={cn(
-            "w-full lg:w-[340px] shrink-0 bg-card/50 backdrop-blur-3xl border border-white/5 rounded-3xl flex flex-col overflow-hidden transition-transform duration-300",
+            "w-full lg:w-[340px] shrink-0 bg-card/50 backdrop-blur-3xl border border-border/60 rounded-3xl flex flex-col overflow-hidden transition-transform duration-300",
             showMobileChat ? "hidden lg:flex" : "flex"
           )}>
-            <div className="p-4 border-b border-white/5 space-y-3 shrink-0">
+            <div className="p-4 border-b border-border/60 space-y-3 shrink-0">
               <div className="flex items-center justify-between">
                 <h3 className="text-[13px] font-medium tracking-wide text-foreground flex items-center gap-2">
                   <IconHistory size={16} className="text-primary" /> Queue
                 </h3>
-                <span className="text-[11px] font-mono bg-white/5 text-foreground/40 px-2 py-0.5 rounded-md border border-white/5">
+                <span className="text-[11px] font-mono bg-white/5 text-foreground/40 px-2 py-0.5 rounded-md border border-border/60">
                   {threads.length} Tickets
                 </span>
               </div>
@@ -272,7 +272,7 @@ export default function AdminSupportTicketsPage() {
                   className="w-full pl-9 pr-3 h-10 rounded-xl border border-white/10 bg-background/40 text-[13px] focus:outline-none focus:ring-1 focus:ring-primary/40 transition-all placeholder:text-foreground/20 text-foreground"
                 />
               </div>
-              <div className="flex gap-1 bg-white/5 rounded-xl p-1 border border-white/5">
+              <div className="flex gap-1 bg-white/5 rounded-xl p-1 border border-border/60">
                 {(["all", "open", "resolved"] as const).map((s) => (
                   <button
                     key={s}
@@ -340,13 +340,13 @@ export default function AdminSupportTicketsPage() {
 
           {/* === Main: Chat Area === */}
           <div className={cn(
-            "flex-1 bg-card/50 backdrop-blur-3xl border border-white/5 rounded-3xl flex flex-col overflow-hidden min-w-0 transition-transform duration-300",
+            "flex-1 bg-card/50 backdrop-blur-3xl border border-border/60 rounded-3xl flex flex-col overflow-hidden min-w-0 transition-transform duration-300",
             showMobileChat ? "flex" : "hidden lg:flex"
           )}>
             {activeThread ? (
               <>
                 {/* Thread Header */}
-                <div className="px-5 py-4 border-b border-white/5 flex items-center justify-between shrink-0 bg-white/5">
+                <div className="px-5 py-4 border-b border-border/60 flex items-center justify-between shrink-0 bg-white/5">
                   <div className="flex items-center gap-3 min-w-0">
                     <button onClick={() => setShowMobileChat(false)} className="lg:hidden p-2 -ml-2 text-foreground/40 hover:text-foreground cursor-pointer transition-colors">
                       <IconArrowLeft size={20} />
@@ -390,7 +390,7 @@ export default function AdminSupportTicketsPage() {
                           <UserAvatar name={sender} size="sm" className="shrink-0 opacity-40 grayscale" />
                           <div className={cn(
                             "max-w-[85%] rounded-2xl px-4 py-3 text-[13px] leading-relaxed shadow-lg relative transition-all duration-300",
-                            isAdmin ? "bg-primary text-white rounded-br-sm border border-primary/20" : "bg-white/5 border border-white/5 text-foreground/90 rounded-bl-sm backdrop-blur-md"
+                            isAdmin ? "bg-primary text-white rounded-br-sm border border-primary/20" : "bg-white/5 border border-border/60 text-foreground/90 rounded-bl-sm backdrop-blur-md"
                           )}>
                             {msg.text && <p className="whitespace-pre-wrap">{msg.text}</p>}
                             {msg.attachments?.map((att) => (
@@ -415,9 +415,9 @@ export default function AdminSupportTicketsPage() {
                 </div>
 
                 {/* Enhanced Input Section */}
-                <div className={cn("p-5 bg-white/2 border-t border-white/5 shrink-0 transition-opacity", isResolved && "opacity-50 pointer-events-none")}>
+                <div className={cn("p-5 bg-white/2 border-t border-border/60 shrink-0 transition-opacity", isResolved && "opacity-50 pointer-events-none")}>
                    <div className="bg-background/40 border border-white/10 rounded-[22px] overflow-hidden focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/5 transition-all duration-300 shadow-xl">
-                      <div className="px-4 py-1 text-[10px] text-foreground/30 flex items-center justify-between border-b border-white/5">
+                      <div className="px-4 py-1 text-[10px] text-foreground/30 flex items-center justify-between border-b border-border/60">
                         <span className="font-mono">{typingLabel || "Response Mode"}</span>
                         {attachmentSummary && <span className="text-primary truncate ml-4">Ready to send: {attachmentSummary}</span>}
                       </div>

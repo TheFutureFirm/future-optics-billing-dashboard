@@ -199,7 +199,7 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
           </div>
 
           <div className="md:col-span-2 pt-2 pb-2">
-            <div className="flex items-center justify-between border-b border-white/5 pb-4">
+            <div className="flex items-center justify-between border-b border-border/60 pb-4">
               <span className="text-[13px] text-foreground/80">Data Limit</span>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input type="checkbox" className="sr-only peer" checked={formData.dataLimit} onChange={(e) => setFormData({...formData, dataLimit: e.target.checked})} />
@@ -230,14 +230,14 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
           </div>
 
           <div className="md:col-span-2 grid grid-cols-2 gap-4 mt-2">
-            <div className="flex items-center justify-between bg-background/30 px-4 py-3 rounded-lg border border-white/5">
+            <div className="flex items-center justify-between bg-background/30 px-4 py-3 rounded-lg border border-border/60">
               <span className="text-[12px] text-foreground/80">Burst is enable(on/off)</span>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input type="checkbox" className="sr-only peer" checked={formData.burstEnabled} onChange={(e) => setFormData({...formData, burstEnabled: e.target.checked})} />
                 <div className="w-9 h-5 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
               </label>
             </div>
-            <div className="flex items-center justify-between bg-background/30 px-4 py-3 rounded-lg border border-white/5">
+            <div className="flex items-center justify-between bg-background/30 px-4 py-3 rounded-lg border border-border/60">
               <span className="text-[12px] text-foreground/80">Enable FUP(on/off)</span>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input type="checkbox" className="sr-only peer" checked={formData.fupEnabled} onChange={(e) => setFormData({...formData, fupEnabled: e.target.checked})} />

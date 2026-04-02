@@ -101,7 +101,7 @@ export default function AdminOrdersPage() {
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="group relative bg-card/40 backdrop-blur-3xl border border-white/5 rounded-2xl p-4 flex items-center gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/20 hover:shadow-lg">
+          <div className="group relative bg-card/40 backdrop-blur-3xl border border-border/60 rounded-2xl p-4 flex items-center gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/20 hover:shadow-lg">
             <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-emerald-500/0 via-emerald-500/40 to-emerald-500/0 opacity-0 group-hover:opacity-100 transition-opacity" />
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
               <IconCheck size={20} className="text-emerald-500" stroke={1.5} />
@@ -112,7 +112,7 @@ export default function AdminOrdersPage() {
             </div>
           </div>
           
-          <div className="group relative bg-card/40 backdrop-blur-3xl border border-white/5 rounded-2xl p-4 flex items-center gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-500/20 hover:shadow-lg">
+          <div className="group relative bg-card/40 backdrop-blur-3xl border border-border/60 rounded-2xl p-4 flex items-center gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-500/20 hover:shadow-lg">
             <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-amber-500/0 via-amber-500/40 to-amber-500/0 opacity-0 group-hover:opacity-100 transition-opacity" />
             <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
               <IconRefresh size={20} className="text-amber-500" stroke={1.5} />
@@ -123,7 +123,7 @@ export default function AdminOrdersPage() {
             </div>
           </div>
           
-          <div className="group relative bg-card/40 backdrop-blur-3xl border border-white/5 rounded-2xl p-4 flex items-center gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/20 hover:shadow-lg">
+          <div className="group relative bg-card/40 backdrop-blur-3xl border border-border/60 rounded-2xl p-4 flex items-center gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/20 hover:shadow-lg">
             <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-primary/0 via-primary/40 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
             <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
               <IconReceipt2 size={20} className="text-primary" stroke={1.5} />
@@ -136,7 +136,7 @@ export default function AdminOrdersPage() {
         </div>
 
         {/* Visual Separator */}
-        <div className="w-full border-t border-white/5 pt-12" />
+        <div className="w-full border-t border-border/60 pt-12" />
 
         <SearchFilterBar
           searchQuery={searchQuery}
@@ -152,8 +152,8 @@ export default function AdminOrdersPage() {
           }
         />
 
-        <div className="bg-card/40 backdrop-blur-xl border border-white/5 rounded-3xl shadow-lg overflow-hidden flex flex-col hover:border-white/10 transition-colors duration-300">
-          <div className="px-6 py-4 border-b border-white/5 flex items-center justify-between bg-white/5">
+        <div className="bg-card/40 backdrop-blur-xl border border-border/60 rounded-3xl shadow-lg overflow-hidden flex flex-col hover:border-white/10 transition-colors duration-300">
+          <div className="px-6 py-4 border-b border-border/60 flex items-center justify-between bg-white/5">
             <div className="flex items-center gap-3">
                <span className="text-sm text-foreground/60">Show</span>
                <select 
@@ -175,7 +175,7 @@ export default function AdminOrdersPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse whitespace-nowrap">
               <thead>
-                <tr className="border-b border-white/5 bg-background/20">
+                <tr className="border-b border-border/60 bg-background/20">
                   <th className="px-6 py-4 text-[10px] font-medium text-foreground/40 uppercase tracking-widest">Order ID</th>
                   <th className="px-6 py-4 text-[10px] font-medium text-foreground/40 uppercase tracking-widest">Name</th>
                   <th className="px-6 py-4 text-[10px] font-medium text-foreground/40 uppercase tracking-widest">Plan Name</th>
@@ -290,7 +290,7 @@ export default function AdminOrdersPage() {
             </table>
           </div>
 
-          <div className="px-6 py-4 border-t border-white/5 flex items-center justify-between bg-white/5 mt-auto">
+          <div className="px-6 py-4 border-t border-border/60 flex items-center justify-between bg-white/5 mt-auto">
             <span className="text-sm text-foreground/60 tracking-wide">
               Showing {filteredOrders.length === 0 ? 0 : (currentPage - 1) * entriesPerPage + 1} to {Math.min(currentPage * entriesPerPage, filteredOrders.length)} of {filteredOrders.length} entries
             </span>

@@ -72,7 +72,7 @@ export default function LeadsPage() {
             { label: "Converted Leads", val: leads.filter(l => l.status === "Converted").length.toString(), icon: IconUserCheck, color: "text-green-500", bg: "bg-green-500/10", border: "border-green-500/20" },
             { label: "Lost Leads", val: leads.filter(l => l.status === "Lost").length.toString(), icon: IconUserSearch, color: "text-amber-500", bg: "bg-amber-100 dark:bg-amber-500/10", border: "border-amber-500/20" },
           ].map((stat, i) => (
-            <div key={i} className="bg-card backdrop-blur-md border border-white/10 dark:border-white/5 rounded-2xl p-6 flex items-center justify-between group hover:border-primary/20 transition-all shadow-sm">
+            <div key={i} className="bg-card backdrop-blur-md border border-white/10 dark:border-border/60 rounded-2xl p-6 flex items-center justify-between group hover:border-primary/20 transition-all shadow-sm">
               <div>
                 <p className="text-[11px] font-normal text-foreground/50 uppercase tracking-wider mb-1.5">{stat.label}</p>
                 <h3 className="text-3xl font-mono font-medium tracking-normal">{stat.val}</h3>
@@ -85,9 +85,9 @@ export default function LeadsPage() {
         </div>
 
         {/* Table Container */}
-        <div className="bg-card border border-white/10 dark:border-white/5 rounded-2xl overflow-hidden shadow-sm">
+        <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl overflow-hidden shadow-sm">
           {/* Header */}
-          <div className="flex items-center justify-end p-6 border-b border-white/10 dark:border-white/5 bg-background/30">
+          <div className="flex items-center justify-end p-6 border-b border-white/10 dark:border-border/60 bg-background/30">
             <Button 
               onClick={() => setIsLeadModalOpen(true)}
               className="h-10 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-medium uppercase tracking-wider gap-2 px-5 shadow-lg shadow-primary/20 transition-all"
@@ -99,7 +99,7 @@ export default function LeadsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[800px]">
               <thead>
-                <tr className="bg-white/5 border-b border-white/10 dark:border-white/5">
+                <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
                   <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">Name</th>
                   <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">Email</th>
                   <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">Phone</th>

@@ -293,7 +293,7 @@ export function MobileNav() {
                       >
                         <div className={cn(
                           "h-9 w-9 rounded-xl flex items-center justify-center transition-colors shadow-sm",
-                          isActive ? "bg-primary text-white shadow-primary/30" : "bg-card border border-white/5 text-foreground/50"
+                          isActive ? "bg-primary text-white shadow-primary/30" : "bg-card border border-border/60 text-foreground/50"
                         )}>
                           <item.icon size={20} />
                         </div>

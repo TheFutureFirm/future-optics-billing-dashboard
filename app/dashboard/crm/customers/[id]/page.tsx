@@ -18,7 +18,7 @@ export default function CustomerProfilePage() {
   if (isLoading) {
     return (
       <DashboardLayout>
-        <div className="flex bg-[#1E1E2D] rounded-2xl border border-white/5 items-center justify-center min-h-[500px] text-foreground/50">
+        <div className="flex bg-[#1E1E2D] rounded-2xl border border-border/60 items-center justify-center min-h-[500px] text-foreground/50">
           <IconRefresh className="animate-spin mr-2" /> Loading profile...
         </div>
       </DashboardLayout>
@@ -28,7 +28,7 @@ export default function CustomerProfilePage() {
   if (!customer) {
     return (
       <DashboardLayout>
-        <div className="flex bg-[#1E1E2D] rounded-2xl border border-white/5 items-center justify-center min-h-[500px] text-foreground/50">
+        <div className="flex bg-[#1E1E2D] rounded-2xl border border-border/60 items-center justify-center min-h-[500px] text-foreground/50">
           Customer not found
         </div>
       </DashboardLayout>
