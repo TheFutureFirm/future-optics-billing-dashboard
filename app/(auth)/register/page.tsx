@@ -256,7 +256,7 @@ export default function RegistrationPage() {
         </div>
 
         {/* ── Right Panel: Multi-step Form ───────────────────────────── */}
-        <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-14 relative">
+        <div className="flex flex-col justify-center py-8 px-4 sm:p-12 lg:p-14 relative">
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none lg:hidden" />
 
           <div className="relative z-10">
@@ -268,7 +268,7 @@ export default function RegistrationPage() {
                   Start your onboarding
                 </h2>
               </div>
-              <div className="rounded-2xl hidden md:block border border-border bg-background/85 px-4 py-2 text-sm font-mormal text-foreground/70 shadow-sm backdrop-blur-sm shrink-0">
+              <div className="rounded-2xl hidden md:block border border-border bg-background/85 px-4 py-2 text-xs font-mormal text-foreground/70 shadow-sm backdrop-blur-sm shrink-0">
                 Step <span className="font-medium text-foreground">{step}</span> of 5
               </div>
             </div>
@@ -326,7 +326,7 @@ export default function RegistrationPage() {
                     disabled={isLoading}
                     label={googlePrefill ? "Google Connected" : "Continue with Google"}
                     className={cn(
-                      "flex w-full items-center justify-center gap-3 rounded-2xl border px-4 py-3.5 text-[15px] font-medium shadow-sm transition-all",
+                      "flex w-full items-center justify-center gap-3 rounded-2xl border px-4 py-3 text-[15px] font-medium shadow-sm transition-all",
                       "border-border bg-background hover:border-primary/50 hover:bg-primary/5 text-foreground/80 hover:text-foreground"
                     )}
                     onSuccess={(result) => {
@@ -689,7 +689,7 @@ export default function RegistrationPage() {
                   type="submit"
                   disabled={isLoading}
                   className={cn(
-                    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-[15px] font-medium tracking-wide transition-all",
+                    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-6 py-3 text-[15px] font-medium tracking-wide transition-all",
                     "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70"
                   )}
                 >
@@ -704,7 +704,7 @@ export default function RegistrationPage() {
               <Link
                 href="/login"
                 className={cn(
-                  "mt-4 inline-flex cursor-pointer items-center justify-center rounded-2xl border px-6 py-3 text-[15px] font-medium transition-all",
+                  "mt-4 inline-flex cursor-pointer items-center justify-center rounded-2xl border px-6 py-2 text-[15px] font-medium transition-all",
                   "border-border text-foreground/80 hover:text-foreground hover:border-primary/50 hover:bg-primary/5 shadow-sm"
                 )}
               >

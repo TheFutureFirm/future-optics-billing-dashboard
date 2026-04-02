@@ -94,13 +94,13 @@ export default function AdminOrdersPage() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700 max-w-[1600px] mx-auto">
+      <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700 max-w-[1600px] mx-auto mt-10 lg:mt-0">
         <DashboardHeader 
           title="Orders Management" 
           subtitle="Track workspace subscriptions, invoice processing, and financial transactions globally." 
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="group relative bg-card/40 backdrop-blur-3xl border border-white/5 rounded-2xl p-4 flex items-center gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/20 hover:shadow-lg">
             <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-emerald-500/0 via-emerald-500/40 to-emerald-500/0 opacity-0 group-hover:opacity-100 transition-opacity" />
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">

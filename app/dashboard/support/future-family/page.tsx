@@ -6,10 +6,12 @@ import { DashboardHeader } from "@/components/ui/DashboardHeader";
 import { Button } from "@/components/ui/button";
 import { UserAvatar } from "@/components/ui/UserAvatar";
 import {
+  IconArrowLeft,
   IconBolt,
   IconBroadcast,
   IconCirclePlus,
   IconHash,
+  IconInfoCircle,
   IconLoader2,
   IconMessageCircle,
   IconMoodSmile,
@@ -18,6 +20,8 @@ import {
   IconSend,
   IconTrash,
   IconUsersGroup,
+  IconX,
+  IconChevronRight
 } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -36,43 +40,29 @@ import {
 } from "@/lib/hooks/useCommunityChat";
 import { useQueryClient } from "@tanstack/react-query";
 
-const QUICK_REACTIONS = ["+1", "fire", "heart", "haha"];
+const QUICK_REACTIONS = ["👍", "🔥", "❤️", "😂"];
 
 function formatTimestamp(value?: string) {
-  if (!value) {
-    return "--";
-  }
-
+  if (!value) return "--";
   return new Date(value).toLocaleString([], {
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
+    month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
   });
 }
 
 function groupReactions(reactions: CommunityReaction[]) {
-  const groups = new Map<string, { emoji: string; count: number; reacted: boolean }>();
-
-  reactions.forEach((reaction) => {
-    const existing = groups.get(reaction.emoji);
-    if (existing) {
-      existing.count += 1;
-    } else {
-      groups.set(reaction.emoji, {
-        emoji: reaction.emoji,
-        count: 1,
-        reacted: false,
-      });
-    }
+  const groups = new Map<string, { emoji: string; count: number }>();
+  reactions.forEach((r) => {
+    const existing = groups.get(r.emoji);
+    if (existing) existing.count += 1;
+    else groups.set(r.emoji, { emoji: r.emoji, count: 1 });
   });
-
   return [...groups.values()];
 }
 
 export default function FutureFamilyPage() {
   const queryClient = useQueryClient();
   const [selectedChannelId, setSelectedChannelId] = useState<string | null>(null);
+  const [activeMobileView, setActiveMobileView] = useState<"list" | "chat" | "info">("list");
   const [messageInput, setMessageInput] = useState("");
   const [announcementMode, setAnnouncementMode] = useState(false);
   const [pendingAttachments, setPendingAttachments] = useState<ChatAttachment[]>([]);
@@ -80,7 +70,6 @@ export default function FutureFamilyPage() {
   const [newChannel, setNewChannel] = useState({ name: "", description: "", topic: "" });
   const [typingNames, setTypingNames] = useState<Record<string, string>>({});
   const typingTimeoutRef = useRef<number | null>(null);
-  const typingClearRef = useRef<number | null>(null);
   const messageListRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -92,14 +81,14 @@ export default function FutureFamilyPage() {
   const uploadAttachments = useUploadCommunityAttachments(selectedChannelId);
 
   const currentUser = data?.currentUser;
-  const canModerate = ["admin", "superadmin", "manager", "support-admin"].includes(String(currentUser?.role || "").toLowerCase());
+  const canModerate = ["admin", "superadmin", "manager"].includes(String(currentUser?.role || "").toLowerCase());
   const resolvedChannelId = selectedChannelId ?? data?.activeChannelId ?? null;
   const channels = data?.channels ?? [];
   const messages = data?.messages ?? [];
   const members = data?.members ?? [];
   const resources = data?.resources ?? [];
   const stats = data?.stats;
-  const activeChannel = channels.find((channel) => channel.id === resolvedChannelId) ?? null;
+  const activeChannel = channels.find((c) => c.id === resolvedChannelId) ?? null;
 
   useCommunityPresence(resolvedChannelId);
 
@@ -110,33 +99,23 @@ export default function FutureFamilyPage() {
   }, [data?.activeChannelId, selectedChannelId]);
 
   useEffect(() => {
-    messageListRef.current?.scrollTo({ top: messageListRef.current.scrollHeight, behavior: "smooth" });
+    if (resolvedChannelId) {
+      messageListRef.current?.scrollTo({ top: messageListRef.current.scrollHeight, behavior: "smooth" });
+    }
   }, [messages.length, resolvedChannelId]);
 
-  const handleRealtimeEvent = useCallback((event: { type: string; channelId?: string; payload: unknown }) => {
+  const handleRealtimeEvent = useCallback((event: { type: string; payload: any }) => {
     if (event.type === "typing.updated") {
-      const payload = event.payload as { userId: string; fullName?: string; username?: string; isTyping?: boolean };
-      if (!payload?.userId || payload.userId === currentUser?.id) {
-        return;
-      }
-
-      setTypingNames((previous) => {
-        const next = { ...previous };
-        if (payload.isTyping) {
-          next[payload.userId] = payload.fullName || payload.username || "Someone";
-        } else {
-          delete next[payload.userId];
-        }
+      const payload = event.payload;
+      if (payload.userId === currentUser?.id) return;
+      setTypingNames(prev => {
+        const next = { ...prev };
+        if (payload.isTyping) next[payload.userId] = payload.fullName || payload.username || "Someone";
+        else delete next[payload.userId];
         return next;
       });
-
-      window.clearTimeout(typingClearRef.current ?? undefined);
-      typingClearRef.current = window.setTimeout(() => {
-        setTypingNames({});
-      }, 4000);
       return;
     }
-
     void queryClient.invalidateQueries({ queryKey: ["community"] });
   }, [currentUser?.id, queryClient]);
 
@@ -144,59 +123,37 @@ export default function FutureFamilyPage() {
 
   const typingText = useMemo(() => {
     const names = Object.values(typingNames);
-    if (!names.length) {
-      return "";
-    }
-
-    if (names.length === 1) {
-      return `${names[0]} is typing...`;
-    }
-
+    if (!names.length) return "";
+    if (names.length === 1) return `${names[0]} is typing...`;
     return `${names.slice(0, 2).join(" and ")} are typing...`;
   }, [typingNames]);
 
   const handleSendMessage = async () => {
-    if (!resolvedChannelId || (!messageInput.trim() && !pendingAttachments.length)) {
-      return;
-    }
-
+    if (!resolvedChannelId || (!messageInput.trim() && !pendingAttachments.length)) return;
     try {
-      await sendMessage.mutateAsync({
-        text: messageInput,
-        kind: announcementMode ? "announcement" : "message",
-        attachments: pendingAttachments,
-      });
+      await sendMessage.mutateAsync({ text: messageInput, kind: announcementMode ? "announcement" : "message", attachments: pendingAttachments });
       setMessageInput("");
       setPendingAttachments([]);
       setAnnouncementMode(false);
-      if (typingTimeoutRef.current) {
-        window.clearTimeout(typingTimeoutRef.current);
-      }
       await updateCommunityTyping(resolvedChannelId, false);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to send message");
+      toast.error("Failed to send message");
     }
   };
 
-  const handleComposerChange = async (value: string) => {
+  const handleComposerChange = (value: string) => {
     setMessageInput(value);
-    if (!resolvedChannelId) {
-      return;
-    }
-
-    try {
-      await updateCommunityTyping(resolvedChannelId, Boolean(value.trim()));
-    } catch {
-      // Keep composing even if typing updates fail.
-    }
-
-    if (typingTimeoutRef.current) {
-      window.clearTimeout(typingTimeoutRef.current);
-    }
-
+    if (!resolvedChannelId) return;
+    void updateCommunityTyping(resolvedChannelId, value.trim().length > 0);
+    if (typingTimeoutRef.current) window.clearTimeout(typingTimeoutRef.current);
     typingTimeoutRef.current = window.setTimeout(() => {
       void updateCommunityTyping(resolvedChannelId, false);
-    }, 1500);
+    }, 2000);
+  };
+
+  const selectChannelOnMobile = (id: string) => {
+    setSelectedChannelId(id);
+    setActiveMobileView("chat");
   };
 
   const handleCreateChannel = async () => {
@@ -204,15 +161,14 @@ export default function FutureFamilyPage() {
       toast.error("Channel name is required");
       return;
     }
-
     try {
       const createdChannel = await createChannel.mutateAsync(newChannel);
-      toast.success("Community room created", { description: `${createdChannel.name} is ready for the community.` });
+      toast.success("Community room created", { description: `${createdChannel.name} is ready.` });
       setSelectedChannelId(createdChannel.id);
       setNewChannel({ name: "", description: "", topic: "" });
       setShowCreateRoom(false);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to create room");
+      toast.error("Failed to create room");
     }
   };
 
@@ -220,411 +176,274 @@ export default function FutureFamilyPage() {
     try {
       await toggleReaction.mutateAsync({ messageId, emoji });
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to react to message");
-    }
-  };
-
-  const handleDeleteMessage = async (messageId: string) => {
-    try {
-      await deleteMessage.mutateAsync({ messageId });
-      toast.success("Message removed");
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to delete message");
+      toast.error("Failed to react");
     }
   };
 
   const handleUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files || []);
-    if (!files.length) {
-      return;
-    }
-
+    if (!files.length) return;
     try {
+      if (!resolvedChannelId) return;
       const uploaded = await uploadAttachments.mutateAsync({ files });
       setPendingAttachments((current) => [...current, ...uploaded]);
       event.target.value = "";
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to upload attachment");
+      toast.error("Failed to upload attachment");
     }
   };
 
   return (
     <DashboardLayout>
-      <div className="space-y-6">
+      <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700 h-[calc(100vh-100px)] lg:h-[calc(100vh-80px)] mt-10 lg:mt-0">
         <DashboardHeader
           title="Future Family"
-          subtitle="Live community chat with API-backed rooms, presence, reactions, and streaming updates"
+          subtitle="Your global community hub. Join rooms, share updates, and stay connected with the ecosystem."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        {/* Premium Stats Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 shrink-0 px-1 lg:px-0">
           {[
-            { label: "Rooms", value: stats?.totalChannels ?? channels.length, icon: IconHash },
-            { label: "Messages", value: stats?.totalMessages ?? messages.length, icon: IconMessageCircle },
-            { label: "Online Now", value: stats?.onlineMembers ?? members.filter((member) => member.isOnline).length, icon: IconUsersGroup },
-            { label: "Live Feed", value: isFetching ? "Syncing" : "Connected", icon: IconBroadcast },
+            { label: "Community Rooms", value: stats?.totalChannels ?? channels.length, icon: IconHash, color: "text-primary", border: "hover:border-primary/20", glow: "from-primary/0 via-primary/40 to-primary/0" },
+            { label: "Total Messages", value: stats?.totalMessages ?? messages.length, icon: IconMessageCircle, color: "text-emerald-400", border: "hover:border-emerald-500/20", glow: "from-emerald-500/0 via-emerald-500/40 to-emerald-500/0" },
+            { label: "Online Now", value: stats?.onlineMembers ?? members.filter(m => m.isOnline).length, icon: IconUsersGroup, color: "text-amber-400", border: "hover:border-amber-500/20", glow: "from-amber-500/0 via-amber-500/40 to-amber-500/0" },
+            { label: "Live Active", value: isFetching ? "Syncing" : "Connected", icon: IconBroadcast, color: "text-cyan-400", border: "hover:border-cyan-500/20", glow: "from-cyan-500/0 via-cyan-500/40 to-cyan-500/0" },
           ].map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-white/10 bg-card/90 p-5 shadow-sm flex items-center gap-4">
-              <div className="h-11 w-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                <stat.icon size={20} />
+            <div key={stat.label} className={cn(
+              "group relative bg-card/40 backdrop-blur-3xl border border-white/5 rounded-2xl p-4 flex items-center gap-4 transition-all duration-300 hover:-translate-y-0.5",
+              stat.border
+            )}>
+              <div className={cn("absolute inset-x-0 top-0 h-px bg-linear-to-r opacity-0 group-hover:opacity-100 transition-opacity", stat.glow)} />
+              <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                <stat.icon size={20} className={stat.color} />
               </div>
-              <div>
-                <p className="text-2xl font-mono text-foreground">{stat.value}</p>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-foreground/45">{stat.label}</p>
+              <div className="min-w-0">
+                <p className="text-[10px] uppercase tracking-widest text-foreground/40 font-medium truncate">{stat.label}</p>
+                <p className="text-xl font-mono font-medium text-foreground">{stat.value}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-[300px_minmax(0,1fr)_320px] gap-6 min-h-[720px]">
-          <aside className="rounded-3xl border border-white/10 bg-card/95 shadow-sm overflow-hidden flex flex-col">
-            <div className="p-5 border-b border-white/10 space-y-4">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-sm font-medium text-foreground">Community Rooms</p>
-                  <p className="text-xs text-foreground/45 mt-1">Switch channels or open a fresh room for the client community.</p>
-                </div>
-                <Button
-                  onClick={() => setShowCreateRoom((open) => !open)}
-                  className="h-10 px-4 rounded-2xl bg-primary hover:bg-primary/90 text-white gap-2 shadow-lg shadow-primary/20 cursor-pointer"
-                >
-                  <IconCirclePlus size={16} /> Create
+        {/* Visual Separator */}
+        <div className="w-full border-t border-white/5 pt-12" />
+
+        {/* Main Interface Layout */}
+        <div className="flex gap-5 flex-1 min-h-0 overflow-hidden relative">
+
+          {/* === SIDEBAR: Rooms === */}
+          <aside className={cn(
+            "w-full lg:w-[320px] shrink-0 bg-card/50 backdrop-blur-3xl border border-white/5 lg:rounded-3xl flex flex-col overflow-hidden transition-all duration-300",
+            activeMobileView === "list" ? "translate-x-0" : "-translate-x-full lg:translate-x-0 hidden lg:flex"
+          )}>
+            <div className="p-5 border-b border-white/5 space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-medium tracking-wide">Channels</h3>
+                <Button onClick={() => setShowCreateRoom(!showCreateRoom)} size="sm" className="h-8 px-3 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all text-[11px] font-medium uppercase tracking-widest">
+                  {showCreateRoom ? <IconX size={14} /> : <IconCirclePlus size={14} className="mr-1.5" />} {showCreateRoom ? "" : "New Room"}
                 </Button>
               </div>
 
-              {showCreateRoom ? (
-                <div className="rounded-2xl border border-white/10 bg-background/50 p-4 space-y-3">
-                  <input
-                    value={newChannel.name}
-                    onChange={(event) => setNewChannel((current) => ({ ...current, name: event.target.value }))}
-                    placeholder="Room name"
-                    className="w-full rounded-2xl border border-white/10 bg-card px-4 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/40"
-                  />
-                  <input
-                    value={newChannel.topic}
-                    onChange={(event) => setNewChannel((current) => ({ ...current, topic: event.target.value }))}
-                    placeholder="Topic"
-                    className="w-full rounded-2xl border border-white/10 bg-card px-4 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/40"
-                  />
-                  <textarea
-                    value={newChannel.description}
-                    onChange={(event) => setNewChannel((current) => ({ ...current, description: event.target.value }))}
-                    placeholder="Describe what this room is for"
-                    rows={3}
-                    className="w-full rounded-2xl border border-white/10 bg-card px-4 py-2 text-sm text-foreground resize-none focus:outline-none focus:ring-1 focus:ring-primary/40"
-                  />
-                  <div className="flex gap-2">
-                    <Button
-                      onClick={handleCreateChannel}
-                      disabled={createChannel.isPending}
-                      className="flex-1 h-10 rounded-2xl bg-primary hover:bg-primary/90 text-white cursor-pointer"
-                    >
-                      {createChannel.isPending ? <IconLoader2 size={16} className="animate-spin" /> : "Create Room"}
-                    </Button>
-                    <Button
-                      variant="outline"
-                      onClick={() => setShowCreateRoom(false)}
-                      className="h-10 rounded-2xl border-white/10 bg-transparent cursor-pointer"
-                    >
-                      Cancel
-                    </Button>
-                  </div>
-                </div>
-              ) : null}
-            </div>
-
-            <div className="flex-1 overflow-y-auto divide-y divide-white/5">
-              {isLoading ? (
-                <div className="p-6 text-sm text-foreground/50 flex items-center gap-2">
-                  <IconLoader2 size={16} className="animate-spin" /> Loading rooms...
-                </div>
-              ) : channels.length ? (
-                channels.map((channel) => (
-                  <button
-                    key={channel.id}
-                    onClick={() => setSelectedChannelId(channel.id)}
-                    className={cn(
-                      "w-full text-left p-4 transition-colors cursor-pointer",
-                      resolvedChannelId === channel.id ? "bg-primary/7 border-l-2 border-primary" : "hover:bg-white/5 border-l-2 border-transparent"
-                    )}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 text-foreground">
-                          <IconHash size={16} className="text-primary shrink-0" />
-                          <span className="font-medium truncate">{channel.name}</span>
-                        </div>
-                        <p className="text-xs text-foreground/45 mt-1 line-clamp-2">{channel.topic || channel.description || "No topic set yet."}</p>
-                      </div>
-                      <div className="text-right shrink-0">
-                        <p className="text-xs font-mono text-foreground/45">{channel.lastMessageLabel || "new"}</p>
-                        <p className="text-[11px] text-green-400 mt-1">{channel.onlineCount} online</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between mt-3 text-[11px] text-foreground/35">
-                      <span>{channel.messageCount} messages</span>
-                      <span className="truncate max-w-[180px]">{channel.lastMessageText || "No messages yet"}</span>
-                    </div>
-                  </button>
-                ))
-              ) : (
-                <div className="p-6 text-sm text-foreground/50 space-y-3">
-                  <p>No community rooms exist yet.</p>
-                  <p>Create the first room and Future Family becomes live immediately.</p>
+              {showCreateRoom && (
+                <div className="space-y-3 bg-white/5 p-4 rounded-2xl border border-white/5 animate-in slide-in-from-top-2">
+                  <input value={newChannel.name} onChange={e => setNewChannel(p => ({ ...p, name: e.target.value }))} placeholder="Room Name" className="w-full h-9 rounded-xl bg-background/50 border border-white/10 px-3 text-xs focus:outline-none focus:ring-1 focus:ring-primary/40" />
+                  <textarea value={newChannel.topic} onChange={e => setNewChannel(p => ({ ...p, topic: e.target.value }))} placeholder="Topic..." rows={2} className="w-full rounded-xl bg-background/50 border border-white/10 px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-primary/40 resize-none" />
+                  <Button onClick={handleCreateChannel} disabled={createChannel.isPending} className="w-full h-9 rounded-xl text-xs font-medium uppercase tracking-widest bg-primary text-white shadow-lg shadow-primary/20">
+                    Create
+                  </Button>
                 </div>
               )}
+            </div>
+
+            <div className="flex-1 overflow-y-auto no-scrollbar divide-y divide-white/5">
+              {isLoading ? <div className="p-10 text-center opacity-30"><IconLoader2 size={24} className="animate-spin mx-auto" /></div> : channels.map(c => (
+                <button
+                  key={c.id}
+                  onClick={() => selectChannelOnMobile(c.id)}
+                  className={cn(
+                    "w-full text-left p-5 transition-all group relative",
+                    resolvedChannelId === c.id ? "bg-primary/5 border-l-2 border-primary" : "hover:bg-white/3 border-l-2 border-transparent"
+                  )}
+                >
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className={cn("text-sm font-medium tracking-wide truncate", resolvedChannelId === c.id ? "text-primary" : "text-foreground/80")}>#{c.name}</span>
+                    <span className="text-[10px] font-mono text-foreground/20">{c.lastMessageLabel || "active"}</span>
+                  </div>
+                  <p className="text-[11px] text-foreground/40 line-clamp-1 mb-2 tracking-wide font-normal">{c.topic || c.description || "No topic set"}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] text-emerald-400 font-medium">{c.onlineCount} presence</span>
+                    <IconChevronRight size={14} className="text-foreground/10 group-hover:text-primary transition-colors" />
+                  </div>
+                </button>
+              ))}
             </div>
           </aside>
 
-          <section className="rounded-3xl border border-white/10 bg-card/95 shadow-sm overflow-hidden flex flex-col min-h-[720px]">
-            <div className="px-6 py-5 border-b border-white/10 flex items-center justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-3">
-                  <div className="h-11 w-11 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
-                    <IconBroadcast size={20} />
-                  </div>
-                  <div>
-                    <h2 className="text-lg font-medium text-foreground">{activeChannel ? activeChannel.name : "Community Feed"}</h2>
-                    <p className="text-xs text-foreground/45 mt-1">{activeChannel?.topic || activeChannel?.description || "Pick or create a room to start chatting."}</p>
-                  </div>
-                </div>
-              </div>
-              <div className="text-right">
-                <p className="text-xs uppercase tracking-[0.2em] text-foreground/40">Last Activity</p>
-                <p className="text-sm font-mono text-foreground/70 mt-1">{formatTimestamp(activeChannel?.lastMessageAt || stats?.lastActivity)}</p>
-              </div>
-            </div>
-
-            <div ref={messageListRef} className="flex-1 overflow-y-auto px-6 py-6 space-y-5 bg-[radial-gradient(circle_at_top,_rgba(59,130,246,0.08),_transparent_40%)]">
-              {!resolvedChannelId ? (
-                <div className="h-full min-h-[320px] flex items-center justify-center text-center text-foreground/50 px-6">
-                  <div className="space-y-3 max-w-md">
-                    <div className="mx-auto h-16 w-16 rounded-3xl bg-primary/10 text-primary flex items-center justify-center">
-                      <IconMessageCircle size={30} />
-                    </div>
-                    <p className="text-lg text-foreground">Future Family is ready for community chat.</p>
-                    <p>Create a room on the left and clients can begin talking in real time.</p>
-                  </div>
-                </div>
-              ) : messages.length ? (
-                messages.map((message) => {
-                  const reactionGroups = groupReactions(message.reactions || []);
-                  return (
-                    <article key={message.id} className={cn("flex items-end gap-3", message.isOwn ? "justify-end flex-row-reverse" : "justify-start")}>
-                      <UserAvatar name={message.author.fullName || message.author.username} size="sm" className="shrink-0" />
-                      <div className={cn("max-w-[80%] space-y-2", message.isOwn ? "items-end" : "items-start")}>
-                        <div className={cn(
-                          "rounded-3xl px-4 py-3 shadow-sm border",
-                          message.kind === "announcement"
-                            ? "bg-amber-500/10 border-amber-500/30 text-foreground rounded-2xl"
-                            : message.isOwn
-                            ? "bg-primary text-white border-primary/40 rounded-br-md"
-                            : "bg-white/5 text-foreground border-white/10 rounded-bl-md"
-                        )}>
-                          <div className={cn("flex items-center gap-2 mb-1 text-[11px]", message.isOwn ? "text-white/70" : "text-foreground/45")}>
-                            <span className="font-medium">{message.author.fullName || message.author.username}</span>
-                            {message.kind === "announcement" ? <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] uppercase tracking-[0.2em] text-amber-400">Announcement</span> : null}
-                            <span className="font-mono">{message.timeLabel || formatTimestamp(message.createdAt)}</span>
-                          </div>
-                          {message.text ? <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">{message.text}</p> : null}
-                          {message.attachments?.length ? (
-                            <div className="mt-3 space-y-2">
-                              {message.attachments.map((attachment) => (
-                                <a key={attachment.id} href={attachment.url} target="_blank" rel="noreferrer" className="block rounded-2xl border border-white/10 bg-background/40 px-3 py-2 text-xs">
-                                  {attachment.kind === "image" ? <img src={attachment.url} alt={attachment.name} className="max-h-56 rounded-xl mb-2" /> : null}
-                                  <span>{attachment.name}</span>
-                                </a>
-                              ))}
-                            </div>
-                          ) : null}
-                        </div>
-                        <div className={cn("flex flex-wrap items-center gap-2", message.isOwn ? "justify-end" : "justify-start")}>
-                          {reactionGroups.map((reaction) => (
-                            <button
-                              key={`${message.id}-${reaction.emoji}`}
-                              onClick={() => handleReaction(message.id, reaction.emoji)}
-                              className="px-2.5 py-1 rounded-full border border-white/10 bg-background/60 text-xs text-foreground/75 hover:border-primary/30 hover:text-primary transition-colors cursor-pointer"
-                            >
-                              {reaction.emoji} {reaction.count}
-                            </button>
-                          ))}
-                          {QUICK_REACTIONS.map((emoji) => (
-                            <button
-                              key={`${message.id}-${emoji}-quick`}
-                              onClick={() => handleReaction(message.id, emoji)}
-                              className="h-7 w-7 rounded-full border border-white/10 bg-white/5 text-sm hover:border-primary/30 hover:-translate-y-0.5 transition-all cursor-pointer"
-                              aria-label={`React with ${emoji}`}
-                            >
-                              {emoji}
-                            </button>
-                          ))}
-                          {(canModerate || message.isOwn) ? (
-                            <button
-                              onClick={() => void handleDeleteMessage(message.id)}
-                              className="h-7 w-7 rounded-full border border-white/10 bg-white/5 text-sm hover:border-rose-500/30 hover:text-rose-400 transition-all cursor-pointer"
-                              aria-label="Delete message"
-                            >
-                              <IconTrash size={14} className="mx-auto" />
-                            </button>
-                          ) : null}
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })
-              ) : (
-                <div className="h-full min-h-[240px] flex items-center justify-center text-center text-foreground/50 px-6">
-                  <div className="space-y-3 max-w-md">
-                    <div className="mx-auto h-14 w-14 rounded-3xl bg-primary/10 text-primary flex items-center justify-center">
-                      <IconBolt size={24} />
-                    </div>
-                    <p className="text-lg text-foreground">No messages in this room yet.</p>
-                    <p>Start the conversation and everyone connected to Future Family will see it live.</p>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="px-6 py-3 border-t border-white/10 min-h-12 text-sm text-foreground/55">
-              {typingText ? <span>{typingText}</span> : <span>{pendingAttachments.length ? `${pendingAttachments.length} attachment(s) ready to send` : activeChannel ? `${activeChannel.onlineCount} members active in this room` : "Waiting for a room selection"}</span>}
-            </div>
-
-            <div className="p-4 border-t border-white/10 bg-card/90">
-              {pendingAttachments.length ? (
-                <div className="flex flex-wrap gap-2 mb-3">
-                  {pendingAttachments.map((attachment) => (
-                    <div key={attachment.id} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-foreground/70">
-                      <span className="truncate max-w-[180px]">{attachment.name}</span>
-                      <button onClick={() => setPendingAttachments((current) => current.filter((item) => item.id !== attachment.id))} className="text-foreground/40 hover:text-foreground cursor-pointer">x</button>
-                    </div>
-                  ))}
-                </div>
-              ) : null}
-              <div className="rounded-3xl border border-white/10 bg-background/60 p-3 flex items-end gap-3">
-                <input ref={fileInputRef} type="file" className="hidden" multiple onChange={handleUpload} />
-                <button onClick={() => fileInputRef.current?.click()} className="h-10 w-10 rounded-2xl bg-white/5 text-foreground/40 hover:text-primary transition-colors flex items-center justify-center cursor-pointer" aria-label="Attach files">
-                  {uploadAttachments.isPending ? <IconLoader2 size={18} className="animate-spin" /> : <IconPaperclip size={18} />}
-                </button>
-                <button className="h-10 w-10 rounded-2xl bg-white/5 text-foreground/40 hover:text-primary transition-colors flex items-center justify-center cursor-pointer" aria-label="Emoji picker placeholder">
-                  <IconMoodSmile size={20} />
-                </button>
-                {canModerate ? (
-                  <button
-                    onClick={() => setAnnouncementMode((current) => !current)}
-                    className={cn("rounded-2xl px-3 h-6 text-xs uppercase tracking-[0.2em] border transition-colors cursor-pointer", announcementMode ? "border-amber-500/30 bg-amber-500/10 text-amber-400" : "border-white/10 bg-white/5 text-foreground/45 hover:text-primary")}
-                  >
-                    Notice
-                  </button>
-                ) : null}
-                <textarea
-                  value={messageInput}
-                  onChange={(event) => void handleComposerChange(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" && !event.shiftKey) {
-                      event.preventDefault();
-                      void handleSendMessage();
-                    }
-                  }}
-                  placeholder={resolvedChannelId ? `Message #${activeChannel?.name || "community"}` : "Select a room to start chatting"}
-                  rows={1}
-                  disabled={!resolvedChannelId}
-                  className="flex-1 bg-transparent text-sm items-center text-foreground resize-none focus:outline-none placeholder:text-foreground/30 min-h-[48px] max-h-[140px] leading-relaxed py-2 disabled:cursor-not-allowed"
-                />
-                <Button
-                  onClick={() => void handleSendMessage()}
-                  disabled={!resolvedChannelId || (!messageInput.trim() && !pendingAttachments.length) || sendMessage.isPending}
-                  className="h-11 w-11 rounded-2xl bg-primary hover:bg-primary/90 disabled:bg-white/5 disabled:text-foreground/30 text-white shadow-lg shadow-primary/20 cursor-pointer"
-                >
-                  {sendMessage.isPending ? <IconLoader2 size={18} className="animate-spin" /> : <IconSend size={18} />}
-                </Button>
-              </div>
-            </div>
-          </section>
-
-          <aside className="rounded-3xl border border-white/10 bg-card/95 shadow-sm overflow-hidden flex flex-col">
-            <div className="p-5 border-b border-white/10 space-y-2">
-              <h3 className="text-sm font-medium text-foreground">Community Pulse</h3>
-              <p className="text-xs text-foreground/45">Presence, people in the room, and resources sourced from the API.</p>
-            </div>
-
-            <div className="p-5 border-b border-white/10 space-y-4">
-              <div className="rounded-2xl border border-white/10 bg-background/50 p-4">
-                <p className="text-xs uppercase tracking-[0.2em] text-foreground/40">Signed In As</p>
-                <div className="flex items-center gap-3 mt-3">
-                  <UserAvatar name={currentUser?.fullName || currentUser?.username || "Loading user"} size="md" />
-                  <div>
-                    <p className="text-sm font-medium text-foreground">{currentUser?.fullName || currentUser?.username || "Loading user"}</p>
-                    <p className="text-xs text-foreground/45">@{currentUser?.username || "session"}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-white/10 bg-background/50 p-4">
-                <p className="text-xs uppercase tracking-[0.2em] text-foreground/40">Room Rules</p>
-                <div className="mt-3 space-y-2 text-sm text-foreground/70">
-                  <p>Be helpful, be respectful, and keep replies relevant to the room topic.</p>
-                  <p>Use support channels for account-specific issues and community rooms for peer discussion.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="px-5 py-4 border-b border-white/10">
-              <div className="flex items-center justify-between">
-                <h4 className="text-sm font-medium text-foreground">Live Members</h4>
-                <span className="text-xs font-mono text-green-400">{members.filter((member) => member.isOnline).length} online</span>
-              </div>
-            </div>
-            <div className="max-h-[260px] overflow-y-auto divide-y divide-white/5">
-              {members.length ? (
-                members.map((member) => (
-                  <div key={member.id} className="px-5 py-3 flex items-center gap-3">
-                    <div className="relative">
-                      <UserAvatar name={member.fullName || member.username} size="md" />
-                      <span className={cn(
-                        "absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-card",
-                        member.isOnline ? "bg-green-400" : "bg-foreground/20"
-                      )} />
+          {/* === MAIN: Chat === */}
+          <main className={cn(
+            "flex-1 bg-card/50 backdrop-blur-3xl border border-white/5 lg:rounded-3xl flex flex-col overflow-hidden min-w-0 h-full transition-all duration-300",
+            activeMobileView === "chat" ? "translate-x-0" : (activeMobileView === "list" ? "hidden lg:flex" : "hidden lg:flex")
+          )}>
+            {activeChannel ? (
+              <>
+                {/* Chat Header */}
+                <header className="px-5 py-4 border-b border-white/5 bg-white/5 flex items-center justify-between shrink-0">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <button onClick={() => setActiveMobileView("list")} className="lg:hidden p-2 -ml-2 text-foreground/40 hover:text-foreground cursor-pointer transition-colors">
+                      <IconArrowLeft size={20} />
+                    </button>
+                    <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shrink-0 border border-primary/20">
+                      <IconBroadcast size={20} />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-foreground truncate">{member.fullName || member.username}</p>
-                      <p className="text-xs text-foreground/45 truncate">{member.isOnline ? "Online now" : `Last seen ${formatTimestamp(member.lastSeenAt)}`}</p>
+                      <h4 className="text-sm font-medium text-foreground truncate uppercase tracking-wider">{activeChannel.name}</h4>
+                      <p className="text-[10px] text-foreground/30 truncate mt-0.5">{activeChannel.topic || "Public Group"}</p>
                     </div>
                   </div>
-                ))
-              ) : (
-                <div className="px-5 py-6 text-sm text-foreground/50">Members will appear here as soon as the room starts getting activity.</div>
-              )}
-            </div>
+                  <div className="flex items-center gap-2">
+                    <button onClick={() => setActiveMobileView("info")} className="lg:hidden p-2 text-foreground/40 hover:text-primary transition-colors cursor-pointer">
+                      <IconInfoCircle size={20} />
+                    </button>
+                    <div className="hidden lg:block text-right">
+                      <p className="text-[10px] uppercase tracking-widest text-foreground/20">Activity</p>
+                      <p className="text-[11px] font-mono text-foreground/40 mt-0.5">{activeChannel.onlineCount} Presence</p>
+                    </div>
+                  </div>
+                </header>
 
-            <div className="px-5 py-4 border-y border-white/10 mt-auto">
-              <div className="flex items-center justify-between">
-                <h4 className="text-sm font-medium text-foreground">Community Resources</h4>
-                <button
-                  onClick={() => void queryClient.invalidateQueries({ queryKey: ["community"] })}
-                  className="h-8 w-8 rounded-xl border border-white/10 bg-white/5 text-foreground/45 hover:text-primary transition-colors flex items-center justify-center cursor-pointer"
-                  aria-label="Refresh community data"
-                >
-                  <IconRefresh size={16} />
-                </button>
+                {/* Messages List Area */}
+                <div ref={messageListRef} className="flex-1 overflow-y-auto px-6 py-6 space-y-6 scroll-smooth scrollbar-hide bg-linear-to-b from-primary/5 to-transparent">
+                  {messages.length ? messages.map((m, i) => {
+                    const self = m.isOwn;
+                    return (
+                      <div key={m.id || i} className={cn("flex flex-col animate-in fade-in slide-in-from-bottom-2 transition-all duration-500", self ? "items-end" : "items-start")}>
+                         <div className={cn("flex items-end gap-3", self ? "flex-row-reverse" : "flex-row")}>
+                            <UserAvatar name={m.author.fullName || m.author.username} size="sm" className="shrink-0 mb-1 filter grayscale/40" />
+                            <div className="max-w-[85%] space-y-1.5">
+                               <div className={cn(
+                                 "rounded-2xl px-4 py-3 shadow-2xl relative transition-all duration-300",
+                                 m.kind === "announcement" ? "bg-amber-500/10 border border-amber-500/20 text-foreground" : (self ? "bg-primary text-white rounded-br-sm shadow-primary/20" : "bg-white/5 border border-white/5 text-foreground/90 rounded-bl-sm backdrop-blur-2xl")
+                               )}>
+                                  <div className={cn("flex items-center gap-2 mb-1.5 text-[10px] font-medium tracking-wide", self ? "text-white/60" : "text-foreground/30")}>
+                                     <span>{m.author.fullName || m.author.username}</span>
+                                     {m.kind === "announcement" && <span className="text-[9px] bg-amber-500/20 text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/20 uppercase tracking-widest">Notice</span>}
+                                  </div>
+                                  <p className="text-[13.5px] leading-relaxed whitespace-pre-wrap">{m.text}</p>
+                                  {m.attachments?.map(a => (
+                                    <a key={a.id} href={a.url} target="_blank" className="mt-3 block border border-white/10 rounded-xl overflow-hidden bg-background/40 hover:bg-white/5 transition-all">
+                                      {a.kind === "image" && <img src={a.url} className="max-h-56 w-full object-cover" />}
+                                      <div className="p-3 flex items-center gap-2 text-[10px] font-mono text-foreground/50">📎 {a.name}</div>
+                                    </a>
+                                  ))}
+                               </div>
+                               {/* Reactions */}
+                               <div className={cn("flex flex-wrap gap-1.5", self ? "justify-end" : "justify-start")}>
+                                  {groupReactions(m.reactions || []).map(r => (
+                                    <button key={r.emoji} onClick={() => void handleReaction(m.id, r.emoji)} className="bg-white/5 border border-white/5 px-2 py-1 rounded-lg text-[10px] hover:border-primary/40 transition-all cursor-pointer">
+                                      {r.emoji} {r.count}
+                                    </button>
+                                  ))}
+                                  {QUICK_REACTIONS.map(e => (
+                                    <button key={e} onClick={() => void handleReaction(m.id, e)} className="opacity-0 group-hover:opacity-100 h-6 w-6 rounded-full bg-white/5 flex items-center justify-center text-xs hover:bg-primary/20 transition-all cursor-pointer">
+                                      {e}
+                                    </button>
+                                  ))}
+                               </div>
+                            </div>
+                         </div>
+                         <span className="text-[9px] font-mono text-foreground/20 mt-1 px-12">{m.timeLabel || formatTimestamp(m.createdAt)}</span>
+                      </div>
+                    );
+                  }) : (
+                    <div className="h-full flex flex-col items-center justify-center text-center opacity-30 gap-4 py-20">
+                      <div className="w-16 h-16 bg-white/5 rounded-3xl flex items-center justify-center shadow-inner"><IconMessageCircle size={32} stroke={1} /></div>
+                      <p className="text-sm">No messages here yet. Be the first to speak!</p>
+                    </div>
+                  )}
+                </div>
+
+                {/* PREMIUM INPUT BAR */}
+                <div className="p-5 bg-white/2 border-t border-white/5 shrink-0">
+                  <div className="bg-background/40 border border-white/5 rounded-[24px] overflow-hidden focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/5 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
+                    <div className="px-5 py-1.5 text-[10px] font-mono text-foreground/20 border-b border-white/5 flex items-center justify-between">
+                       <span>{typingText || "Community Mode"}</span>
+                       {announcementMode && <span className="text-amber-400 uppercase tracking-widest font-bold">Public Announcement</span>}
+                    </div>
+                    <div className="flex items-end gap-2 p-3.5">
+                       <input ref={fileInputRef} type="file" className="hidden" multiple onChange={handleUpload} />
+                       <button onClick={() => fileInputRef.current?.click()} className="h-10 w-10 shrink-0 rounded-2xl bg-white/5 hover:bg-white/10 text-foreground/40 hover:text-primary transition-all flex items-center justify-center cursor-pointer mb-0.5">
+                         <IconPaperclip size={20} />
+                       </button>
+                       <textarea
+                         value={messageInput}
+                         onChange={e => handleComposerChange(e.target.value)}
+                         onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void handleSendMessage(); } }}
+                         placeholder="Message the community..."
+                         rows={1}
+                         className="flex-1 bg-transparent text-[14px] py-2.5 px-1 focus:outline-none resize-none min-h-[44px] max-h-[160px] leading-relaxed text-foreground no-scrollbar placeholder:text-foreground/20"
+                       />
+                       {canModerate && (
+                         <button onClick={() => setAnnouncementMode(!announcementMode)} className={cn("h-10 px-3 rounded-2xl text-[10px] uppercase font-bold tracking-widest border transition-all cursor-pointer mb-0.5", announcementMode ? "bg-amber-500 text-white shadow-lg shadow-amber-500/20" : "bg-white/5 border-white/10 text-foreground/30 hover:text-amber-400 hover:border-amber-400/30")}>
+                           Notice
+                         </button>
+                       )}
+                       <button
+                         onClick={handleSendMessage}
+                         disabled={(!messageInput.trim() && !pendingAttachments.length) || sendMessage.isPending}
+                         className={cn("h-10 w-10 shrink-0 rounded-2xl flex items-center justify-center transition-all cursor-pointer mb-0.5", (messageInput.trim() || pendingAttachments.length) && !sendMessage.isPending ? "bg-primary text-white shadow-xl shadow-primary/30 scale-100 hover:scale-105" : "bg-white/5 text-foreground/20")}
+                       >
+                         {sendMessage.isPending ? <IconLoader2 size={18} className="animate-spin" /> : <IconSend size={18} />}
+                       </button>
+                    </div>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="flex-1 flex flex-col items-center justify-center text-center p-12 gap-5 opacity-40">
+                <IconUsersGroup size={48} stroke={1} />
+                <p className="text-sm">Select a room to join the conversation.</p>
               </div>
-            </div>
-            <div className="divide-y divide-white/5">
-              {resources.length ? (
-                resources.map((resource) => (
-                  <a
-                    key={resource.id}
-                    href={resource.url || "#"}
-                    target={resource.url ? "_blank" : undefined}
-                    rel={resource.url ? "noreferrer" : undefined}
-                    className="block px-5 py-4 hover:bg-white/5 transition-colors"
-                  >
-                    <p className="text-sm font-medium text-foreground">{resource.title}</p>
-                    <p className="text-xs text-foreground/45 mt-1">{resource.description || "Community resource"}</p>
-                  </a>
-                ))
-              ) : (
-                <div className="px-5 py-6 text-sm text-foreground/50">No community resources have been published yet.</div>
-              )}
-            </div>
+            )}
+          </main>
+
+          {/* === ASIDE: Pulse/Members === */}
+          <aside className={cn(
+            "w-full lg:w-[280px] shrink-0 bg-card/50 backdrop-blur-3xl border border-white/5 lg:rounded-3xl flex flex-col overflow-hidden transition-all duration-300",
+            activeMobileView === "info" ? "translate-x-0" : (activeMobileView === "chat" ? "hidden lg:flex" : "hidden lg:flex")
+          )}>
+             <div className="p-5 border-b border-white/5 flex items-center justify-between">
+                <h3 className="text-sm font-medium tracking-wide">Community Pulse</h3>
+                <button onClick={() => setActiveMobileView("chat")} className="lg:hidden p-2 -mr-2 text-foreground/40 cursor-pointer"><IconArrowLeft size={18} /></button>
+             </div>
+
+             <div className="flex-1 overflow-y-auto no-scrollbar space-y-6 p-5">
+                <div className="space-y-3">
+                   <p className="text-[10px] uppercase tracking-widest text-foreground/30 font-bold">Online Now</p>
+                   <div className="space-y-3">
+                      {members.filter(m => m.isOnline).slice(0, 10).map(m => (
+                        <div key={m.id} className="flex items-center gap-3">
+                           <div className="relative">
+                              <UserAvatar name={m.fullName || m.username} size="sm" className="w-8 h-8 rounded-xl" />
+                              <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-green-500 border-2 border-background rounded-full" />
+                           </div>
+                           <span className="text-xs text-foreground/70 truncate">{m.fullName || m.username}</span>
+                        </div>
+                      ))}
+                   </div>
+                </div>
+
+                <div className="space-y-3 pt-6 border-t border-white/5">
+                   <p className="text-[10px] uppercase tracking-widest text-foreground/30 font-bold">Resources</p>
+                   <div className="space-y-4">
+                      {resources.map(r => (
+                        <a key={r.id} href={r.url || "#"} className="block group">
+                           <p className="text-xs font-medium text-foreground/80 group-hover:text-primary transition-colors">{r.title}</p>
+                           <p className="text-[10px] text-foreground/30 mt-1 line-clamp-2">{r.description}</p>
+                        </a>
+                      ))}
+                   </div>
+                </div>
+             </div>
           </aside>
         </div>
       </div>

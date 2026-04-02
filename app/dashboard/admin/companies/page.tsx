@@ -127,7 +127,7 @@ export default function AdminCompaniesPage() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700 mt-10 lg:mt-0">
         <DashboardHeader 
           title="Company Management" 
           subtitle="Manage all ISP workspaces, subscriptions, proxy access, and billing statuses." 

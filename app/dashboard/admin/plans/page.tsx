@@ -94,7 +94,7 @@ export default function AdminPlansPage() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700 mt-10 lg:mt-0">
         <DashboardHeader 
           title="Subscription Plans" 
           subtitle="Manage pricing tiers, billing cycles, and feature limits for client workspaces." 

@@ -8,7 +8,7 @@ import { IconShieldLock } from "@tabler/icons-react";
 export default function AdminPermissionsPage() {
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700 mt-10 lg:mt-0">
         <DashboardHeader 
           title="Permissions & Roles" 
           subtitle="Manage the global roles and access rights for the entire system." 

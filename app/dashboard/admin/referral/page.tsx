@@ -8,7 +8,7 @@ import { IconUsers } from "@tabler/icons-react";
 export default function AdminReferralPage() {
   return (
     <DashboardLayout>
-      <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700 mt-10 lg:mt-0">
         <DashboardHeader 
           title="Referral Program" 
           subtitle="Manage ISP-to-ISP referral bonuses and payouts." 

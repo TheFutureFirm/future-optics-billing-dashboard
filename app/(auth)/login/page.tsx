@@ -101,7 +101,7 @@ export default function LoginPage() {
         </div>
 
         {/* Right Panel: Action */}
-        <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-16 relative">
+        <div className="flex flex-col justify-center py-8 px-4 sm:py-12 lg:p-16 relative">
           <div className="absolute top-6 right-8 w-64 h-64 bg-primary/10 blur-[100px] rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none lg:hidden" />
           
           <div className="mb-10">
@@ -121,7 +121,7 @@ export default function LoginPage() {
               mode="login"
               disabled={isLoading}
               className={cn(
-                "flex w-full items-center justify-center gap-3 rounded-[1.25rem] border px-4 py-4 text-[15px] font-medium shadow-sm transition-all",
+                "flex w-full items-center justify-center gap-3 rounded-[1.25rem] border px-4 py-3 text-[15px] font-medium shadow-sm transition-all",
                 "border-border bg-background hover:border-primary/50 hover:bg-primary/5 text-foreground/80 hover:text-foreground",
               )}
               label="Continue with Google"
@@ -177,7 +177,7 @@ export default function LoginPage() {
                   type="button"
                   onClick={() => setShowPassword((current) => !current)}
                   className={cn(
-                    "cursor-pointer rounded-full p-2 transition-colors text-foreground/40 hover:text-foreground/80"
+                    "cursor-pointer rounded-full p-1 transition-colors text-foreground/40 hover:text-foreground/80"
                   )}
                   tabIndex={-1}
                   aria-label={showPassword ? "Hide password" : "Show password"}
@@ -227,7 +227,7 @@ export default function LoginPage() {
               type="submit"
               disabled={isLoading}
               className={cn(
-                "inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[1.25rem] px-5 py-4 text-[15px] font-medium tracking-wide transition-all disabled:cursor-not-allowed disabled:opacity-70",
+                "inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[1.25rem] px-5 py-3 text-[15px] font-medium tracking-wide transition-all disabled:cursor-not-allowed disabled:opacity-70",
                 "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 hover:bg-primary-hover"
               )}
             >
@@ -237,13 +237,13 @@ export default function LoginPage() {
           </form>
 
           <div className={cn("mt-12 border-t border-border/60 pt-8 text-center")}>
-            <p className={cn("text-xs font-medium uppercase tracking-[0.25em] text-foreground/40")}>
+            <p className={cn("text-xs font-normal uppercase tracking-[0.25em] text-foreground/40")}>
               New to our platform?
             </p>
             <Link
               href="/register"
               className={cn(
-                "mt-5 inline-flex cursor-pointer items-center justify-center rounded-[1.25rem] border px-7 py-3.5 text-[15px] font-medium transition-all",
+                "mt-5 inline-flex cursor-pointer items-center justify-center rounded-[1.25rem] border px-7 py-2 text-[15px] font-medium transition-all",
                 "border-border text-foreground/80 hover:text-foreground hover:border-primary/50 hover:bg-primary/5 shadow-sm"
               )}
             >

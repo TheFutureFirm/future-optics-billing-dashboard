@@ -57,7 +57,7 @@ export default function SuperAdminDashboard() {
 
   return (
     <DashboardLayout>
-      <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700 mt-10 lg:mt-0">
         <DashboardHeader 
           title="Super Admin Overview" 
           subtitle="Monitor the entire Future Billing ecosystem. View platform growth, active subscriptions, and aggregate financial metrics." 
@@ -69,7 +69,7 @@ export default function SuperAdminDashboard() {
         </div>
 
         {/* Visual Separator */}
-        <div className="w-full border-t border-white/5 pt-12" />
+        <div className="w-full border-t border-border/60 pt-12" />
 
         {/* Server Resource Utilization */}
         <div className="w-full space-y-6">
