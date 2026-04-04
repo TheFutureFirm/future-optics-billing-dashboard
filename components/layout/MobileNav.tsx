@@ -18,6 +18,7 @@ import {
   IconMenu2,
   IconX,
   IconLogout,
+  IconCircle,
   IconCircleFilled,
   IconHeadset,
   IconTicket,
@@ -253,7 +254,7 @@ export function MobileNav() {
                         : "text-foreground/40 hover:text-foreground/60",
                     )}
                   >
-                    {item.icon && typeof item.icon === "function" ? (
+                    {item.icon ? (
                       <item.icon size={22} />
                     ) : (
                       <div className="w-[22px] h-[22px] bg-foreground/10 rounded-sm" />
@@ -350,7 +351,7 @@ export function MobileNav() {
                               : "bg-card border border-border/60 text-foreground/50",
                           )}
                         >
-                          {item.icon && typeof item.icon === "function" ? (
+                          {item.icon ? (
                             <item.icon size={20} />
                           ) : (
                             <div className="w-[20px] h-[20px] bg-foreground/10 rounded-sm" />
@@ -401,7 +402,17 @@ export function MobileNav() {
                                     : "text-foreground/60 hover:text-primary hover:bg-primary/5",
                                 )}
                               >
-                                {child.title}
+                                <div className="flex items-center gap-3">
+                                  <IconCircle
+                                    size={8}
+                                    className={cn(
+                                      pathname === child.url
+                                        ? "text-primary"
+                                        : "text-foreground/20",
+                                    )}
+                                  />
+                                  {child.title}
+                                </div>
                               </Link>
                             ))}
                           </div>
