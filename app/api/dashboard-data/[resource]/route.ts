@@ -1,6 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
 import { getDashboardCollectionConfig } from "@/lib/dashboard-collections";
+import {
+  createExpense,
+  createInvoice,
+  createCompanyStaff,
+  createRole,
+  getAcsClients,
+  getCompanyStaff,
+  getExpenses,
+  getInvoices,
+  getReferrals,
+  getRoles,
+  getTransactions,
+} from "@/lib/api-client";
 
 function coerceFilterValue(value: string) {
   if (value === "true") return true;
@@ -15,6 +28,34 @@ export async function GET(
 ) {
   try {
     const { resource } = await params;
+    if (resource === "expense-items") {
+      return NextResponse.json(await getExpenses());
+    }
+
+    if (resource === "invoice-items") {
+      return NextResponse.json(await getInvoices());
+    }
+
+    if (resource === "acs-devices") {
+      return NextResponse.json(await getAcsClients());
+    }
+
+    if (resource === "roles") {
+      return NextResponse.json(await getRoles());
+    }
+
+    if (resource === "system-users") {
+      return NextResponse.json(await getCompanyStaff());
+    }
+
+    if (resource === "referrals") {
+      return NextResponse.json(await getReferrals("company"));
+    }
+
+    if (resource === "orders") {
+      return NextResponse.json(await getTransactions("period"));
+    }
+
     const config = getDashboardCollectionConfig(resource);
 
     if (!config) {
@@ -50,13 +91,30 @@ export async function POST(
 ) {
   try {
     const { resource } = await params;
+    const body = await req.json();
+
+    if (resource === "expense-items") {
+      return NextResponse.json(await createExpense(body), { status: 201 });
+    }
+
+    if (resource === "invoice-items") {
+      return NextResponse.json(await createInvoice(body), { status: 201 });
+    }
+
+    if (resource === "roles") {
+      return NextResponse.json(await createRole(body), { status: 201 });
+    }
+
+    if (resource === "system-users") {
+      return NextResponse.json(await createCompanyStaff(body), { status: 201 });
+    }
+
     const config = getDashboardCollectionConfig(resource);
 
     if (!config) {
       return NextResponse.json({ success: false, message: "Unknown dashboard resource" }, { status: 404 });
     }
 
-    const body = await req.json();
     const now = new Date().toISOString();
     const payload = {
       ...body,

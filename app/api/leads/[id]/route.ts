@@ -1,30 +1,30 @@
-import { NextRequest, NextResponse } from "next/server";
-import { ObjectId } from "mongodb";
-import { getDb } from "@/lib/mongodb";
+import { NextResponse } from "next/server";
+import { deleteLead, getLead } from "@/lib/api-client";
 
-function getLeadQuery(id: string) {
-  return {
-    $or: [
-      { id },
-      ...(ObjectId.isValid(id) ? [{ _id: new ObjectId(id) }] : []),
-    ],
-  };
-}
-
-export async function DELETE(
-  req: NextRequest,
+export async function GET(
+  _: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
-    const db = await getDb();
-    await db.collection("leads").deleteOne(getLeadQuery(id));
-    return NextResponse.json({ success: true, message: "Deleted" });
+    const result = await getLead(id);
+    return NextResponse.json(result);
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Failed to delete lead";
-    if (msg.includes("Authentication failed") || msg.includes("Ekinpay credentials")) {
-      return NextResponse.json({ success: true, data: [] });
-    }
-    return NextResponse.json({ success: false, message: msg }, { status: 500 });
+    const message = err instanceof Error ? err.message : "Failed to fetch lead";
+    return NextResponse.json({ success: false, message }, { status: 500 });
+  }
+}
+
+export async function DELETE(
+  _: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params;
+    const result = await deleteLead(id);
+    return NextResponse.json(result);
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Failed to delete lead";
+    return NextResponse.json({ success: false, message }, { status: 500 });
   }
 }

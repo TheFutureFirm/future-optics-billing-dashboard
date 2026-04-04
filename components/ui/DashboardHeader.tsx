@@ -42,7 +42,7 @@ export function DashboardHeader({ title, subtitle }: DashboardHeaderProps) {
               {displayTitle}
             </h1>
             {subtitle && (
-              <p className="text-[11px] font-normal text-foreground/40 uppercase tracking-widest mt-0.5">
+              <p className="text-[11px] font-normal text-foreground/40 uppercase tracking-wide mt-0.5">
                 {subtitle}
               </p>
             )}

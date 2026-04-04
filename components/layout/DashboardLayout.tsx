@@ -57,7 +57,7 @@ export default function DashboardLayout({
           </main>
         </div>
 
-        <footer className="p-10 text-center text-[12px] font-medium opacity-20 uppercase tracking-[0.3em] mt-auto mb-20 lg:mb-0">
+        <footer className="p-10 text-center text-[12px] font-medium opacity-20 uppercase tracking-wide mt-auto mb-20 lg:mb-0">
           © {new Date().getFullYear()}, Future Firm Dashboard
         </footer>
       </div>

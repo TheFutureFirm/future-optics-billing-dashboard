@@ -245,7 +245,7 @@ export function Sidebar({ user }: { user?: { role?: string } | null }) {
             <IconCircle className="text-white fill-white" size={16} />
           </div>
           {!isCollapsed && (
-            <span className="text-[14.5px] font-normal tracking-[0.14em] text-foreground truncate max-w-[160px]">
+            <span className="text-[14.5px] font-normal tracking-wide text-foreground truncate max-w-[160px]">
               {proxyCompany || "THE FUTURE"}
             </span>
           )}
@@ -266,7 +266,7 @@ export function Sidebar({ user }: { user?: { role?: string } | null }) {
             ) : (
               <div
                 key={idx}
-                className="pt-6 pb-2 px-3 text-[13px] font-normal text-foreground/70 uppercase tracking-[0.24em]"
+                className="pt-6 pb-2 px-3 text-[13px] font-normal text-foreground/70 uppercase tracking-wide"
               >
                 {item.title}
               </div>

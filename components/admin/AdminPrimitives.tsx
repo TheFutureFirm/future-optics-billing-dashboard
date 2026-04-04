@@ -74,8 +74,8 @@ export function AdminStatCard({
         </div>
         <div className="space-y-1">
           <p className="text-[10px] font-normal uppercase tracking-wide text-foreground/40">{label}</p>
-          <div className="text-[26px] font-normal tracking-[0.08em] text-foreground font-mono">{value}</div>
-          {helper ? <p className="text-[12px] font-normal tracking-[0.08em] text-foreground/55">{helper}</p> : null}
+          <div className="text-[26px] font-normal tracking-wide text-foreground font-mono">{value}</div>
+          {helper ? <p className="text-[12px] font-normal tracking-wide text-foreground/55">{helper}</p> : null}
         </div>
       </div>
     </div>
@@ -102,7 +102,7 @@ export function AdminSectionCard({
       <div className="flex items-start justify-between gap-4 border-b border-border/60 px-6 py-5">
         <div className="space-y-1">
           <h2 className="text-[15px] font-normal tracking-wide text-foreground">{title}</h2>
-          {description ? <p className="max-w-2xl text-[12px] font-normal tracking-[0.08em] text-foreground/55">{description}</p> : null}
+          {description ? <p className="max-w-2xl text-[12px] font-normal tracking-wide text-foreground/55">{description}</p> : null}
         </div>
         {action ? <div className="shrink-0">{action}</div> : null}
       </div>
@@ -127,7 +127,7 @@ export function AdminStatusBadge({
   };
 
   return (
-    <span className={cn("inline-flex items-center rounded-md border px-2.5 py-1 text-[10px] font-normal uppercase tracking-[0.2em]", classes[tone])}>
+    <span className={cn("inline-flex items-center rounded-md border px-2.5 py-1 text-[10px] font-normal uppercase tracking-wide", classes[tone])}>
       {label}
     </span>
   );
@@ -149,8 +149,8 @@ export function AdminEmptyState({
       <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
         <Icon size={24} stroke={1.6} className="text-foreground/35" />
       </div>
-      <h3 className="text-[16px] font-normal tracking-[0.14em] text-foreground">{title}</h3>
-      <p className="mt-2 max-w-md text-[12px] font-normal tracking-[0.08em] text-foreground/55">{description}</p>
+      <h3 className="text-[16px] font-normal tracking-wide text-foreground">{title}</h3>
+      <p className="mt-2 max-w-md text-[12px] font-normal tracking-wide text-foreground/55">{description}</p>
       {action ? <div className="mt-6">{action}</div> : null}
     </div>
   );

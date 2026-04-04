@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/mongodb";
 import { getDashboardCollectionConfig } from "@/lib/dashboard-collections";
+import { deleteRole, getRole, updateRole } from "@/lib/api-client";
 
 function getIdQuery(id: string) {
   return {
@@ -18,6 +19,10 @@ export async function GET(
 ) {
   try {
     const { resource, id } = await params;
+    if (resource === "roles") {
+      return NextResponse.json(await getRole(id));
+    }
+
     const config = getDashboardCollectionConfig(resource);
 
     if (!config) {
@@ -44,6 +49,11 @@ export async function PATCH(
 ) {
   try {
     const { resource, id } = await params;
+    if (resource === "roles") {
+      const body = await req.json();
+      return NextResponse.json(await updateRole(id, body));
+    }
+
     const config = getDashboardCollectionConfig(resource);
 
     if (!config) {
@@ -73,6 +83,10 @@ export async function DELETE(
 ) {
   try {
     const { resource, id } = await params;
+    if (resource === "roles") {
+      return NextResponse.json(await deleteRole(id));
+    }
+
     const config = getDashboardCollectionConfig(resource);
 
     if (!config) {

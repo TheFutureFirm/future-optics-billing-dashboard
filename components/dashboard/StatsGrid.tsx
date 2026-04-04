@@ -110,8 +110,8 @@ export function ClientsStatistics({
   return (
     <Card className="h-full">
       <CardHeader className="pb-2 flex flex-row items-center justify-between">
-        <CardTitle className="text-lg font-normal tracking-[0.12em]">Client Statistics</CardTitle>
-        <span className="text-[12px] uppercase tracking-[0.18em] opacity-40">Live Data</span>
+        <CardTitle className="text-lg font-normal tracking-wide">Client Statistics</CardTitle>
+        <span className="text-[12px] uppercase tracking-wide opacity-40">Live Data</span>
       </CardHeader>
       <CardContent className="pt-4">
         <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-2 md:grid-cols-4 gap-4 gap-y-7">
@@ -167,7 +167,7 @@ export function SiteStatistics({ sites = [] }: { sites?: SiteLike[] }) {
   return (
     <Card className="h-full flex flex-col justify-between">
       <CardHeader className="pb-2">
-        <CardTitle className="text-lg font-normal tracking-[0.12em]">Site Statistics</CardTitle>
+        <CardTitle className="text-lg font-normal tracking-wide">Site Statistics</CardTitle>
       </CardHeader>
       <CardContent className="grid grid-cols-2 gap-2 pt-4">
         {stats.map((stat, idx) => (
@@ -177,7 +177,7 @@ export function SiteStatistics({ sites = [] }: { sites?: SiteLike[] }) {
             </div>
             <div>
               <div className="text-base font-normal font-mono leading-none">{stat.value}</div>
-              <div className="text-[12px] opacity-50 uppercase tracking-[0.18em]">{stat.status}</div>
+              <div className="text-[12px] opacity-50 uppercase tracking-wide">{stat.status}</div>
             </div>
           </div>
         ))}

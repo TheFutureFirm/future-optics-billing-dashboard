@@ -137,8 +137,9 @@ export default function ExpensesPage() {
           rightElement={
             <div className="flex items-center gap-2">
               <Button
+                disabled
                 variant="outline"
-                className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-4 transition-all cursor-pointer"
+                className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-4 transition-all"
               >
                 <IconDownload size={18} /> Export
               </Button>

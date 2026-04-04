@@ -28,18 +28,18 @@ export function DailyEntries({
       className="bg-card/40 backdrop-blur-xl border border-white/10 rounded-4xl p-6 h-full flex flex-col justify-between shadow-xl"
     >
       <div className="space-y-1">
-        <p className="text-[11px] font-normal text-foreground/40 uppercase tracking-[0.2em]">
+        <p className="text-[11px] font-normal text-foreground/40 uppercase tracking-wide">
           Daily Entries
         </p>
         <div className="flex items-baseline gap-2">
-          <span className="text-3xl font-mono tracking-[0.08em]">
+          <span className="text-3xl font-mono tracking-wide">
             {totalEntries}
           </span>
           <span className="text-xs font-mono text-foreground/40">Current</span>
         </div>
       </div>
 
-      <div className="h-[140px] w-full mt-4">
+      <div className="h-35 w-full mt-4">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data.length > 0 ? data : [{ day: "N/A", value: 0 }]}>
             <Tooltip
@@ -95,18 +95,18 @@ export function DailyIncome({
       className="bg-card/40 backdrop-blur-xl border border-white/10 rounded-4xl p-6 h-full flex flex-col justify-between shadow-xl"
     >
       <div className="space-y-1">
-        <p className="text-[11px] font-normal text-foreground/40 uppercase tracking-[0.2em]">
+        <p className="text-[11px] font-normal text-foreground/40 uppercase tracking-wide">
           Daily Income
         </p>
         <div className="flex items-baseline gap-2">
-          <span className="text-3xl font-mono tracking-[0.08em]">
+          <span className="text-3xl font-mono tracking-wide">
             Ksh {Number(total).toLocaleString()}
           </span>
           <span className="text-xs font-mono text-foreground/40">Current</span>
         </div>
       </div>
 
-      <div className="h-[140px] w-full mt-4">
+      <div className="h-35 w-full mt-4">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data.length > 0 ? data : [{ name: "N/A", value: 0 }]}>
             <Tooltip
@@ -156,15 +156,15 @@ export function EarningsDonut({
       className="bg-card/40 backdrop-blur-xl border border-white/10 rounded-4xl p-6 h-full flex flex-col items-center justify-center shadow-xl relative overflow-hidden"
     >
       <div className="absolute top-6 left-6 text-left">
-        <p className="text-[11px] font-normal text-foreground/40 uppercase tracking-[0.2em]">
+        <p className="text-[11px] font-normal text-foreground/40 uppercase tracking-wide">
           Earnings
         </p>
-        <p className="text-lg font-mono tracking-[0.08em] mt-1">
+        <p className="text-lg font-mono tracking-wide mt-1">
           Ksh {earnings.toLocaleString()}
         </p>
       </div>
 
-      <div className="h-[160px] w-[160px] relative mt-8">
+      <div className="h-40 w-40 relative mt-8">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
@@ -192,7 +192,7 @@ export function EarningsDonut({
           </PieChart>
         </ResponsiveContainer>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-2xl font-mono tracking-[0.08em]">
+          <span className="text-2xl font-mono tracking-wide">
             {percentage}%
           </span>
           <span className="text-[9px] font-normal text-foreground/30 uppercase tracking-wide">

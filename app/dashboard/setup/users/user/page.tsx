@@ -64,7 +64,7 @@ function CreateUserModal({
       <div className="bg-card border border-white/10 rounded-2xl shadow-2xl w-full max-w-md">
         <div className="flex items-center justify-between px-6 py-5 border-b border-white/10">
           <div>
-            <h2 className="text-base font-normal tracking-[0.12em] text-foreground">
+            <h2 className="text-base font-normal tracking-wide text-foreground">
               Create User
             </h2>
             <p className="text-xs text-foreground/50 mt-0.5">
@@ -222,13 +222,13 @@ export default function UsersPage() {
                 </div>
                 <span
                   className={cn(
-                    "inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-normal border mb-3 tracking-[0.18em] uppercase",
+                    "inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-normal border mb-3 tracking-wide uppercase",
                     (user.role && roleColors[user.role]) || roleColors.Viewer,
                   )}
                 >
                   {user.role || "Viewer"}
                 </span>
-                <h3 className="text-[15px] font-normal tracking-[0.08em] text-foreground leading-tight">
+                <h3 className="text-[15px] font-normal tracking-wide text-foreground leading-tight">
                   {user.name || user.fullName}
                 </h3>
                 <p className="text-[12px] text-primary/80 mt-1 font-mono truncate">

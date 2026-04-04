@@ -110,7 +110,7 @@ export function Customizer() {
               <div className="flex-1 overflow-y-auto p-6 space-y-8 no-scrollbar scroll-smooth">
                 {/* Style (Mode) */}
                 <section>
-                  <div className="bg-primary/10 text-primary text-[12px] font-medium px-2.5 py-1 rounded inline-block uppercase tracking-wider mb-4">
+                  <div className="bg-primary/10 text-primary text-[12px] font-medium px-2.5 py-1 rounded inline-block uppercase tracking-wide mb-4">
                     Theming
                   </div>
                   <h3 className="text-[11px] font-medium mb-4 text-foreground/60 uppercase tracking-wide">
@@ -188,7 +188,7 @@ export function Customizer() {
                 <div className="h-px bg-border/50" />
 
                 <section>
-                  <div className="bg-primary/10 text-primary text-[12px] font-medium px-2.5 py-1 rounded inline-block uppercase tracking-wider mb-4">
+                  <div className="bg-primary/10 text-primary text-[12px] font-medium px-2.5 py-1 rounded inline-block uppercase tracking-wide mb-4">
                     Layout
                   </div>
 

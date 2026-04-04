@@ -26,7 +26,7 @@ export function UseBalanceModal({
     >
       <div className="space-y-6">
         <div className="space-y-2">
-          <label className="text-[11px] font-normal text-foreground/45 uppercase tracking-[0.2em] ml-1">
+          <label className="text-[11px] font-normal text-foreground/45 uppercase tracking-wide ml-1">
             Payment For:
           </label>
           <div className="relative group">
@@ -44,7 +44,7 @@ export function UseBalanceModal({
 
         <div className="space-y-2">
           <div className="flex items-center justify-between ml-1">
-            <label className="text-[11px] font-normal text-foreground/45 uppercase tracking-[0.2em]">
+            <label className="text-[11px] font-normal text-foreground/45 uppercase tracking-wide">
               Amount
             </label>
             <span className="text-[12px] font-normal text-foreground/30 italic">

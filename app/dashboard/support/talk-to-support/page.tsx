@@ -416,7 +416,7 @@ export default function TalkToSupportPage() {
                       <IconHeadset size={20} />
                     </div>
                     <div className="min-w-0">
-                      <h4 className="text-sm font-medium text-foreground truncate uppercase tracking-wider">
+                      <h4 className="text-sm font-medium text-foreground truncate uppercase tracking-wide">
                         {activeThread.subject}
                       </h4>
                       <div className="flex items-center gap-1.5 mt-0.5">
@@ -514,7 +514,7 @@ export default function TalkToSupportPage() {
                   ) : (
                     <div className="h-full flex flex-col items-center justify-center opacity-30 gap-4 py-20">
                       <IconHeadset size={48} stroke={1} />
-                      <p className="text-xs uppercase tracking-[0.2em]">
+                      <p className="text-xs uppercase tracking-wide">
                         Awaiting support interaction
                       </p>
                     </div>

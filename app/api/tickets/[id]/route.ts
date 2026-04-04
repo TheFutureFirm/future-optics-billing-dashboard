@@ -1,48 +1,30 @@
-import { NextRequest, NextResponse } from "next/server";
-import { getDb } from "@/lib/mongodb";
-import { ObjectId } from "mongodb";
+import { NextResponse } from "next/server";
+import { deleteTicket, getTicket } from "@/lib/api-client";
 
-export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(
+  _: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
     const { id } = await params;
-    const db = await getDb();
-    const ticket = await db.collection("tickets").findOne({
-      $or: [
-        { id },
-        ...(ObjectId.isValid(id) ? [{ _id: new ObjectId(id) }] : [])
-      ]
-    });
-    
-    if (!ticket) {
-      return NextResponse.json({ success: false, message: "Ticket not found" }, { status: 404 });
-    }
-    
-    return NextResponse.json({ success: true, data: ticket });
+    const result = await getTicket(id);
+    return NextResponse.json(result);
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Failed to fetch ticket";
-    if (msg.includes("Authentication failed") || msg.includes("Ekinpay credentials")) {
-      return NextResponse.json({ success: true, data: [] });
-    }
-    return NextResponse.json({ success: false, message: msg }, { status: 500 });
+    const message = err instanceof Error ? err.message : "Failed to fetch ticket";
+    return NextResponse.json({ success: false, message }, { status: 500 });
   }
 }
 
-export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function DELETE(
+  _: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
   try {
     const { id } = await params;
-    const db = await getDb();
-    await db.collection("tickets").deleteOne({
-      $or: [
-        { id },
-        ...(ObjectId.isValid(id) ? [{ _id: new ObjectId(id) }] : [])
-      ]
-    });
-    return NextResponse.json({ success: true, message: "Deleted" });
+    const result = await deleteTicket(id);
+    return NextResponse.json(result);
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Failed to delete ticket";
-    if (msg.includes("Authentication failed") || msg.includes("Ekinpay credentials")) {
-      return NextResponse.json({ success: true, data: [] });
-    }
-    return NextResponse.json({ success: false, message: msg }, { status: 500 });
+    const message = err instanceof Error ? err.message : "Failed to delete ticket";
+    return NextResponse.json({ success: false, message }, { status: 500 });
   }
 }

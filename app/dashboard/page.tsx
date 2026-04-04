@@ -257,7 +257,7 @@ export default function DashboardPage() {
         <div className="xl:col-span-3 h-full min-h-87.5">
           <div className="bg-card/40 backdrop-blur-xl border border-white/10 rounded-4xl h-full p-8 flex flex-col justify-center items-center text-center space-y-6 shadow-xl relative group overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/5 blur-3xl -mr-16 -mt-16 group-hover:bg-orange-500/10 transition-colors" />
-            <p className="text-[11px] font-medium text-foreground/40 uppercase tracking-[0.2em] w-full text-left absolute top-8 left-8">
+            <p className="text-[11px] font-medium text-foreground/40 uppercase tracking-wide w-full text-left absolute top-8 left-8">
               Active Clients
             </p>
             <div
@@ -295,7 +295,7 @@ export default function DashboardPage() {
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-4xl font-mono tracking-tighter">
+                <span className="text-4xl font-mono tracking-wide">
                   {analytics?.totalCustomers
                     ? Math.round(
                         ((analytics?.activeCustomers || 0) /

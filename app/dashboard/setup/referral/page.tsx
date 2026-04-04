@@ -16,6 +16,7 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useDashboardCollection } from "@/lib/hooks/useApi";
+import { UnsupportedFeatureNotice } from "@/components/ui/UnsupportedFeatureNotice";
 
 type ReferralEntry = {
   _id?: string;
@@ -32,7 +33,6 @@ type ReferralEntry = {
 export default function ReferralProgramPage() {
   const [copied, setCopied] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const referralLink = "https://billing.futureoptics.net/signup?ref=PARTNER01";
   const { data: referrals = [] } = useDashboardCollection<ReferralEntry>("referrals", {
     limit: 200,
   });
@@ -56,10 +56,9 @@ export default function ReferralProgramPage() {
   );
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(referralLink);
     setCopied(true);
-    toast.success("Link Copied!", {
-      description: "Referral link copied to clipboard.",
+    toast.info("Referral link unavailable", {
+      description: "Ekinpay does not currently provide a dashboard referral URL for copying.",
     });
     setTimeout(() => setCopied(false), 2000);
   };
@@ -87,12 +86,13 @@ export default function ReferralProgramPage() {
               <input
                 type="text"
                 readOnly
-                value={referralLink}
+                value="Referral link not exposed by Ekinpay"
                 className="flex-1 bg-transparent px-4 text-[13px] font-mono text-foreground/80 focus:outline-none"
               />
               <Button
                 onClick={handleCopy}
-                className="rounded-lg h-9 px-4 bg-primary hover:bg-primary-hover text-white transition-all shadow-md cursor-pointer flex gap-1.5 items-center"
+                disabled
+                className="rounded-lg h-9 px-4 bg-primary hover:bg-primary-hover text-white transition-all shadow-md flex gap-1.5 items-center"
               >
                 {copied ? <IconCheck size={16} /> : <IconCopy size={16} />}
                 <span className="text-[12px] uppercase tracking-[0.18em] font-normal">
@@ -103,7 +103,8 @@ export default function ReferralProgramPage() {
             <div className="flex items-center gap-4 mt-6">
               <Button
                 variant="outline"
-                className="h-9 px-4 text-xs font-normal uppercase tracking-[0.18em] border-white/10 bg-white/5 text-foreground/80 hover:bg-white/10 transition-colors gap-2 cursor-pointer shadow-sm"
+                disabled
+                className="h-9 px-4 text-xs font-normal uppercase tracking-[0.18em] border-white/10 bg-white/5 text-foreground/80 hover:bg-white/10 transition-colors gap-2 shadow-sm"
               >
                 <IconShare size={16} className="text-primary" /> Share on
                 Socials
@@ -140,6 +141,11 @@ export default function ReferralProgramPage() {
             </div>
           </div>
         </div>
+        <UnsupportedFeatureNotice
+          title="Referral controls are read-only"
+          description="The ledger below is live from Ekinpay, but partner-link generation and payout management are not exposed through the current dashboard API surface."
+          details="Copy and share actions remain disabled until a provider-generated referral URL is available."
+        />
         <SearchFilterBar
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}

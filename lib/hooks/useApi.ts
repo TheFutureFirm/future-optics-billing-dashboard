@@ -556,3 +556,260 @@ export function useVerifyAdminSettingsAction(action: "email" | "pusher" | "recap
       }),
   });
 }
+
+export function useCoupons() {
+  return useQuery<any[]>({
+    queryKey: ["admin", "coupons"],
+    queryFn: () => apiFetch("/api/v1/coupons"),
+    staleTime: 60_000,
+  });
+}
+
+export function useCreateCoupon() {
+  const queryClient = useQueryClient();
+
+  return useMutation<any, Error, Record<string, any>>({
+    mutationFn: (payload) =>
+      apiFetch("/api/v1/coupons", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "coupons"] });
+    },
+  });
+}
+
+export function useUpdateCoupon() {
+  return useMutation<any, Error, { id: string; payload: Record<string, any> }>({
+    mutationFn: async () => {
+      throw new Error("Coupon updates are not exposed by the current Ekinpay API surface");
+    },
+  });
+}
+
+export function useDeleteCoupon() {
+  return useMutation<void, Error, string>({
+    mutationFn: async () => {
+      throw new Error("Coupon deletion is not exposed by the current Ekinpay API surface");
+    },
+  });
+}
+
+export function useRoles() {
+  return useQuery<any[]>({
+    queryKey: ["admin", "roles"],
+    queryFn: () => apiFetch("/api/v1/roles"),
+    staleTime: 60_000,
+  });
+}
+
+export function useCreateRole() {
+  const queryClient = useQueryClient();
+
+  return useMutation<any, Error, Record<string, any>>({
+    mutationFn: (payload) =>
+      apiFetch("/api/v1/roles", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "roles"] });
+    },
+  });
+}
+
+export function useUpdateRole() {
+  const queryClient = useQueryClient();
+
+  return useMutation<any, Error, { id: string; payload: Record<string, any> }>({
+    mutationFn: ({ id, payload }) =>
+      apiFetch(`/api/v1/roles/${id}`, {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "roles"] });
+    },
+  });
+}
+
+export function useDeleteRole() {
+  const queryClient = useQueryClient();
+
+  return useMutation<void, Error, string>({
+    mutationFn: (id) =>
+      apiFetch(`/api/v1/roles/${id}`, {
+        method: "DELETE",
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "roles"] });
+    },
+  });
+}
+
+export function useRoleAssignments() {
+  return useQuery<any[]>({
+    queryKey: ["admin", "staff"],
+    queryFn: () => apiFetch("/api/v1/staff"),
+    staleTime: 60_000,
+  });
+}
+
+export function useCreateRoleAssignment() {
+  return useMutation<any, Error, Record<string, any>>({
+    mutationFn: async () => {
+      throw new Error("Staff assignment creation is not exposed by the current Ekinpay API surface");
+    },
+  });
+}
+
+export function useDeleteRoleAssignment() {
+  return useMutation<void, Error, string>({
+    mutationFn: async () => {
+      throw new Error("Staff assignment deletion is not exposed by the current Ekinpay API surface");
+    },
+  });
+}
+
+export function useAdminCompanies(params?: Record<string, string | number | boolean | undefined>) {
+  const queryString = buildQueryString(params);
+
+  return useQuery<any[]>({
+    queryKey: ["admin", "companies", params],
+    queryFn: () => apiFetch(`/api/v1/companies${queryString ? `?${queryString}` : ""}`),
+    staleTime: 60_000,
+  });
+}
+
+export function useCreateAdminCompany() {
+  const queryClient = useQueryClient();
+
+  return useMutation<any, Error, Record<string, any>>({
+    mutationFn: (payload) =>
+      apiFetch("/api/v1/companies", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "companies"] });
+    },
+  });
+}
+
+export function useUpdateAdminCompany() {
+  const queryClient = useQueryClient();
+
+  return useMutation<any, Error, { id: string; payload: Record<string, any> }>({
+    mutationFn: ({ id, payload }) =>
+      apiFetch(`/api/v1/companies/${id}`, {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      }),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "companies"] });
+      queryClient.invalidateQueries({ queryKey: ["admin", "companies", id] });
+    },
+  });
+}
+
+export function useDeleteAdminCompany() {
+  const queryClient = useQueryClient();
+
+  return useMutation<void, Error, string>({
+    mutationFn: (id) => apiFetch(`/api/v1/companies/${id}`, { method: "DELETE" }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "companies"] });
+    },
+  });
+}
+
+export function useImpersonateCompany() {
+  return useMutation<any, Error, string>({
+    mutationFn: (id) =>
+      apiFetch(`/api/v1/companies/${id}/impersonate`, {
+        method: "POST",
+      }),
+  });
+}
+
+export function useUpdateAdminCompanyStatus() {
+  const queryClient = useQueryClient();
+
+  return useMutation<any, Error, { id: string; payload: Record<string, any> }>({
+    mutationFn: ({ id, payload }) =>
+      apiFetch(`/api/v1/companies/${id}/status`, {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      }),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "companies"] });
+      queryClient.invalidateQueries({ queryKey: ["admin", "companies", id] });
+    },
+  });
+}
+
+export function useAdminPlans() {
+  return useQuery<any[]>({
+    queryKey: ["admin", "plans"],
+    queryFn: () => apiFetch("/api/v1/plans"),
+    staleTime: 60_000,
+  });
+}
+
+export function useCreateAdminPlan() {
+  const queryClient = useQueryClient();
+
+  return useMutation<any, Error, Record<string, any>>({
+    mutationFn: (payload) =>
+      apiFetch("/api/v1/plans", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "plans"] });
+    },
+  });
+}
+
+export function useDeleteAdminPlan() {
+  const queryClient = useQueryClient();
+
+  return useMutation<void, Error, string>({
+    mutationFn: (id) => apiFetch(`/api/v1/plans/${id}`, { method: "DELETE" }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "plans"] });
+    },
+  });
+}
+
+export function useUpdateAdminPlan() {
+  const queryClient = useQueryClient();
+
+  return useMutation<any, Error, { id: string; payload: Record<string, any> }>({
+    mutationFn: ({ id, payload }) =>
+      apiFetch(`/api/v1/plans/${id}`, {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "plans"] });
+    },
+  });
+}
+
+export function useSystemTransactions() {
+  return useQuery<any[]>({
+    queryKey: ["admin", "system-transactions"],
+    queryFn: () => apiFetch("/api/v1/system-transactions"),
+    staleTime: 60_000,
+  });
+}
+
+export function useAdminReferrals() {
+  return useQuery<any[]>({
+    queryKey: ["admin", "referrals"],
+    queryFn: () => apiFetch("/api/v1/referrals?scope=superadmin"),
+    staleTime: 60_000,
+  });
+}

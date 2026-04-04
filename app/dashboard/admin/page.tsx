@@ -1,109 +1,207 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import DashboardLayout from "@/components/layout/DashboardLayout";
-import { Skeleton } from "@/components/ui/skeleton";
-import AdminStatsGrid from "@/components/dashboard/admin/AdminStatsGrid";
-import ResourceUtilization from "@/components/dashboard/admin/ResourceUtilization";
-import RecentOrderGraph from "@/components/dashboard/admin/RecentOrderGraph";
+import React, { useMemo } from "react";
 import {
-  TopCompaniesList,
-  RevenueByPlanDonut,
-} from "@/components/dashboard/admin/AdditionalAdminWidgets";
+  IconBuildingSkyscraper,
+  IconLayoutDashboard,
+  IconReceipt2,
+  IconUsers,
+} from "@tabler/icons-react";
+import DashboardLayout from "@/components/layout/DashboardLayout";
 import { DashboardHeader } from "@/components/ui/DashboardHeader";
+import { useAdminCompanies, useAdminPlans, useSystemTransactions } from "@/lib/hooks/useApi";
+
+type Company = {
+  id: string;
+  name: string;
+  adminName?: string;
+  plan?: string;
+  status?: string;
+  users?: number;
+  expiry?: string;
+};
+
+type Plan = {
+  id: string;
+  name: string;
+  price?: number | string;
+  companyCount?: number;
+};
+
+type Order = {
+  id?: string;
+  customer?: string;
+  account?: string;
+  amount?: number;
+  status?: string;
+  gateway?: string;
+  date?: string;
+  createdAt?: string;
+};
+
+function StatCard({
+  label,
+  value,
+  helper,
+  icon: Icon,
+}: {
+  label: string;
+  value: string | number;
+  helper: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+}) {
+  return (
+    <div className="rounded-3xl border border-white/10 bg-card/40 p-6 shadow-sm">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <p className="text-[10px] uppercase tracking-wide text-foreground/40">{label}</p>
+          <p className="mt-3 text-3xl font-mono text-foreground">{value}</p>
+          <p className="mt-2 text-[12px] text-foreground/55">{helper}</p>
+        </div>
+        <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+          <Icon size={22} />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function SuperAdminDashboard() {
-  const [isLoading, setIsLoading] = useState(true);
+  const { data: companies = [], isLoading: companiesLoading } = useAdminCompanies();
+  const { data: plans = [], isLoading: plansLoading } = useAdminPlans();
+  const { data: orders = [], isLoading: ordersLoading } = useSystemTransactions();
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 800);
-    return () => clearTimeout(timer);
-  }, []);
+  const totalRevenue = useMemo(
+    () =>
+      orders.reduce(
+        (sum: number, order: Order) => sum + Number(order.amount || 0),
+        0
+      ),
+    [orders]
+  );
 
-  if (isLoading) {
-    return (
-      <DashboardLayout>
-        <div className="mb-8 opacity-60">
-          <DashboardHeader
-            title="Super Admin Overview"
-            subtitle="Initializing ecosystem metrics..."
-          />
-        </div>
+  const topCompanies = useMemo(() => {
+    return [...companies]
+      .sort((left: Company, right: Company) => Number(right.users || 0) - Number(left.users || 0))
+      .slice(0, 5);
+  }, [companies]);
 
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 opacity-20 pointer-events-none">
-          {/* Stats Skeletons */}
-          {Array(4)
-            .fill(0)
-            .map((_, i) => (
-              <div key={`stat-${i}`} className="xl:col-span-3">
-                <Skeleton className="h-[140px] w-full rounded-2xl" />
-              </div>
-            ))}
+  const topPlans = useMemo(() => {
+    return [...plans]
+      .sort((left: Plan, right: Plan) => Number(right.companyCount || 0) - Number(left.companyCount || 0))
+      .slice(0, 5);
+  }, [plans]);
 
-          {/* Resource Utilization Skeleton */}
-          <div className="xl:col-span-12">
-            <h3 className="text-xl font-normal tracking-wide mb-4 animate-pulse">
-              Server Resource Utilization
-            </h3>
-            <div className="grid grid-cols-3 gap-6">
-              {Array(3)
-                .fill(0)
-                .map((_, i) => (
-                  <Skeleton
-                    key={`res-${i}`}
-                    className="h-[300px] w-full rounded-3xl"
-                  />
-                ))}
-            </div>
-          </div>
-
-          {/* Lower row skeletons */}
-          <div className="xl:col-span-12">
-            <div className="h-6 w-32 bg-foreground/10 rounded mb-4" />
-            <Skeleton className="h-[350px] w-full rounded-3xl" />
-          </div>
-        </div>
-      </DashboardLayout>
-    );
-  }
+  const recentOrders = useMemo(() => orders.slice(0, 6), [orders]);
+  const isLoading = companiesLoading || plansLoading || ordersLoading;
 
   return (
     <DashboardLayout>
       <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700 mt-10 lg:mt-0">
         <DashboardHeader
           title="Super Admin Overview"
-          subtitle="Monitor the entire Future Billing ecosystem. View platform growth, active subscriptions, and aggregate financial metrics."
+          subtitle="Monitor the live Ekinpay ecosystem across companies, plans, and platform billing activity."
         />
 
-        {/* Stats Grid */}
-        <div className="w-full">
-          <AdminStatsGrid />
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          <StatCard
+            label="Total Companies"
+            value={companies.length}
+            helper="Live company workspaces returned by Ekinpay."
+            icon={IconBuildingSkyscraper}
+          />
+          <StatCard
+            label="Total Plans"
+            value={plans.length}
+            helper="Super-admin pricing plans available in the platform."
+            icon={IconLayoutDashboard}
+          />
+          <StatCard
+            label="System Transactions"
+            value={orders.length}
+            helper="Visible platform-wide billing events."
+            icon={IconReceipt2}
+          />
+          <StatCard
+            label="Total Revenue"
+            value={`KES ${totalRevenue.toLocaleString()}`}
+            helper="Summed from live system transaction amounts."
+            icon={IconUsers}
+          />
         </div>
 
-        {/* Visual Separator */}
         <div className="w-full border-t border-border/60 pt-12" />
 
-        {/* Server Resource Utilization */}
-        <div className="w-full space-y-6">
-          <ResourceUtilization />
-        </div>
-
-        {/* Recent Analytics and Additional Widgets */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 w-full items-stretch">
-          <div className="xl:col-span-6 h-full">
-            <RecentOrderGraph />
+        {isLoading ? (
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+            {Array.from({ length: 3 }).map((_, index) => (
+              <div key={index} className="h-96 rounded-3xl bg-card/40 animate-pulse" />
+            ))}
           </div>
+        ) : (
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <div className="xl:col-span-4 rounded-3xl border border-white/10 bg-card/40 p-6">
+              <h3 className="text-lg text-foreground">Top Companies</h3>
+              <div className="mt-5 space-y-3">
+                {topCompanies.map((company: Company) => (
+                  <div key={company.id} className="rounded-2xl border border-white/10 bg-background/25 p-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <p className="text-sm text-foreground">{company.name}</p>
+                        <p className="text-xs text-foreground/50">{company.adminName || "No owner name"}</p>
+                      </div>
+                      <span className="text-xs font-mono text-primary">{Number(company.users || 0).toLocaleString()} users</span>
+                    </div>
+                    <p className="mt-3 text-[11px] text-foreground/45">
+                      {company.plan || "No plan"} • expires {company.expiry || "N/A"}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-          <div className="xl:col-span-3 h-full">
-            <RevenueByPlanDonut />
-          </div>
+            <div className="xl:col-span-4 rounded-3xl border border-white/10 bg-card/40 p-6">
+              <h3 className="text-lg text-foreground">Top Plans</h3>
+              <div className="mt-5 space-y-3">
+                {topPlans.map((plan: Plan) => (
+                  <div key={plan.id} className="rounded-2xl border border-white/10 bg-background/25 p-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="text-sm text-foreground">{plan.name}</p>
+                      <span className="text-xs font-mono text-primary">
+                        KES {Number(plan.price || 0).toLocaleString()}
+                      </span>
+                    </div>
+                    <p className="mt-3 text-[11px] text-foreground/45">
+                      {Number(plan.companyCount || 0).toLocaleString()} companies assigned
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-          <div className="xl:col-span-3 h-full">
-            <TopCompaniesList />
+            <div className="xl:col-span-4 rounded-3xl border border-white/10 bg-card/40 p-6">
+              <h3 className="text-lg text-foreground">Recent System Transactions</h3>
+              <div className="mt-5 space-y-3">
+                {recentOrders.map((order: Order) => (
+                  <div key={order.id} className="rounded-2xl border border-white/10 bg-background/25 p-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <p className="text-sm text-foreground">{order.customer || order.account || "Unknown account"}</p>
+                        <p className="text-xs text-foreground/50">{order.gateway || "Unknown gateway"}</p>
+                      </div>
+                      <span className="text-xs font-mono text-primary">
+                        KES {Number(order.amount || 0).toLocaleString()}
+                      </span>
+                    </div>
+                    <p className="mt-3 text-[11px] text-foreground/45">
+                      {String(order.status || "unknown")} • {order.date || order.createdAt || "No date"}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </DashboardLayout>
   );

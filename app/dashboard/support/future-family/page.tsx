@@ -447,7 +447,7 @@ export default function FutureFamilyPage() {
                       <IconBroadcast size={20} />
                     </div>
                     <div className="min-w-0">
-                      <h4 className="text-sm font-medium text-foreground truncate uppercase tracking-wider">
+                      <h4 className="text-sm font-medium text-foreground truncate uppercase tracking-wide">
                         {activeChannel.name}
                       </h4>
                       <p className="text-[10px] text-foreground/30 truncate mt-0.5">

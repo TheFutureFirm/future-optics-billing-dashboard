@@ -288,7 +288,7 @@ export function MobileNav() {
               <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 mb-4">
                 <IconCircleFilled className="text-white" size={24} />
               </div>
-              <h2 className="text-2xl font-normal text-foreground tracking-[0.14em]">
+              <h2 className="text-2xl font-normal text-foreground tracking-wide">
                 {proxyCompany || "THE FUTURE"}
               </h2>
               <p className="text-foreground/40 text-[12px] uppercase tracking-wide mt-1">
@@ -297,7 +297,7 @@ export function MobileNav() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-[12px] font-normal text-foreground/20 uppercase tracking-[0.24em] mb-4 px-2">
+              <h3 className="text-[12px] font-normal text-foreground/20 uppercase tracking-wide mb-4 px-2">
                 NAVIGATION
               </h3>
 
@@ -306,7 +306,7 @@ export function MobileNav() {
                   return (
                     <div
                       key={`heading-${idx}`}
-                      className="pt-6 pb-2 px-3 text-[12px] font-normal text-foreground/40 uppercase tracking-[0.24em] mt-2"
+                      className="pt-6 pb-2 px-3 text-[12px] font-normal text-foreground/40 uppercase tracking-wide mt-2"
                     >
                       {item.title}
                     </div>
@@ -418,7 +418,7 @@ export function MobileNav() {
                     <span className="font-normal tracking-wide text-[15px] block">
                       Exit Company
                     </span>
-                    <span className="text-[11px] text-foreground/40 tracking-[0.14em]">
+                    <span className="text-[11px] text-foreground/40 tracking-wide">
                       Return to Super Admin
                     </span>
                   </div>

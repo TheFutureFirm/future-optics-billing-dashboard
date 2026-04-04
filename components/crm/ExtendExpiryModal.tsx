@@ -102,7 +102,7 @@ export function ExtendExpiryModal({ isOpen, onClose, customerName }: ExtendExpir
 
         <button
           onClick={onClose}
-          className="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs transition-all shadow-lg shadow-indigo-600/20 uppercase tracking-[0.2em] mt-4"
+          className="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs transition-all shadow-lg shadow-indigo-600/20 uppercase tracking-wide mt-4"
         >
           Extend
         </button>

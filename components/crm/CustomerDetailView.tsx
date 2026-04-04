@@ -40,8 +40,8 @@ interface CustomerDetailViewProps {
 
 const SortArrows = () => (
   <div className="inline-flex flex-col ml-2 opacity-30">
-    <span className="text-[8px] leading-[4px]">▲</span>
-    <span className="text-[8px] leading-[4px]">▼</span>
+    <span className="text-[8px] leading-1">▲</span>
+    <span className="text-[8px] leading-1">▼</span>
   </div>
 );
 
@@ -181,7 +181,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
   ];
 
   return (
-    <div className="space-y-12 max-w-[1600px] mx-auto text-foreground font-normal">
+    <div className="space-y-12 max-w-400 mx-auto text-foreground font-normal">
       {/* Top Section: Header & Actions Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Profile Card & Info Table */}
@@ -296,7 +296,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 <h3 className="text-sm font-normal text-foreground mb-3">
                   Child Accounts
                 </h3>
-                <div className="h-full min-h-[140px] rounded-md border border-border/60 flex items-center justify-center p-6 text-foreground/40 text-sm font-normal">
+                <div className="h-full min-h-35 rounded-md border border-border/60 flex items-center justify-center p-6 text-foreground/40 text-sm font-normal">
                   No child accounts found
                 </div>
               </div>
@@ -440,7 +440,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                     </div>
                   </div>
                 </div>
-                <div className="h-[250px] w-full">
+                <div className="h-62.5 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart
                       data={
@@ -529,7 +529,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 </div>
               </div>
 
-              <div className="flex flex-col min-h-[300px]">
+              <div className="flex flex-col min-h-75">
                 <h4 className="text-sm font-normal text-foreground/60 w-full text-left mb-6">
                   Monthly Data Usage
                 </h4>
@@ -785,7 +785,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             's account.
           </p>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wider">
+            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
               Amount (KES)
             </label>
             <input
@@ -812,7 +812,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 setDepositAmount("");
               }}
               disabled={isActionLoading}
-              className="flex-1 h-10 bg-primary hover:bg-primary/90 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wider shadow-primary/20 shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="flex-1 h-10 bg-primary hover:bg-primary/90 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wide shadow-primary/20 shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               {isActionLoading ? (
                 <IconLoader2 size={16} className="animate-spin" />
@@ -822,7 +822,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             </button>
             <button
               onClick={closeModal}
-              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wider cursor-pointer transition-all border border-white/10"
+              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wide cursor-pointer transition-all border border-white/10"
             >
               Cancel
             </button>
@@ -842,7 +842,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             <span className="text-foreground font-medium">{customerName}</span>.
           </p>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wider">
+            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
               Select Package
             </label>
             <select
@@ -865,7 +865,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 )
               }
               disabled={isActionLoading}
-              className="flex-1 h-10 bg-primary hover:bg-primary/90 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wider shadow-primary/20 shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="flex-1 h-10 bg-primary hover:bg-primary/90 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wide shadow-primary/20 shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               {isActionLoading ? (
                 <IconLoader2 size={16} className="animate-spin" />
@@ -875,7 +875,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             </button>
             <button
               onClick={closeModal}
-              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wider cursor-pointer transition-all border border-white/10"
+              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wide cursor-pointer transition-all border border-white/10"
             >
               Cancel
             </button>
@@ -895,7 +895,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             <span className="text-foreground font-medium">{customerName}</span>.
           </p>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wider">
+            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
               Override Package
             </label>
             <select
@@ -918,7 +918,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 )
               }
               disabled={isActionLoading}
-              className="flex-1 h-10 bg-cyan-500 hover:bg-cyan-600 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="flex-1 h-10 bg-cyan-500 hover:bg-cyan-600 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wide flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               {isActionLoading ? (
                 <IconLoader2 size={16} className="animate-spin" />
@@ -928,7 +928,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             </button>
             <button
               onClick={closeModal}
-              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wider cursor-pointer transition-all border border-white/10"
+              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wide cursor-pointer transition-all border border-white/10"
             >
               Cancel
             </button>
@@ -948,7 +948,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             <span className="text-foreground font-medium">{customerName}</span>.
           </p>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wider">
+            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
               Child Account Name
             </label>
             <input
@@ -974,7 +974,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 setChildAccountName("");
               }}
               disabled={isActionLoading}
-              className="flex-1 h-10 bg-primary hover:bg-primary/90 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wider shadow-primary/20 shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="flex-1 h-10 bg-primary hover:bg-primary/90 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wide shadow-primary/20 shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               {isActionLoading ? (
                 <IconLoader2 size={16} className="animate-spin" />
@@ -984,7 +984,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             </button>
             <button
               onClick={closeModal}
-              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wider cursor-pointer transition-all border border-white/10"
+              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wide cursor-pointer transition-all border border-white/10"
             >
               Cancel
             </button>
@@ -1004,7 +1004,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             <span className="text-foreground font-medium">{customerName}</span>.
           </p>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wider">
+            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
               Transaction / Mpesa Code
             </label>
             <input
@@ -1014,7 +1014,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wider">
+            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
               Amount (KES)
             </label>
             <input
@@ -1036,7 +1036,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 )
               }
               disabled={isActionLoading}
-              className="flex-1 h-10 bg-cyan-500 hover:bg-cyan-600 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="flex-1 h-10 bg-cyan-500 hover:bg-cyan-600 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wide flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               {isActionLoading ? (
                 <IconLoader2 size={16} className="animate-spin" />
@@ -1046,7 +1046,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             </button>
             <button
               onClick={closeModal}
-              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wider cursor-pointer transition-all border border-white/10"
+              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wide cursor-pointer transition-all border border-white/10"
             >
               Cancel
             </button>
@@ -1066,7 +1066,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             <span className="text-foreground font-medium">{customerName}</span>.
           </p>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wider">
+            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
               Package / Service
             </label>
             <input
@@ -1076,7 +1076,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wider">
+            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
               Notes (optional)
             </label>
             <textarea
@@ -1097,7 +1097,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 )
               }
               disabled={isActionLoading}
-              className="flex-1 h-10 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="flex-1 h-10 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wide flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               {isActionLoading ? (
                 <IconLoader2 size={16} className="animate-spin" />
@@ -1107,7 +1107,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             </button>
             <button
               onClick={closeModal}
-              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wider cursor-pointer transition-all border border-white/10"
+              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wide cursor-pointer transition-all border border-white/10"
             >
               Cancel
             </button>

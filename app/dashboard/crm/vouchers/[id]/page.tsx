@@ -81,7 +81,7 @@ export default function VoucherDetailsPage() {
     <DashboardLayout>
       <div className="space-y-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <h2 className="text-xl font-normal tracking-[0.12em] text-foreground">
+          <h2 className="text-xl font-normal tracking-wide text-foreground">
             Vouchers for Package: {voucher?.packageName || "Loading..."}
           </h2>
 
@@ -89,7 +89,7 @@ export default function VoucherDetailsPage() {
             <Button
               variant="outline"
               onClick={() => router.push("/dashboard/crm/vouchers")}
-              className="h-9 px-4 rounded-xl border-white/10 hover:bg-white/5 text-xs font-normal tracking-[0.18em] gap-2 flex"
+              className="h-9 px-4 rounded-xl border-white/10 hover:bg-white/5 text-xs font-normal tracking-wide gap-2 flex"
             >
               <IconArrowLeft size={16} /> Back to Vouchers
             </Button>
@@ -98,7 +98,7 @@ export default function VoucherDetailsPage() {
                 setSelectedCode(null);
                 setIsDeleteModalOpen(true);
               }}
-              className="h-9 px-4 bg-red-500 hover:bg-red-600 text-white rounded-xl text-xs font-normal tracking-[0.18em] gap-2 flex transition-all shadow-lg shadow-red-500/20"
+              className="h-9 px-4 bg-red-500 hover:bg-red-600 text-white rounded-xl text-xs font-normal tracking-wide gap-2 flex transition-all shadow-lg shadow-red-500/20"
             >
               <IconTrash size={16} /> Delete Package
             </Button>
@@ -107,27 +107,27 @@ export default function VoucherDetailsPage() {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="lg:col-span-4 bg-card border border-white/10 dark:border-border/60 rounded-2xl p-6 shadow-sm flex flex-col justify-center">
-            <h3 className="text-[13px] font-normal tracking-[0.12em] text-foreground/80 mb-4">Package Details</h3>
+            <h3 className="text-[13px] font-normal tracking-wide text-foreground/80 mb-4">Package Details</h3>
             <div className="space-y-3">
-              <p className="text-sm"><span className="font-normal tracking-[0.08em] text-foreground/60 mr-2">Name:</span>{voucher?.packageName || "-"}</p>
-              <p className="text-sm"><span className="font-normal tracking-[0.08em] text-foreground/60 mr-2">Price:</span><span className="font-mono">{voucher?.price || "-"}</span></p>
-              <p className="text-sm"><span className="font-normal tracking-[0.08em] text-foreground/60 mr-2">Validity:</span>{voucher?.validity || "-"}</p>
+              <p className="text-sm"><span className="font-normal tracking-wide text-foreground/60 mr-2">Name:</span>{voucher?.packageName || "-"}</p>
+              <p className="text-sm"><span className="font-normal tracking-wide text-foreground/60 mr-2">Price:</span><span className="font-mono">{voucher?.price || "-"}</span></p>
+              <p className="text-sm"><span className="font-normal tracking-wide text-foreground/60 mr-2">Validity:</span>{voucher?.validity || "-"}</p>
             </div>
           </div>
 
           <div className="lg:col-span-8 bg-card border border-white/10 dark:border-border/60 rounded-2xl p-6 shadow-sm flex flex-col justify-center">
-            <h3 className="text-[13px] font-normal tracking-[0.12em] text-foreground/80 mb-4">Voucher Statistics</h3>
+            <h3 className="text-[13px] font-normal tracking-wide text-foreground/80 mb-4">Voucher Statistics</h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="bg-background/40 border border-border/60 rounded-xl p-5">
-                <span className="text-3xl font-mono font-normal tracking-[0.06em] block mb-1">{voucher?.totalVouchers || codes.length || 0}</span>
+                <span className="text-3xl font-mono font-normal tracking-wide block mb-1">{voucher?.totalVouchers || codes.length || 0}</span>
                 <span className="text-xs text-foreground/50">Total Vouchers</span>
               </div>
               <div className="bg-background/40 border border-border/60 rounded-xl p-5">
-                <span className="text-3xl font-mono font-normal tracking-[0.06em] block mb-1">{voucher?.unused ?? codes.filter((code: VoucherCode) => code.status === "Unused").length}</span>
+                <span className="text-3xl font-mono font-normal tracking-wide block mb-1">{voucher?.unused ?? codes.filter((code: VoucherCode) => code.status === "Unused").length}</span>
                 <span className="text-xs text-foreground/50">Unused Vouchers</span>
               </div>
               <div className="bg-background/40 border border-border/60 rounded-xl p-5">
-                <span className="text-3xl font-mono font-normal tracking-[0.06em] block mb-1">{voucher?.used ?? codes.filter((code: VoucherCode) => code.status === "Used").length}</span>
+                <span className="text-3xl font-mono font-normal tracking-wide block mb-1">{voucher?.used ?? codes.filter((code: VoucherCode) => code.status === "Used").length}</span>
                 <span className="text-xs text-foreground/50">Used Vouchers</span>
               </div>
             </div>
@@ -136,14 +136,14 @@ export default function VoucherDetailsPage() {
 
         <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[1000px]">
+            <table className="w-full text-left border-collapse min-w-250">
               <thead>
                 <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
-                  <th className="px-6 py-4 text-[11px] font-normal text-foreground/50 uppercase tracking-[0.2em]">Code</th>
-                  <th className="px-6 py-4 text-[11px] font-normal text-foreground/50 uppercase tracking-[0.2em]">Status</th>
-                  <th className="px-6 py-4 text-[11px] font-normal text-foreground/50 uppercase tracking-[0.2em]">Used By</th>
-                  <th className="px-6 py-4 text-[11px] font-normal text-foreground/50 uppercase tracking-[0.2em]">Created At</th>
-                  <th className="px-6 py-4 text-[11px] font-normal text-foreground/50 uppercase tracking-[0.2em] text-center">Action</th>
+                  <th className="px-6 py-4 text-[11px] font-normal text-foreground/50 uppercase tracking-wide">Code</th>
+                  <th className="px-6 py-4 text-[11px] font-normal text-foreground/50 uppercase tracking-wide">Status</th>
+                  <th className="px-6 py-4 text-[11px] font-normal text-foreground/50 uppercase tracking-wide">Used By</th>
+                  <th className="px-6 py-4 text-[11px] font-normal text-foreground/50 uppercase tracking-wide">Created At</th>
+                  <th className="px-6 py-4 text-[11px] font-normal text-foreground/50 uppercase tracking-wide text-center">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
@@ -163,11 +163,11 @@ export default function VoucherDetailsPage() {
                         </div>
                       </td>
                       <td className="px-6 py-4">
-                        <span className={cn("inline-flex items-center justify-center px-2 py-0.5 rounded text-[11px] font-normal tracking-[0.12em]", item.status === "Used" ? "bg-amber-500/10 text-amber-500" : "bg-green-500/10 text-green-500")}>
+                        <span className={cn("inline-flex items-center justify-center px-2 py-0.5 rounded text-[11px] font-normal tracking-wide", item.status === "Used" ? "bg-amber-500/10 text-amber-500" : "bg-green-500/10 text-green-500")}>
                           {item.status || "Unused"}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-[13px] font-mono text-foreground/60 truncate max-w-[150px]">{item.usedBy || "N/A"}</td>
+                      <td className="px-6 py-4 text-[13px] font-mono text-foreground/60 truncate max-w-37.5">{item.usedBy || "N/A"}</td>
                       <td className="px-6 py-4 text-[13px] font-mono text-foreground/60">{item.createdAt || voucher?.createdAt || "N/A"}</td>
                       <td className="px-6 py-4 text-center">
                         <button

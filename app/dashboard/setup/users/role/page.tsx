@@ -75,7 +75,7 @@ function CreateRoleModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
       <div className="bg-card border border-white/10 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col">
         <div className="px-6 py-5 border-b border-white/10">
-          <h2 className="text-base font-normal tracking-[0.12em] text-foreground">Create Role</h2>
+          <h2 className="text-base font-normal tracking-wide text-foreground">Create Role</h2>
         </div>
         <form
           onSubmit={(e) => {
@@ -97,7 +97,7 @@ function CreateRoleModal({
                 key={permission}
                 type="button"
                 onClick={() => toggle(permission)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-normal tracking-[0.08em] border transition-all cursor-pointer ${selected.includes(permission) ? "bg-primary/15 text-primary border-primary/30 shadow-sm" : "bg-white/5 text-foreground/50 border-white/10 hover:border-primary/20 hover:text-foreground/70"}`}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-normal tracking-wide border transition-all cursor-pointer ${selected.includes(permission) ? "bg-primary/15 text-primary border-primary/30 shadow-sm" : "bg-white/5 text-foreground/50 border-white/10 hover:border-primary/20 hover:text-foreground/70"}`}
               >
                 {selected.includes(permission) && <IconShield size={11} />}
                 {permission}

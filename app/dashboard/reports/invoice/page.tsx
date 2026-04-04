@@ -107,10 +107,16 @@ export default function InvoiceReportPage() {
             />
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <button className="w-[42px] h-[42px] flex items-center justify-center rounded-xl bg-primary hover:bg-primary-hover text-white transition-all shadow-sm shadow-primary/20 cursor-pointer">
+            <button
+              disabled
+              className="w-[42px] h-[42px] flex items-center justify-center rounded-xl bg-primary text-white transition-all shadow-sm shadow-primary/20"
+            >
               <IconSearch size={18} stroke={2.5} />
             </button>
-            <button className="w-[42px] h-[42px] flex items-center justify-center rounded-xl bg-red-500 hover:bg-red-600 text-white transition-all shadow-sm shadow-red-500/20 cursor-pointer">
+            <button
+              disabled
+              className="w-[42px] h-[42px] flex items-center justify-center rounded-xl bg-red-500 hover:bg-red-600 text-white transition-all shadow-sm shadow-red-500/20"
+            >
               <IconRotate size={18} stroke={2.5} />
             </button>
           </div>
@@ -130,8 +136,9 @@ export default function InvoiceReportPage() {
           rightElement={
             <div className="flex items-center gap-2">
               <Button
+                disabled
                 variant="outline"
-                className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-4 transition-all cursor-pointer"
+                className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-4 transition-all"
               >
                 <IconDownload size={18} /> Export
               </Button>

@@ -45,3 +45,5 @@ public/*.exe
 public/*.msi
 public/*.dll
 public/*.winmd
+
+.reqs.md

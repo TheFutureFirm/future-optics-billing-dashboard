@@ -13,8 +13,8 @@ import {
   IconRouter,
 } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
-import { toast } from "sonner";
 import { useDashboardCollection } from "@/lib/hooks/useApi";
+import { UnsupportedFeatureNotice } from "@/components/ui/UnsupportedFeatureNotice";
 
 type AcsDevice = {
   _id?: string;
@@ -60,12 +60,6 @@ export default function ACSManagementPage() {
     (item) => String(item.status || "").toLowerCase() === "online",
   ).length;
   const pendingUpgrades = entries.filter((item) => item.pendingUpgrade).length;
-
-  const handleAction = (action: string, mac: string) => {
-    toast.success(`${action} command queued`, {
-      description: `Target device: ${mac}`,
-    });
-  };
 
   return (
     <DashboardLayout>
@@ -118,7 +112,7 @@ export default function ACSManagementPage() {
               Pending FW Upgrades
             </p>
           </div>
-          <div className="bg-primary border border-white/10 dark:border-border/60 rounded-2xl p-5 shadow-sm flex flex-col justify-center items-center text-center relative overflow-hidden group cursor-pointer hover:bg-primary-hover transition-colors">
+          <div className="bg-primary border border-white/10 dark:border-border/60 rounded-2xl p-5 shadow-sm flex flex-col justify-center items-center text-center relative overflow-hidden group transition-colors">
             <IconSettings
               size={32}
               className="text-white mb-2 group-hover:rotate-90 transition-transform duration-500"
@@ -129,6 +123,11 @@ export default function ACSManagementPage() {
             </p>
           </div>
         </div>
+        <UnsupportedFeatureNotice
+          title="Remote ACS actions are disabled"
+          description="Device inventory is now sourced from Ekinpay ACS clients, but reboot, factory reset, and firmware push actions are still waiting on dedicated device-action endpoints."
+          details="This prevents the dashboard from showing command confirmations that are not actually executed upstream."
+        />
 
         <SearchFilterBar
           searchQuery={searchQuery}
@@ -144,7 +143,8 @@ export default function ACSManagementPage() {
           rightElement={
             <Button
               variant="outline"
-              className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-4 transition-all cursor-pointer"
+              disabled
+              className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-4 transition-all"
             >
               <IconCloudDownload size={18} /> Push Firmware
             </Button>
@@ -233,22 +233,15 @@ export default function ACSManagementPage() {
                       <td className="px-6 py-4">
                         <div className="flex justify-center items-center gap-2">
                           <button
-                            onClick={() =>
-                              handleAction("Reboot", item.mac || "unknown")
-                            }
-                            className="bg-primary/10 hover:bg-primary text-primary hover:text-white p-1.5 rounded-lg transition-colors cursor-pointer"
+                            disabled
+                            className="bg-primary/10 text-primary/50 p-1.5 rounded-lg transition-colors"
                             title="Reboot Device"
                           >
                             <IconPower size={18} />
                           </button>
                           <button
-                            onClick={() =>
-                              handleAction(
-                                "Factory Reset",
-                                item.mac || "unknown",
-                              )
-                            }
-                            className="bg-amber-500/10 hover:bg-amber-500 text-amber-500 hover:text-white p-1.5 rounded-lg transition-colors cursor-pointer"
+                            disabled
+                            className="bg-amber-500/10 text-amber-500/50 p-1.5 rounded-lg transition-colors"
                             title="Factory Reset"
                           >
                             <IconSettings size={18} />

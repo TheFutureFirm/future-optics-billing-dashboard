@@ -43,10 +43,10 @@ export function YearlyReport({
       <div className="lg:col-span-2 bg-card/40 backdrop-blur-xl border border-white/10 rounded-4xl p-8 shadow-xl">
         <div className="flex flex-row items-center justify-between mb-8">
           <div>
-            <h3 className="text-sm font-medium text-foreground/40 uppercase tracking-[0.2em]">
+            <h3 className="text-sm font-medium text-foreground/40 uppercase tracking-wide">
               Yearly Report
             </h3>
-            <p className="text-xl font-medium tracking-tight mt-1">
+            <p className="text-xl font-medium tracking-wide mt-1">
               Revenue Overview
             </p>
           </div>
@@ -62,7 +62,7 @@ export function YearlyReport({
           </div>
         </div>
 
-        <div className="h-[300px] w-full">
+        <div className="h-75 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={
@@ -124,14 +124,14 @@ export function YearlyReport({
         </div>
 
         <div className="relative z-10 space-y-6">
-          <div className="bg-white/5 border border-white/10 px-4 py-1.5 rounded-full text-[12px] font-medium text-white/50 tracking-[0.2em] uppercase inline-block">
+          <div className="bg-white/5 border border-white/10 px-4 py-1.5 rounded-full text-[12px] font-medium text-white/50 tracking-wide uppercase inline-block">
             Fiscal Year Live
           </div>
           <div className="space-y-1">
-            <p className="text-[11px] font-medium text-foreground/40 uppercase tracking-[0.2em]">
+            <p className="text-[11px] font-medium text-foreground/40 uppercase tracking-wide">
               Total Earnings
             </p>
-            <h3 className="text-4xl font-mono tracking-tighter">
+            <h3 className="text-4xl font-mono tracking-wide">
               Ksh {totalEarnings.toLocaleString()}
             </h3>
           </div>

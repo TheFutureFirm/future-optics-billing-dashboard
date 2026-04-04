@@ -19,7 +19,8 @@ import {
 } from "@tabler/icons-react";
 import { useParams } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { useSites, useDashboardCollection } from "@/lib/hooks/useApi";
+import { UnsupportedFeatureNotice } from "@/components/ui/UnsupportedFeatureNotice";
+import { useSites } from "@/lib/hooks/useApi";
 
 type SiteRecord = {
   id: string | number;
@@ -28,26 +29,11 @@ type SiteRecord = {
   status?: string;
 };
 
-type SiteLogRecord = {
-  _id?: string;
-  id?: string | number;
-  time?: string;
-  createdAt?: string;
-  level?: string;
-  action?: string;
-  event?: string;
-  detail?: string;
-  details?: string;
-};
-
 export default function SiteDetailPage() {
   const params = useParams();
   const siteId = params.id as string;
   const [activeTab, setActiveTab] = React.useState("config");
   const { data: sites } = useSites();
-  const { data: siteLogs } = useDashboardCollection<SiteLogRecord>("site-logs", {
-    siteId,
-  });
 
   const site = ((sites || []) as SiteRecord[]).find(
     (entry: SiteRecord) => String(entry.id) === siteId,
@@ -68,13 +54,13 @@ export default function SiteDetailPage() {
                 <div className="p-2 bg-primary/20 text-primary rounded-lg shrink-0">
                   <IconBolt size={20} className="fill-current" />
                 </div>
-                <h3 className="text-base font-normal tracking-[0.12em] text-foreground">
+                <h3 className="text-base font-normal tracking-wide text-foreground">
                   {site?.name || "Unknown site"}
                 </h3>
               </div>
               <div className="p-6 space-y-4">
                 <div className="flex items-center gap-3 text-sm text-foreground/80">
-                  <span className="font-normal tracking-[0.08em]">
+                  <span className="font-normal tracking-wide">
                     Location:{" "}
                     <span className="text-foreground">
                       {site?.location || "Not provided"}
@@ -82,7 +68,7 @@ export default function SiteDetailPage() {
                   </span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-foreground/80">
-                  <span className="font-normal tracking-[0.08em]">
+                  <span className="font-normal tracking-wide">
                     Identifier:{" "}
                     <span className="font-mono text-foreground">
                       {site?.id || siteId}
@@ -92,7 +78,7 @@ export default function SiteDetailPage() {
                 <div className="pt-2">
                   <span
                     className={cn(
-                      "inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[13px] font-normal tracking-[0.12em] shadow-sm",
+                      "inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[13px] font-normal tracking-wide shadow-sm",
                       String(site?.status || "")
                         .toLowerCase()
                         .includes("on") ||
@@ -111,14 +97,20 @@ export default function SiteDetailPage() {
             </div>
 
             <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl p-5 shadow-sm space-y-4">
-              <Button className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-normal tracking-[0.12em] justify-start px-5 text-sm rounded-xl shadow-lg shadow-primary/20 transition-all cursor-pointer group">
+              <Button
+                disabled
+                className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-normal tracking-wide justify-start px-5 text-sm rounded-xl shadow-lg shadow-primary/20 transition-all group"
+              >
                 <IconBox
                   size={18}
                   className="mr-3 group-hover:scale-110 transition-transform"
                 />{" "}
                 Assign New Packages
               </Button>
-              <Button className="w-full h-12 bg-primary/80 hover:bg-primary/90 text-white font-normal tracking-[0.12em] justify-start px-5 text-sm rounded-xl transition-all cursor-pointer group">
+              <Button
+                disabled
+                className="w-full h-12 bg-primary/80 hover:bg-primary/90 text-white font-normal tracking-wide justify-start px-5 text-sm rounded-xl transition-all group"
+              >
                 <IconDownload
                   size={18}
                   className="mr-3 group-hover:scale-110 transition-transform"
@@ -138,7 +130,7 @@ export default function SiteDetailPage() {
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    "flex items-center gap-2 px-6 py-2 rounded-lg text-sm font-normal tracking-[0.12em] transition-all duration-300 cursor-pointer",
+                    "flex items-center gap-2 px-6 py-2 rounded-lg text-sm font-normal tracking-wide transition-all duration-300 cursor-pointer",
                     activeTab === tab.id
                       ? "bg-primary text-white shadow-lg shadow-primary/20"
                       : "text-foreground/50 hover:text-foreground hover:bg-white/5",
@@ -154,7 +146,7 @@ export default function SiteDetailPage() {
               {activeTab === "config" ? (
                 <div className="w-full flex flex-col">
                   <div className="p-6 border-b border-border/60">
-                    <h3 className="text-[15px] font-normal tracking-[0.12em] text-foreground">
+                    <h3 className="text-[15px] font-normal tracking-wide text-foreground">
                       Configure Site
                     </h3>
                   </div>
@@ -170,7 +162,7 @@ export default function SiteDetailPage() {
                         className="border-b border-border/60 last:border-0"
                       >
                         <AccordionTrigger className="px-5 py-4 hover:bg-white/5 transition-colors group">
-                          <span className="text-[13px] font-normal tracking-[0.12em] text-foreground/80 group-hover:text-foreground">
+                          <span className="text-[13px] font-normal tracking-wide text-foreground/80 group-hover:text-foreground">
                             RouterOS OVPN & Radius Config
                           </span>
                         </AccordionTrigger>
@@ -186,7 +178,7 @@ export default function SiteDetailPage() {
                         className="border-b border-border/60 last:border-0"
                       >
                         <AccordionTrigger className="px-5 py-4 hover:bg-white/5 transition-colors group">
-                          <span className="text-[13px] font-normal tracking-[0.12em] text-foreground/80 group-hover:text-foreground">
+                          <span className="text-[13px] font-normal tracking-wide text-foreground/80 group-hover:text-foreground">
                             Hotspot - Config
                           </span>
                         </AccordionTrigger>
@@ -200,61 +192,12 @@ export default function SiteDetailPage() {
                   </div>
                 </div>
               ) : (
-                <div className="overflow-x-auto min-h-[400px]">
-                  <table className="w-full text-left border-collapse">
-                    <thead>
-                      <tr className="bg-white/5 border-b border-border/60">
-                        <th className="px-6 py-4 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
-                          Time
-                        </th>
-                        <th className="px-6 py-4 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
-                          Level
-                        </th>
-                        <th className="px-6 py-4 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
-                          Event
-                        </th>
-                        <th className="px-6 py-4 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
-                          Details
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-white/5">
-                      {(siteLogs || []).length ? (
-                        siteLogs!.map((log: SiteLogRecord) => (
-                          <tr
-                            key={log._id || log.id}
-                            className="hover:bg-primary/5 transition-colors"
-                          >
-                            <td className="px-6 py-4 text-[13px] font-mono text-foreground/60 whitespace-nowrap">
-                              {log.time || log.createdAt || "-"}
-                            </td>
-                            <td className="px-6 py-4">
-                              <span className="inline-flex px-2 py-0.5 rounded text-[10px] font-normal uppercase tracking-[0.18em] bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                                {log.level || "Info"}
-                              </span>
-                            </td>
-                            <td className="px-6 py-4 text-[13px] font-normal tracking-[0.08em] text-foreground/90">
-                              {log.action || log.event || "Log entry"}
-                            </td>
-                            <td className="px-6 py-4 text-[13px] text-foreground/60">
-                              {log.detail ||
-                                log.details ||
-                                "No additional details"}
-                            </td>
-                          </tr>
-                        ))
-                      ) : (
-                        <tr>
-                          <td
-                            colSpan={4}
-                            className="px-6 py-10 text-center text-foreground/50 text-sm"
-                          >
-                            No site logs have been recorded for this site yet.
-                          </td>
-                        </tr>
-                      )}
-                    </tbody>
-                  </table>
+                <div className="p-6 min-h-100">
+                  <UnsupportedFeatureNotice
+                    title="Site logs are unavailable"
+                    description="This panel no longer reads app-local site log records. We will reconnect it when Ekinpay exposes a supported site activity or provisioning event feed for company sites."
+                    details="Package assignment and hotspot download controls remain disabled until their corresponding site-specific actions are wired to the provider endpoints."
+                  />
                 </div>
               )}
             </div>
