@@ -104,7 +104,7 @@ export default function AdminReferralPage() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-215 text-left">
                 <thead>
-                  <tr className="border-b border-border/60 text-[10px] font-normal uppercase tracking-wide text-foreground/40">
+                  <tr className="border-b border-border/60 text-[10px] font-medium uppercase text-foreground/40">
                     <th className="px-2 py-3">Referral Code</th>
                     <th className="px-2 py-3">Referrer</th>
                     <th className="px-2 py-3">Referred Company</th>

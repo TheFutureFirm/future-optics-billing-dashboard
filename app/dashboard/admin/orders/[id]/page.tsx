@@ -50,7 +50,7 @@ export default function AdminOrderDetailPage() {
             title="Order Detail"
             subtitle="Live transaction detail sourced from Ekinpay system transactions."
           />
-          <Button asChild variant="outline" className="h-10 rounded-xl border-white/10 bg-transparent text-xs uppercase tracking-wide">
+          <Button asChild variant="outline" className="h-10 rounded-xl border-white/10 bg-transparent text-xs uppercase ">
             <Link href="/dashboard/admin/orders">
               <IconArrowLeft size={16} />
               Back
@@ -71,41 +71,41 @@ export default function AdminOrderDetailPage() {
             <div className="xl:col-span-2 rounded-3xl border border-white/10 bg-card/40 p-6 space-y-6">
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="rounded-2xl border border-white/10 bg-background/25 p-4">
-                  <p className="text-[10px] uppercase tracking-wide text-foreground/40">Order ID</p>
+                  <p className="text-[10px] uppercase text-foreground/40">Order ID</p>
                   <p className="mt-3 text-sm font-mono text-foreground">{order.id}</p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-background/25 p-4">
-                  <p className="text-[10px] uppercase tracking-wide text-foreground/40">Status</p>
+                  <p className="text-[10px] uppercase text-foreground/40">Status</p>
                   <p className="mt-3 text-sm text-foreground">{String(order.status || "unknown")}</p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-background/25 p-4">
-                  <p className="text-[10px] uppercase tracking-wide text-foreground/40">Customer</p>
+                  <p className="text-[10px] uppercase text-foreground/40">Customer</p>
                   <p className="mt-3 text-sm text-foreground">{order.customer || order.account || "N/A"}</p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-background/25 p-4">
-                  <p className="text-[10px] uppercase tracking-wide text-foreground/40">Plan</p>
+                  <p className="text-[10px] uppercase text-foreground/40">Plan</p>
                   <p className="mt-3 text-sm text-foreground">{order.packageTitle || order.packageName || "N/A"}</p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-background/25 p-4">
-                  <p className="text-[10px] uppercase tracking-wide text-foreground/40">Gateway</p>
+                  <p className="text-[10px] uppercase text-foreground/40">Gateway</p>
                   <p className="mt-3 text-sm text-foreground">{order.gateway || "N/A"}</p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-background/25 p-4">
-                  <p className="text-[10px] uppercase tracking-wide text-foreground/40">Date</p>
+                  <p className="text-[10px] uppercase text-foreground/40">Date</p>
                   <p className="mt-3 text-sm font-mono text-foreground">{order.date || order.createdAt || "N/A"}</p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-background/25 p-4">
-                  <p className="text-[10px] uppercase tracking-wide text-foreground/40">Phone</p>
+                  <p className="text-[10px] uppercase text-foreground/40">Phone</p>
                   <p className="mt-3 text-sm font-mono text-foreground">{order.phone || "N/A"}</p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-background/25 p-4">
-                  <p className="text-[10px] uppercase tracking-wide text-foreground/40">Reference</p>
+                  <p className="text-[10px] uppercase text-foreground/40">Reference</p>
                   <p className="mt-3 text-sm font-mono text-foreground">{order.code || order.trx || order.transactionId || order.mpesaCode || "N/A"}</p>
                 </div>
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-background/25 p-4">
-                <p className="text-[10px] uppercase tracking-wide text-foreground/40">Description</p>
+                <p className="text-[10px] uppercase text-foreground/40">Description</p>
                 <p className="mt-3 text-sm text-foreground/70">
                   {order.description || "No additional order description was provided by Ekinpay for this transaction."}
                 </p>
@@ -119,7 +119,7 @@ export default function AdminOrderDetailPage() {
                     <IconReceipt2 size={20} />
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase tracking-wide text-foreground/40">Amount</p>
+                    <p className="text-[10px] uppercase text-foreground/40">Amount</p>
                     <p className="text-2xl font-mono text-foreground">KES {Number(order.amount || 0).toLocaleString()}</p>
                   </div>
                 </div>
@@ -131,7 +131,7 @@ export default function AdminOrderDetailPage() {
                     <IconWallet size={20} />
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase tracking-wide text-foreground/40">Checkout ID</p>
+                    <p className="text-[10px] uppercase text-foreground/40">Checkout ID</p>
                     <p className="text-sm font-mono text-foreground break-all">{order.checkoutId || "Not provided"}</p>
                   </div>
                 </div>

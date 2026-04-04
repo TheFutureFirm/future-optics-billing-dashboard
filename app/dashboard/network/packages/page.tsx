@@ -78,7 +78,7 @@ export default function PackagesPage() {
           rightElement={
             <Button
               onClick={() => refetch()}
-              className="h-10 bg-[#FF9F43] hover:bg-[#FF9F43]/90 text-white rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-4 shadow-lg shadow-[#FF9F43]/20 transition-all cursor-pointer"
+              className="h-10 bg-[#FF9F43] hover:bg-[#FF9F43]/90 text-white rounded-xl text-xs font-medium uppercase gap-2 px-4 shadow-lg shadow-[#FF9F43]/20 transition-all cursor-pointer"
             >
               <IconRefresh size={18} /> Refresh Packages
             </Button>
@@ -100,7 +100,7 @@ export default function PackagesPage() {
 
                 <div className="relative z-10 flex h-full flex-col">
                   <div className="flex items-start justify-between">
-                    <span className="inline-flex items-center justify-center rounded-lg border border-primary/20 bg-primary/10 px-2.5 py-1 text-[10px] font-normal uppercase tracking-[0.16em] text-primary backdrop-blur-md">
+                    <span className="inline-flex items-center justify-center rounded-lg border border-primary/20 bg-primary/10 px-2.5 py-1 text-[10px] font-medium uppercase text-primary backdrop-blur-md">
                       {item.type}
                     </span>
                     <span
@@ -115,10 +115,10 @@ export default function PackagesPage() {
                   </div>
 
                   <div className="mt-6 mb-4">
-                    <h3 className="text-xl font-normal tracking-[0.1em] text-foreground truncate">
+                    <h3 className="text-xl font-medium  text-foreground truncate">
                       {item.name}
                     </h3>
-                    <p className="mt-1 text-sm font-normal tracking-[0.08em] text-foreground/50 flex align-center gap-1.5 opacity-80">
+                    <p className="mt-1 text-sm font-medium  text-foreground/50 flex align-center gap-1.5 opacity-80">
                       <span className="inline-block w-3 h-3 rounded-full border-2 border-primary/40 mt-[3px]" />
                       Bandwidth: {item.bandwidth}
                     </p>
@@ -126,11 +126,11 @@ export default function PackagesPage() {
 
                   <div className="mt-auto pt-5 border-t border-border/60">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-2xl font-mono font-normal tracking-[0.08em] text-foreground whitespace-nowrap">
+                      <span className="text-2xl font-mono font-medium  text-foreground whitespace-nowrap">
                         {item.price}
                       </span>
                     </div>
-                    <span className="text-[11px] font-normal uppercase tracking-[0.15em] text-foreground/40 mt-1 block">
+                    <span className="text-[11px] font-medium uppercase text-foreground/40 mt-1 block">
                       / {item.validity}
                     </span>
                   </div>
@@ -145,7 +145,7 @@ export default function PackagesPage() {
               stroke={1.5}
               className="text-foreground/20 mb-4"
             />
-            <p className="text-sm font-normal tracking-[0.08em] text-foreground/50">
+            <p className="text-sm font-medium  text-foreground/50">
               No packages match your search filter.
             </p>
           </div>

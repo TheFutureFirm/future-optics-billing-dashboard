@@ -4,9 +4,10 @@ import { getSites } from "@/lib/api-client";
 /**
  * GET /api/sites
  */
-export async function GET() {
+export async function GET(req: Request) {
   try {
-    const result = await getSites();
+    const proxyId = req.headers.get("x-proxy-company-id");
+    const result = await getSites(proxyId || undefined);
     return NextResponse.json(result);
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Failed to fetch sites";

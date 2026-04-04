@@ -34,7 +34,7 @@ export function InvoiceModal({ isOpen, onClose, onSubmit, isLoading }: InvoiceMo
       <form onSubmit={handleSubmit} className="space-y-4">
         
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Customer <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Customer <span className="text-red-500">*</span></label>
           <select 
             name="customer"
             required
@@ -50,7 +50,7 @@ export function InvoiceModal({ isOpen, onClose, onSubmit, isLoading }: InvoiceMo
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Issue Date <span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Issue Date <span className="text-red-500">*</span></label>
             <input 
               name="issueDate"
               type="date"
@@ -61,7 +61,7 @@ export function InvoiceModal({ isOpen, onClose, onSubmit, isLoading }: InvoiceMo
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Due Date <span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Due Date <span className="text-red-500">*</span></label>
             <input 
               name="dueDate"
               type="date"
@@ -74,7 +74,7 @@ export function InvoiceModal({ isOpen, onClose, onSubmit, isLoading }: InvoiceMo
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Amount (Ksh) <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Amount (Ksh) <span className="text-red-500">*</span></label>
           <input 
             name="amount"
             type="number"
@@ -89,7 +89,7 @@ export function InvoiceModal({ isOpen, onClose, onSubmit, isLoading }: InvoiceMo
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80">Status</label>
+          <label className="text-[12px] font-semibold text-foreground/80">Status</label>
           <select 
             name="status"
             value={formData.status}

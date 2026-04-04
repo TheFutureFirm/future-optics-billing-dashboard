@@ -34,9 +34,9 @@ export function ExtendExpiryModal({ isOpen, onClose, customerName }: ExtendExpir
               <IconChevronLeft size={18} />
             </button>
             <div className="flex items-center gap-2">
-               <button className="text-sm font-medium text-foreground/80 hover:text-foreground">March</button>
+               <button className="text-sm font-semibold text-foreground/80 hover:text-foreground">March</button>
                <IconChevronDown size={14} className="text-foreground/30" />
-               <button className="text-sm font-medium text-foreground/80 hover:text-foreground ml-2">2026</button>
+               <button className="text-sm font-semibold text-foreground/80 hover:text-foreground ml-2">2026</button>
             </div>
             <button className="p-1.5 rounded-lg hover:bg-white/5 text-foreground/40 transition-colors">
               <IconChevronRight size={18} />
@@ -45,12 +45,12 @@ export function ExtendExpiryModal({ isOpen, onClose, customerName }: ExtendExpir
 
           <div className="grid grid-cols-7 gap-1">
             {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(day => (
-              <div key={day} className="text-[12px] font-medium text-foreground/30 uppercase text-center py-2">
+              <div key={day} className="text-[12px] font-semibold text-foreground/30 uppercase text-center py-2">
                 {day}
               </div>
             ))}
             {prevMonthDays.map(d => (
-              <div key={`p-${d}`} className="aspect-square flex items-center justify-center text-xs font-normal text-foreground/20 italic">
+              <div key={`p-${d}`} className="aspect-square flex items-center justify-center text-xs font-medium text-foreground/20 italic">
                 {d}
               </div>
             ))}
@@ -59,7 +59,7 @@ export function ExtendExpiryModal({ isOpen, onClose, customerName }: ExtendExpir
                 key={d}
                 onClick={() => setSelectedDate(d)}
                 className={cn(
-                  "aspect-square flex items-center justify-center text-xs font-medium rounded-full transition-all",
+                  "aspect-square flex items-center justify-center text-xs font-semibold rounded-full transition-all",
                   selectedDate === d 
                     ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30" 
                     : "text-foreground/80 hover:bg-white/5"
@@ -69,7 +69,7 @@ export function ExtendExpiryModal({ isOpen, onClose, customerName }: ExtendExpir
               </button>
             ))}
             {nextMonthDays.map(d => (
-              <div key={`n-${d}`} className="aspect-square flex items-center justify-center text-xs font-normal text-foreground/20">
+              <div key={`n-${d}`} className="aspect-square flex items-center justify-center text-xs font-medium text-foreground/20">
                 {d}
               </div>
             ))}
@@ -85,7 +85,7 @@ export function ExtendExpiryModal({ isOpen, onClose, customerName }: ExtendExpir
                  type="text" 
                  value={time.hour} 
                  onChange={(e) => setTime({...time, hour: e.target.value})}
-                 className="w-12 text-center bg-transparent text-xl font-mono font-medium focus:outline-none"
+                 className="w-12 text-center bg-transparent text-xl font-mono font-semibold focus:outline-none"
                />
              </div>
              <span className="text-xl font-mono text-foreground/30">:</span>
@@ -94,7 +94,7 @@ export function ExtendExpiryModal({ isOpen, onClose, customerName }: ExtendExpir
                  type="text" 
                  value={time.minute} 
                  onChange={(e) => setTime({...time, minute: e.target.value})}
-                 className="w-12 text-center bg-transparent text-xl font-mono font-medium focus:outline-none"
+                 className="w-12 text-center bg-transparent text-xl font-mono font-semibold focus:outline-none"
                />
              </div>
           </div>
@@ -102,7 +102,7 @@ export function ExtendExpiryModal({ isOpen, onClose, customerName }: ExtendExpir
 
         <button
           onClick={onClose}
-          className="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs transition-all shadow-lg shadow-indigo-600/20 uppercase tracking-wide mt-4"
+          className="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition-all shadow-lg shadow-indigo-600/20 uppercase mt-4"
         >
           Extend
         </button>

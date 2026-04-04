@@ -75,7 +75,7 @@ function CreateRoleModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
       <div className="bg-card border border-white/10 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col">
         <div className="px-6 py-5 border-b border-white/10">
-          <h2 className="text-base font-normal tracking-wide text-foreground">Create Role</h2>
+          <h2 className="text-base font-medium  text-foreground">Create Role</h2>
         </div>
         <form
           onSubmit={(e) => {
@@ -97,7 +97,7 @@ function CreateRoleModal({
                 key={permission}
                 type="button"
                 onClick={() => toggle(permission)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-normal tracking-wide border transition-all cursor-pointer ${selected.includes(permission) ? "bg-primary/15 text-primary border-primary/30 shadow-sm" : "bg-white/5 text-foreground/50 border-white/10 hover:border-primary/20 hover:text-foreground/70"}`}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11.5px] font-medium  border transition-all cursor-pointer ${selected.includes(permission) ? "bg-primary/15 text-primary border-primary/30 shadow-sm" : "bg-white/5 text-foreground/50 border-white/10 hover:border-primary/20 hover:text-foreground/70"}`}
               >
                 {selected.includes(permission) && <IconShield size={11} />}
                 {permission}
@@ -188,10 +188,10 @@ export default function RolePage() {
             <table className="w-full text-left border-collapse min-w-[700px]">
               <thead>
                 <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
-                  <th className="px-6 py-4 text-[11px] font-normal text-foreground/60 uppercase tracking-[0.18em] w-36">
+                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/60 uppercase w-36">
                     Role
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/60 uppercase ">
                     Permissions
                   </th>
                 </tr>
@@ -213,7 +213,7 @@ export default function RolePage() {
                       className="hover:bg-white/3 transition-colors group"
                     >
                       <td className="px-6 py-5 align-top">
-                        <span className="text-[13px] font-normal tracking-[0.08em] text-foreground capitalize">
+                        <span className="text-[13px] font-medium  text-foreground capitalize">
                           {role.name}
                         </span>
                       </td>
@@ -223,7 +223,7 @@ export default function RolePage() {
                             (permission: string) => (
                               <span
                                 key={permission}
-                                className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-normal tracking-[0.12em] bg-primary/10 text-primary border border-primary/20"
+                                className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-medium  bg-primary/10 text-primary border border-primary/20"
                               >
                                 {permission}
                               </span>

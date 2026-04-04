@@ -16,19 +16,19 @@ export default function BulkSMSPage() {
           <div className="flex flex-col sm:flex-row items-center justify-end gap-3 p-4 border-b border-white/10 dark:border-border/60 bg-background/30">
             <Button
               disabled
-              className="h-10 bg-primary hover:bg-primary-hover text-white rounded-[4px] text-xs font-normal uppercase tracking-[0.18em] gap-2 px-5 transition-all shadow-lg shadow-primary/20"
+              className="h-10 bg-primary hover:bg-primary-hover text-white rounded-[4px] text-xs font-medium uppercase gap-2 px-5 transition-all shadow-lg shadow-primary/20"
             >
               <IconSend size={16} /> Send Bulk SMS
             </Button>
             <Button
               disabled
-              className="h-10 bg-primary hover:bg-primary-hover text-white rounded-[4px] text-xs font-normal uppercase tracking-[0.18em] gap-2 px-5 transition-all shadow-lg shadow-primary/20"
+              className="h-10 bg-primary hover:bg-primary-hover text-white rounded-[4px] text-xs font-medium uppercase gap-2 px-5 transition-all shadow-lg shadow-primary/20"
             >
               <IconClock size={16} /> Delivery Reports
             </Button>
             <Button
               disabled
-              className="h-10 bg-primary hover:bg-primary-hover text-white rounded-[4px] text-xs font-normal uppercase tracking-[0.18em] gap-2 px-5 transition-all shadow-lg shadow-primary/20"
+              className="h-10 bg-primary hover:bg-primary-hover text-white rounded-[4px] text-xs font-medium uppercase gap-2 px-5 transition-all shadow-lg shadow-primary/20"
             >
               <IconPlus size={16} /> Create SMS Template
             </Button>

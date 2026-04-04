@@ -102,11 +102,11 @@ def refactor(content):
     
     content = content.replace(
         '''          className={cn(
-            "w-full bg-transparent px-3 py-3.5 text-sm font-medium focus:outline-none",
+            "w-full bg-transparent px-3 py-3.5 text-sm font-semibold focus:outline-none",
             isDark ? "text-white placeholder:text-white/28" : "text-slate-900 placeholder:text-slate-400"
           )}''',
         '''          className={cn(
-            "w-full bg-transparent px-3 py-3.5 text-sm font-medium focus:outline-none",
+            "w-full bg-transparent px-3 py-3.5 text-sm font-semibold focus:outline-none",
             "text-foreground placeholder:text-foreground/30"
           )}'''
     )
@@ -114,7 +114,7 @@ def refactor(content):
     # PaymentTab
     content = content.replace(
         '''      className={cn(
-        "inline-flex cursor-pointer items-center justify-center gap-3 rounded-3xl border px-5 py-4 text-sm font-medium tracking-wide transition-all",
+        "inline-flex cursor-pointer items-center justify-center gap-3 rounded-3xl border px-5 py-4 text-sm font-semibold  transition-all",
         active
           ? isDark
             ? "border-[#8D82FF] bg-[#2A2B3D] text-white"
@@ -124,7 +124,7 @@ def refactor(content):
             : "border-slate-200 bg-white/90 text-slate-600 hover:border-sky-400/40 hover:bg-sky-50"
       )}''',
         '''      className={cn(
-        "inline-flex cursor-pointer items-center justify-center gap-3 rounded-3xl border px-5 py-4 text-sm font-medium tracking-wide transition-all",
+        "inline-flex cursor-pointer items-center justify-center gap-3 rounded-3xl border px-5 py-4 text-sm font-semibold  transition-all",
         active
             ? "border-primary bg-primary/10 text-foreground"
             : "border-border bg-background text-foreground/60 hover:border-primary/40 hover:bg-primary/5"

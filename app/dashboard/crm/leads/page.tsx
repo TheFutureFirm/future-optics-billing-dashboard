@@ -109,10 +109,10 @@ export default function LeadsPage() {
               className="bg-card backdrop-blur-md border border-white/10 dark:border-border/60 rounded-2xl p-6 flex items-center justify-between group hover:border-primary/20 transition-all shadow-sm"
             >
               <div>
-                <p className="text-[11px] font-normal text-foreground/50 uppercase tracking-wider mb-1.5">
+                <p className="text-[11px] font-medium text-foreground/50 uppercase r mb-1.5">
                   {stat.label}
                 </p>
-                <h3 className="text-3xl font-mono font-medium tracking-wide">
+                <h3 className="text-3xl font-mono font-semibold ">
                   {stat.val}
                 </h3>
               </div>
@@ -136,7 +136,7 @@ export default function LeadsPage() {
           <div className="flex items-center justify-end p-6 border-b border-white/10 dark:border-border/60 bg-background/30">
             <Button
               onClick={() => setIsLeadModalOpen(true)}
-              className="h-10 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-medium uppercase tracking-wider gap-2 px-5 shadow-lg shadow-primary/20 transition-all"
+              className="h-10 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-semibold uppercase r gap-2 px-5 shadow-lg shadow-primary/20 transition-all"
             >
               <IconPlus size={18} /> Create New Lead
             </Button>
@@ -146,28 +146,28 @@ export default function LeadsPage() {
             <table className="w-full text-left border-collapse min-w-[800px]">
               <thead>
                 <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Name
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Email
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Phone
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Location
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Status
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Created By
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Created On
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em] text-center">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase text-center">
                     Action
                   </th>
                 </tr>
@@ -201,7 +201,7 @@ export default function LeadsPage() {
                       className="group hover:bg-primary/2 transition-all duration-300"
                     >
                       <td className="px-6 py-4">
-                        <span className="text-[13px] font-normal text-foreground group-hover:text-primary transition-colors">
+                        <span className="text-[13px] font-medium text-foreground group-hover:text-primary transition-colors">
                           {lead.name}
                         </span>
                       </td>
@@ -219,7 +219,7 @@ export default function LeadsPage() {
                       <td className="px-6 py-4">
                         <span
                           className={cn(
-                            "flex items-center justify-center w-fit px-2.5 py-1 rounded-sm text-[12px] font-medium uppercase tracking-wider",
+                            "flex items-center justify-center w-fit px-2.5 py-1 rounded-sm text-[12px] font-semibold uppercase r",
                             lead.status === "Converted"
                               ? "bg-green-500 text-white"
                               : lead.status === "Lost"

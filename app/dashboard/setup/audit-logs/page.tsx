@@ -18,7 +18,7 @@ export default function AuditLogsPage() {
         <div className="bg-card/40 backdrop-blur-md border border-white/10 dark:border-border/60 rounded-2xl p-6 shadow-sm">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-[11px] font-normal text-foreground/45 uppercase tracking-[0.2em]">
+              <p className="text-[11px] font-medium text-foreground/45 uppercase ">
                 Audit Export
               </p>
               <p className="mt-2 text-sm text-foreground/60">
@@ -27,7 +27,7 @@ export default function AuditLogsPage() {
             </div>
             <Button
               disabled
-              className="h-10 border border-white/10 bg-card text-foreground rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-5 shadow-sm inline-flex items-center"
+              className="h-10 border border-white/10 bg-card text-foreground rounded-xl text-xs font-medium uppercase gap-2 px-5 shadow-sm inline-flex items-center"
             >
               <IconDownload size={18} /> Export Logs
             </Button>

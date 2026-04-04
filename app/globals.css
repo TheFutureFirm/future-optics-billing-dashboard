@@ -61,6 +61,7 @@
     min-height: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.025em; /* tracking-wide equivalent */
   }
 }
 

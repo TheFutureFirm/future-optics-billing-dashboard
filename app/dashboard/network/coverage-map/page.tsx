@@ -69,10 +69,10 @@ export default function CoverageMapPage() {
               <IconRouter size={28} />
             </div>
             <div>
-              <p className="text-[13px] font-normal text-foreground/60 uppercase tracking-[0.18em] mb-1">
+              <p className="text-[13px] font-medium text-foreground/60 uppercase mb-1">
                 Active Gateways
               </p>
-              <h3 className="text-3xl font-mono font-normal tracking-[0.06em] text-foreground">
+              <h3 className="text-3xl font-mono font-medium  text-foreground">
                 {activeGateways}
               </h3>
             </div>
@@ -82,10 +82,10 @@ export default function CoverageMapPage() {
               <IconWifi size={28} />
             </div>
             <div>
-              <p className="text-[13px] font-normal text-foreground/60 uppercase tracking-[0.18em] mb-1">
+              <p className="text-[13px] font-medium text-foreground/60 uppercase mb-1">
                 Total Coverage Nodes
               </p>
-              <h3 className="text-3xl font-mono font-normal tracking-[0.06em] text-foreground">
+              <h3 className="text-3xl font-mono font-medium  text-foreground">
                 {sites.length}
               </h3>
             </div>
@@ -95,10 +95,10 @@ export default function CoverageMapPage() {
               <IconChartArcs size={28} />
             </div>
             <div>
-              <p className="text-[13px] font-normal text-foreground/60 uppercase tracking-[0.18em] mb-1">
+              <p className="text-[13px] font-medium text-foreground/60 uppercase mb-1">
                 CPE Devices
               </p>
-              <h3 className="text-3xl font-mono font-normal tracking-[0.06em] text-foreground">
+              <h3 className="text-3xl font-mono font-medium  text-foreground">
                 {devices.length}
               </h3>
             </div>
@@ -120,7 +120,7 @@ export default function CoverageMapPage() {
               <IconMapPin size={24} />
             </div>
             <div>
-              <h3 className="text-lg font-normal tracking-[0.12em] text-foreground">
+              <h3 className="text-lg font-medium  text-foreground">
                 Coverage Nodes
               </h3>
               <p className="text-sm text-foreground/50">
@@ -137,14 +137,14 @@ export default function CoverageMapPage() {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-base font-normal tracking-[0.08em] text-foreground">
+                      <p className="text-base font-medium  text-foreground">
                         {site.name}
                       </p>
                       <p className="text-sm text-foreground/50">
                         {site.location || "Location not provided"}
                       </p>
                     </div>
-                    <span className="rounded-full px-3 py-1 text-xs font-normal uppercase tracking-[0.18em] bg-primary/10 text-primary">
+                    <span className="rounded-full px-3 py-1 text-xs font-medium uppercase bg-primary/10 text-primary">
                       {site.status || "Unknown"}
                     </span>
                   </div>

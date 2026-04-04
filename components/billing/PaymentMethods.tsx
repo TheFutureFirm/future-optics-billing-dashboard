@@ -35,7 +35,7 @@ export default function PaymentMethods() {
   return (
     <div className="bg-card rounded-lg border border-border overflow-hidden shadow-sm">
       <div className="p-6">
-        <h2 className="text-xl font-normal mb-6">Payment Methods</h2>
+        <h2 className="text-xl font-medium mb-6">Payment Methods</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           {/* Add New Card Form */}
@@ -48,7 +48,7 @@ export default function PaymentMethods() {
                   defaultChecked
                   className="accent-primary"
                 />
-                <span className="text-sm font-normal">
+                <span className="text-sm font-medium">
                   Credit/Debit/ATM Card
                 </span>
               </label>
@@ -58,13 +58,13 @@ export default function PaymentMethods() {
                   name="paymentType"
                   className="accent-primary"
                 />
-                <span className="text-sm font-normal">Paypal account</span>
+                <span className="text-sm font-medium">Paypal account</span>
               </label>
             </div>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-normal uppercase opacity-60 mb-1">
+                <label className="block text-xs font-medium uppercase opacity-60 mb-1">
                   Card Number
                 </label>
                 <input
@@ -76,7 +76,7 @@ export default function PaymentMethods() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-xs font-normal uppercase opacity-60 mb-1">
+                  <label className="block text-xs font-medium uppercase opacity-60 mb-1">
                     Name
                   </label>
                   <input
@@ -87,7 +87,7 @@ export default function PaymentMethods() {
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-xs font-normal uppercase opacity-60 mb-1">
+                    <label className="block text-xs font-medium uppercase opacity-60 mb-1">
                       Expiry Date
                     </label>
                     <input
@@ -97,7 +97,7 @@ export default function PaymentMethods() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-normal uppercase opacity-60 mb-1">
+                    <label className="block text-xs font-medium uppercase opacity-60 mb-1">
                       CVV Code
                     </label>
                     <input
@@ -124,10 +124,10 @@ export default function PaymentMethods() {
               </div>
 
               <div className="flex gap-2 pt-4">
-                <button className="bg-primary hover:bg-primary-hover text-white px-5 py-2 rounded-md text-sm font-normal uppercase tracking-wide transition-colors shadow-sm">
+                <button className="bg-primary hover:bg-primary-hover text-white px-5 py-2 rounded-md text-sm font-medium uppercase transition-colors shadow-sm">
                   Save Changes
                 </button>
-                <button className="bg-secondary/10 hover:bg-secondary/20 text-foreground px-5 py-2 rounded-md text-sm font-normal uppercase tracking-wide transition-colors border border-border">
+                <button className="bg-secondary/10 hover:bg-secondary/20 text-foreground px-5 py-2 rounded-md text-sm font-medium uppercase transition-colors border border-border">
                   Cancel
                 </button>
               </div>
@@ -136,7 +136,7 @@ export default function PaymentMethods() {
 
           {/* My Cards List */}
           <div className="space-y-6">
-            <h3 className="text-sm font-normal uppercase opacity-60">
+            <h3 className="text-sm font-medium uppercase opacity-60">
               My Cards
             </h3>
 
@@ -151,14 +151,14 @@ export default function PaymentMethods() {
                       <div className="p-1 bg-white dark:bg-zinc-800 rounded border border-border">
                         {card.icon}
                       </div>
-                      <span className="font-normal text-sm">{card.name}</span>
+                      <span className="font-medium text-sm">{card.name}</span>
                       {card.primary && (
-                        <span className="bg-primary/10 text-primary text-[12px] font-mediumbold px-1.5 py-0.5 rounded uppercase">
+                        <span className="bg-primary/10 text-primary text-[12px] font-semiboldbold px-1.5 py-0.5 rounded uppercase">
                           Primary
                         </span>
                       )}
                     </div>
-                    <p className="text-sm font-mono tracking-wide opacity-70">
+                    <p className="text-sm font-mono  opacity-70">
                       {card.number}
                     </p>
                     <p className="text-xs opacity-50">

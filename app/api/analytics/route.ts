@@ -1,14 +1,15 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { getAnalytics } from "@/lib/api-client";
 
 /**
  * GET /api/analytics
  * Returns dashboard stats: total/active/expired/online customers, revenue
  */
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
     console.log("[GET /api/analytics] Fetching analytics data...");
-    const result = await getAnalytics();
+    const proxyId = req.headers.get("x-proxy-company-id");
+    const result = await getAnalytics(proxyId || undefined);
     console.log("[GET /api/analytics] Success", result);
     return NextResponse.json(result);
   } catch (err: unknown) {

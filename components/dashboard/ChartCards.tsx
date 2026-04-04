@@ -28,11 +28,11 @@ export function DailyEntries({
       className="bg-card/40 backdrop-blur-xl border border-white/10 rounded-4xl p-6 h-full flex flex-col justify-between shadow-xl"
     >
       <div className="space-y-1">
-        <p className="text-[11px] font-normal text-foreground/40 uppercase tracking-wide">
+        <p className="text-[11px] font-medium text-foreground/40 uppercase ">
           Daily Entries
         </p>
         <div className="flex items-baseline gap-2">
-          <span className="text-3xl font-mono tracking-wide">
+          <span className="text-3xl font-mono ">
             {totalEntries}
           </span>
           <span className="text-xs font-mono text-foreground/40">Current</span>
@@ -95,11 +95,11 @@ export function DailyIncome({
       className="bg-card/40 backdrop-blur-xl border border-white/10 rounded-4xl p-6 h-full flex flex-col justify-between shadow-xl"
     >
       <div className="space-y-1">
-        <p className="text-[11px] font-normal text-foreground/40 uppercase tracking-wide">
+        <p className="text-[11px] font-medium text-foreground/40 uppercase ">
           Daily Income
         </p>
         <div className="flex items-baseline gap-2">
-          <span className="text-3xl font-mono tracking-wide">
+          <span className="text-3xl font-mono ">
             Ksh {Number(total).toLocaleString()}
           </span>
           <span className="text-xs font-mono text-foreground/40">Current</span>
@@ -156,10 +156,10 @@ export function EarningsDonut({
       className="bg-card/40 backdrop-blur-xl border border-white/10 rounded-4xl p-6 h-full flex flex-col items-center justify-center shadow-xl relative overflow-hidden"
     >
       <div className="absolute top-6 left-6 text-left">
-        <p className="text-[11px] font-normal text-foreground/40 uppercase tracking-wide">
+        <p className="text-[11px] font-medium text-foreground/40 uppercase ">
           Earnings
         </p>
-        <p className="text-lg font-mono tracking-wide mt-1">
+        <p className="text-lg font-mono  mt-1">
           Ksh {earnings.toLocaleString()}
         </p>
       </div>
@@ -192,10 +192,10 @@ export function EarningsDonut({
           </PieChart>
         </ResponsiveContainer>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-2xl font-mono tracking-wide">
+          <span className="text-2xl font-mono ">
             {percentage}%
           </span>
-          <span className="text-[9px] font-normal text-foreground/30 uppercase tracking-wide">
+          <span className="text-[9px] font-medium text-foreground/30 uppercase ">
             Growth
           </span>
         </div>
@@ -203,7 +203,7 @@ export function EarningsDonut({
 
       <div className="mt-4 flex items-center justify-center gap-1">
         <div className="w-1.5 h-1.5 rounded-full bg-indigo-500 shadow-lg shadow-indigo-500/20" />
-        <span className="text-[12px] font-normal text-foreground/40 uppercase tracking-wide">
+        <span className="text-[12px] font-medium text-foreground/40 uppercase ">
           Overall Profitability
         </span>
       </div>

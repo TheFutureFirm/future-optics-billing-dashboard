@@ -18,13 +18,13 @@ export default function NotificationsPage() {
           <div className="flex bg-background/50 border border-white/10 rounded-xl p-1 w-fit">
             <button
               disabled
-              className="px-4 py-1.5 rounded-lg text-sm font-normal tracking-[0.08em] bg-white/10 text-foreground/80"
+              className="px-4 py-1.5 rounded-lg text-sm font-medium  bg-white/10 text-foreground/80"
             >
               All
             </button>
             <button
               disabled
-              className="px-4 py-1.5 rounded-lg text-sm font-normal tracking-[0.08em] text-foreground/40"
+              className="px-4 py-1.5 rounded-lg text-sm font-medium  text-foreground/40"
             >
               Unread
             </button>
@@ -32,25 +32,25 @@ export default function NotificationsPage() {
         </div>
         <div className="bg-card border border-white/10 rounded-2xl p-6 shadow-sm min-h-[60vh]">
           <div className="flex items-center justify-between pb-4 border-b border-border/60 mb-6">
-            <h2 className="text-lg font-normal tracking-[0.12em] text-foreground flex items-center gap-2">
+            <h2 className="text-lg font-medium  text-foreground flex items-center gap-2">
               <IconBell size={20} className="text-primary" /> Recent Alerts
             </h2>
             <div className="flex items-center gap-3">
               <button
                 disabled
-                className="text-xs font-normal uppercase tracking-[0.18em] text-foreground/30 flex items-center gap-1.5"
+                className="text-xs font-medium uppercase text-foreground/30 flex items-center gap-1.5"
               >
                 <IconCheck size={16} /> Mark all read
               </button>
               <button
                 disabled
-                className="text-xs font-normal uppercase tracking-[0.18em] text-red-500/40 flex items-center gap-1.5"
+                className="text-xs font-medium uppercase text-red-500/40 flex items-center gap-1.5"
               >
                 <IconTrash size={16} /> Clear all
               </button>
             </div>
           </div>
-          <div className="flex flex-col items-center justify-center h-[22rem] rounded-xl border border-dashed border-border/60 bg-background/20 px-6 text-center">
+          <div className="flex flex-col items-center justify-center h-88 rounded-xl border border-dashed border-border/60 bg-background/20 px-6 text-center">
             <IconBell size={48} className="mb-4 opacity-20 text-foreground/40" />
             <UnsupportedFeatureNotice
               title="Notification sync is not enabled yet"

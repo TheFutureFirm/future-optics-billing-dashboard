@@ -34,14 +34,14 @@ export default function QuickActionsCard() {
                 <Button 
                   variant="outline" 
                   onClick={action.action}
-                  className="w-full h-full py-2 text-sm font-medium border-border hover:bg-primary/10 hover:text-primary hover:border-primary/50 cursor-pointer transition-all active:scale-95"
+                  className="w-full h-full py-2 text-sm font-semibold border-border hover:bg-primary/10 hover:text-primary hover:border-primary/50 cursor-pointer transition-all active:scale-95"
                 >
                   {action.label}
                 </Button>
               ) : (
                 <Button 
                   variant="outline" 
-                  className="w-full h-full py-2 text-sm font-medium border-border hover:bg-primary/10 hover:text-primary hover:border-primary/50 cursor-pointer transition-all active:scale-95"
+                  className="w-full h-full py-2 text-sm font-semibold border-border hover:bg-primary/10 hover:text-primary hover:border-primary/50 cursor-pointer transition-all active:scale-95"
                   asChild
                 >
                   <Link href={action.url!}>{action.label}</Link>

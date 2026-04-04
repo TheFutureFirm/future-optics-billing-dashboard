@@ -20,10 +20,18 @@ export { QueryClient, QueryClientProvider };
 // ─── Generic fetch helper ────────────────────────────────────────────────────
 
 async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
+  // Detect proxyId from the current window location if available (client-side only)
+  let proxyId = null;
+  if (typeof window !== "undefined") {
+    const searchParams = new URLSearchParams(window.location.search);
+    proxyId = searchParams.get("proxyId");
+  }
+
   const res = await fetch(path, {
     ...options,
     headers: {
       "Content-Type": "application/json",
+      ...(proxyId ? { "x-proxy-company-id": proxyId } : {}),
       ...(options?.headers as Record<string, string>),
     },
   });

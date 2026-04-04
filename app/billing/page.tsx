@@ -24,7 +24,7 @@ export default function BillingPage() {
           {tabs.map((tab) => (
             <button
               key={tab.name}
-              className={`flex items-center gap-2 px-4 py-3 text-sm font-normal border-b-2 transition-all whitespace-nowrap ${
+              className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-all whitespace-nowrap ${
                 tab.active 
                   ? "border-primary text-primary" 
                   : "border-transparent text-foreground/60 hover:text-primary/70 hover:border-primary/30"

@@ -43,19 +43,19 @@ export function YearlyReport({
       <div className="lg:col-span-2 bg-card/40 backdrop-blur-xl border border-white/10 rounded-4xl p-8 shadow-xl">
         <div className="flex flex-row items-center justify-between mb-8">
           <div>
-            <h3 className="text-sm font-medium text-foreground/40 uppercase tracking-wide">
+            <h3 className="text-sm font-semibold text-foreground/40 uppercase ">
               Yearly Report
             </h3>
-            <p className="text-xl font-medium tracking-wide mt-1">
+            <p className="text-xl font-semibold  mt-1">
               Revenue Overview
             </p>
           </div>
           <div className="flex gap-4">
-            <div className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-wide text-foreground/40">
+            <div className="flex items-center gap-2 text-[12px] font-semibold uppercase text-foreground/40">
               <div className="w-2.5 h-2.5 rounded-full bg-indigo-500 shadow-lg shadow-indigo-500/20" />
               <span>Earning</span>
             </div>
-            <div className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-wide text-foreground/40">
+            <div className="flex items-center gap-2 text-[12px] font-semibold uppercase text-foreground/40">
               <div className="w-2.5 h-2.5 rounded-full bg-orange-500 shadow-lg shadow-orange-500/20" />
               <span>Expense</span>
             </div>
@@ -124,19 +124,19 @@ export function YearlyReport({
         </div>
 
         <div className="relative z-10 space-y-6">
-          <div className="bg-white/5 border border-white/10 px-4 py-1.5 rounded-full text-[12px] font-medium text-white/50 tracking-wide uppercase inline-block">
+          <div className="bg-white/5 border border-white/10 px-4 py-1.5 rounded-full text-[12px] font-semibold text-white/50  uppercase inline-block">
             Fiscal Year Live
           </div>
           <div className="space-y-1">
-            <p className="text-[11px] font-medium text-foreground/40 uppercase tracking-wide">
+            <p className="text-[11px] font-semibold text-foreground/40 uppercase ">
               Total Earnings
             </p>
-            <h3 className="text-4xl font-mono tracking-wide">
+            <h3 className="text-4xl font-mono ">
               Ksh {totalEarnings.toLocaleString()}
             </h3>
           </div>
           <div className="pt-4">
-            <Button className="bg-indigo-500 hover:bg-indigo-600 text-white font-medium rounded-2xl px-10 py-2 text-sm cursor-pointer shadow-xl shadow-indigo-500/20 transition-all active:scale-95 group">
+            <Button className="bg-indigo-500 hover:bg-indigo-600 text-white font-semibold rounded-2xl px-10 py-2 text-sm cursor-pointer shadow-xl shadow-indigo-500/20 transition-all active:scale-95 group">
               View Detailed Reports
             </Button>
           </div>

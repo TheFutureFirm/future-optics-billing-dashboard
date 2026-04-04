@@ -172,8 +172,8 @@ export function FloatingSupportChat() {
                 <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-400 border-2 border-primary rounded-full"></div>
               </div>
               <div>
-                <h3 className="text-sm font-medium text-white">Support Team</h3>
-                <p className="text-[10px] text-white/70 uppercase tracking-wide">
+                <h3 className="text-sm font-semibold text-white">Support Team</h3>
+                <p className="text-[10px] text-white/70 uppercase ">
                   Realtime v1 chat
                 </p>
               </div>
@@ -254,8 +254,7 @@ export function FloatingSupportChat() {
               ))
             ) : (
               <div className="text-sm text-foreground/50">
-                Start a quick support chat and the thread will sync with the
-                full support page.
+                Start a quick support chat
               </div>
             )}
             <div ref={messagesEndRef} />

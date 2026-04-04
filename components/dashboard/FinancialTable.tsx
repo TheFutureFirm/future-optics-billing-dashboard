@@ -20,7 +20,7 @@ export function PackageTable({
   return (
     <Card className="h-full overflow-hidden">
       <CardHeader>
-        <CardTitle className="text-lg font-normal uppercase opacity-40 tracking-wide">
+        <CardTitle className="text-lg font-medium uppercase opacity-40 ">
           Packages & Subscriptions
         </CardTitle>
       </CardHeader>
@@ -28,7 +28,7 @@ export function PackageTable({
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-border text-[12px] font-normal uppercase tracking-wide opacity-40">
+              <tr className="border-b border-border text-[12px] font-medium uppercase opacity-40">
                 <th className="px-6 py-3">Package</th>
                 <th className="px-6 py-3">Service Type</th>
                 <th className="px-6 py-3">Subscription</th>
@@ -46,7 +46,7 @@ export function PackageTable({
                     onClick={() => router.push("/dashboard/network/packages")}
                     className="hover:bg-white/5 transition-colors cursor-pointer"
                   >
-                    <td className="px-6 py-4 text-sm font-normal">
+                    <td className="px-6 py-4 text-sm font-medium">
                       {row.package}
                     </td>
                     <td className="px-6 py-4 text-sm opacity-70">
@@ -55,7 +55,7 @@ export function PackageTable({
                     <td className="px-6 py-4 text-sm font-mono">
                       {row.subscription}
                     </td>
-                    <td className="px-6 py-4 text-sm text-right font-mono font-normal">
+                    <td className="px-6 py-4 text-sm text-right font-mono font-medium">
                       Ksh {row.revenue.toLocaleString()}
                     </td>
                   </motion.tr>
@@ -88,7 +88,7 @@ export function AccountUsage({
   return (
     <Card className="h-full flex flex-col justify-between">
       <CardHeader>
-        <CardTitle className="text-sm font-normal uppercase opacity-40 tracking-wide">
+        <CardTitle className="text-sm font-medium uppercase opacity-40 ">
           Account Usage
         </CardTitle>
       </CardHeader>
@@ -104,7 +104,7 @@ export function AccountUsage({
                 onClick={() => router.push("/dashboard/crm/customers")}
                 className="flex justify-between items-center py-1 group cursor-pointer"
               >
-                <span className="text-sm font-normal opacity-80 group-hover:text-primary transition-colors">
+                <span className="text-sm font-medium opacity-80 group-hover:text-primary transition-colors">
                   {row.account}
                 </span>
                 <span className="text-sm font-mono opacity-60">

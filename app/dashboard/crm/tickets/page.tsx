@@ -118,10 +118,10 @@ export default function TicketsPage() {
               className="bg-card backdrop-blur-md border border-white/10 dark:border-border/60 rounded-2xl p-6 flex items-center justify-between group hover:border-primary/20 transition-all shadow-sm"
             >
               <div>
-                <p className="text-[11px] font-normal text-foreground/50 uppercase tracking-wider mb-1.5">
+                <p className="text-[11px] font-medium text-foreground/50 uppercase r mb-1.5">
                   {stat.label}
                 </p>
-                <h3 className="text-3xl font-mono font-medium tracking-wide">
+                <h3 className="text-3xl font-mono font-semibold ">
                   {stat.val}
                 </h3>
               </div>
@@ -161,7 +161,7 @@ export default function TicketsPage() {
               />
               <Button
                 onClick={() => setIsTicketModalOpen(true)}
-                className="h-10 shrink-0 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-medium uppercase tracking-wider gap-2 px-5 shadow-lg shadow-primary/20 transition-all"
+                className="h-10 shrink-0 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-semibold uppercase r gap-2 px-5 shadow-lg shadow-primary/20 transition-all"
               >
                 <IconPlus size={18} /> Create New Ticket
               </Button>
@@ -172,25 +172,25 @@ export default function TicketsPage() {
             <table className="w-full text-left border-collapse min-w-[900px]">
               <thead>
                 <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Ticket #
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Subject
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Customer
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Technician
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Due Date
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em] text-center">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase text-center">
                     Status
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em] text-center">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase text-center">
                     Action
                   </th>
                 </tr>
@@ -232,7 +232,7 @@ export default function TicketsPage() {
                         </span>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="text-[13px] font-normal text-foreground">
+                        <span className="text-[13px] font-medium text-foreground">
                           {ticket.subject}
                         </span>
                       </td>
@@ -248,7 +248,7 @@ export default function TicketsPage() {
                       <td className="px-6 py-4 text-center">
                         <span
                           className={cn(
-                            "inline-flex flex-col items-center justify-center w-fit px-2.5 py-1 rounded-sm text-[12px] font-medium uppercase tracking-wider mx-auto",
+                            "inline-flex flex-col items-center justify-center w-fit px-2.5 py-1 rounded-sm text-[12px] font-semibold uppercase r mx-auto",
                             ticket.status === "Assigned"
                               ? "bg-teal-500/10 text-teal-500"
                               : ticket.status === "In Progress"
@@ -268,7 +268,7 @@ export default function TicketsPage() {
                                 `/dashboard/crm/tickets/${ticket.id}`,
                               );
                             }}
-                            className="flex items-center gap-1.5 px-2 py-1 rounded-lg text-foreground/50 hover:text-foreground hover:bg-white/5 transition-all text-[11px] uppercase tracking-wider cursor-pointer font-medium"
+                            className="flex items-center gap-1.5 px-2 py-1 rounded-lg text-foreground/50 hover:text-foreground hover:bg-white/5 transition-all text-[11px] uppercase r cursor-pointer font-semibold"
                           >
                             <IconEye size={14} /> View
                           </button>

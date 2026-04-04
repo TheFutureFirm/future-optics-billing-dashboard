@@ -51,7 +51,7 @@ export default function DailyTransactionsPage() {
           rightElement={
             <Button
               variant="outline"
-              className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-4 transition-all cursor-pointer"
+              className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-medium uppercase gap-2 px-4 transition-all cursor-pointer"
             >
               <IconDownload size={18} /> Export
             </Button>
@@ -62,25 +62,25 @@ export default function DailyTransactionsPage() {
             <table className="w-full text-left border-collapse min-w-[900px]">
               <thead>
                 <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Customer
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Package
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Phone
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Transaction
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Amount
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Status
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em] text-right">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase text-right">
                     Date
                   </th>
                 </tr>
@@ -104,7 +104,7 @@ export default function DailyTransactionsPage() {
                       <td className="px-6 py-4 text-[13px] md:text-sm font-mono text-foreground group-hover:text-primary transition-colors">
                         {item.customer || item.account || "N/A"}
                       </td>
-                      <td className="px-6 py-4 text-[13px] md:text-sm font-normal text-foreground">
+                      <td className="px-6 py-4 text-[13px] md:text-sm font-medium text-foreground">
                         {item.packageTitle || item.packageName || "N/A"}
                       </td>
                       <td className="px-6 py-4 text-[13px] md:text-sm font-mono text-foreground/70">
@@ -122,7 +122,7 @@ export default function DailyTransactionsPage() {
                       <td className="px-6 py-4">
                         <span
                           className={cn(
-                            "inline-flex items-center justify-center px-2 py-0.5 rounded text-[11px] md:text-xs font-normal border",
+                            "inline-flex items-center justify-center px-2 py-0.5 rounded text-[11px] md:text-xs font-medium border",
                             String(item.status || "")
                               .toLowerCase()
                               .includes("success")

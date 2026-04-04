@@ -294,7 +294,7 @@ export default function RegistrationPage() {
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/10 blur-[100px] rounded-full translate-x-1/2 translate-y-1/2 pointer-events-none" />
 
           <div className="relative z-10 mt-8">
-            <h1 className="text-4xl font-medium tracking-wide text-foreground">
+            <h1 className="text-4xl font-semibold  text-foreground">
               Launch Your Network
             </h1>
             <p className="mt-5 text-[15px] leading-relaxed text-foreground/70 max-w-sm">
@@ -307,7 +307,7 @@ export default function RegistrationPage() {
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2 rounded-3xl border border-border/60 bg-background/40 p-5 backdrop-blur-md">
                 <IconPhone className="text-primary mb-3" size={24} stroke={2} />
-                <h4 className="font-medium text-foreground text-sm">
+                <h4 className="font-semibold text-foreground text-sm">
                   M-Pesa Automation
                 </h4>
                 <p className="text-xs text-foreground/60 leading-relaxed">
@@ -320,7 +320,7 @@ export default function RegistrationPage() {
                   size={24}
                   stroke={2}
                 />
-                <h4 className="font-medium text-foreground text-sm">
+                <h4 className="font-semibold text-foreground text-sm">
                   Rapid Scale
                 </h4>
                 <p className="text-xs text-foreground/60 leading-relaxed">
@@ -339,15 +339,15 @@ export default function RegistrationPage() {
             {/* Header */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-8">
               <div>
-                <p className="text-xs font-medium uppercase tracking-[0.3em] text-primary">
+                <p className="text-xs font-semibold uppercase text-primary">
                   Create Account
                 </p>
-                <h2 className="mt-3 text-3xl font-medium tracking-wide text-foreground">
+                <h2 className="mt-3 text-3xl font-semibold  text-foreground">
                   Start your onboarding
                 </h2>
               </div>
               <div className="rounded-2xl hidden md:block border border-border bg-background/85 px-4 py-2 text-xs font-mormal text-foreground/70 shadow-sm backdrop-blur-sm shrink-0">
-                Step <span className="font-medium text-foreground">{step}</span>{" "}
+                Step <span className="font-semibold text-foreground">{step}</span>{" "}
                 of 5
               </div>
             </div>
@@ -363,7 +363,7 @@ export default function RegistrationPage() {
                     <div className="flex flex-1 items-center gap-2">
                       <div
                         className={cn(
-                          "flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border text-sm font-medium transition-all shadow-sm",
+                          "flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border text-sm font-semibold transition-all shadow-sm",
                           isComplete &&
                             "border-primary bg-primary text-primary-foreground",
                           isActive &&
@@ -383,7 +383,7 @@ export default function RegistrationPage() {
                       <div className="hidden min-w-0 xl:block">
                         <p
                           className={cn(
-                            "text-[11px] font-medium uppercase tracking-wide truncate",
+                            "text-[11px] font-semibold uppercase truncate",
                             isActive || isComplete
                               ? "text-foreground"
                               : "text-foreground/40",
@@ -430,7 +430,7 @@ export default function RegistrationPage() {
                         : "Continue with Google"
                     }
                     className={cn(
-                      "flex w-full items-center justify-center gap-3 rounded-2xl border px-4 py-3 text-[15px] font-medium shadow-sm transition-all",
+                      "flex w-full items-center justify-center gap-3 rounded-2xl border px-4 py-3 text-[15px] font-semibold shadow-sm transition-all",
                       "border-border bg-background hover:border-primary/50 hover:bg-primary/5 text-foreground/80 hover:text-foreground",
                     )}
                     onSuccess={(result) => {
@@ -478,7 +478,7 @@ export default function RegistrationPage() {
                   {googlePrefill ? (
                     <div className="rounded-3xl border border-primary/25 bg-primary/10 p-4 text-sm leading-6 text-foreground/85">
                       Signing up as{" "}
-                      <span className="font-medium">{googlePrefill.email}</span>
+                      <span className="font-semibold">{googlePrefill.email}</span>
                       . Google verified your identity — finish onboarding to
                       activate the workspace.
                     </div>
@@ -486,7 +486,7 @@ export default function RegistrationPage() {
 
                   <div className="flex items-center gap-4">
                     <div className="h-px flex-1 bg-border/80" />
-                    <span className="text-[11px] font-medium uppercase tracking-wide text-foreground/40">
+                    <span className="text-[11px] font-semibold uppercase text-foreground/40">
                       or
                     </span>
                     <div className="h-px flex-1 bg-border/80" />
@@ -562,7 +562,7 @@ export default function RegistrationPage() {
                   />
 
                   <label className="block">
-                    <span className="mb-2 block text-sm font-medium tracking-wide text-foreground/80">
+                    <span className="mb-2 block text-sm font-semibold  text-foreground/80">
                       Special Instructions
                     </span>
                     <textarea
@@ -572,7 +572,7 @@ export default function RegistrationPage() {
                       }
                       placeholder="Anything your installation team should know before arriving?"
                       className={cn(
-                        "min-h-36 w-full rounded-3xl border px-4 py-4 text-sm font-medium shadow-sm outline-none transition-all focus:ring-4",
+                        "min-h-36 w-full rounded-3xl border px-4 py-4 text-sm font-semibold shadow-sm outline-none transition-all focus:ring-4",
                         "border-border bg-background text-foreground placeholder:text-foreground/40",
                         "focus:border-primary focus:ring-primary/15",
                       )}
@@ -600,12 +600,12 @@ export default function RegistrationPage() {
                               : "border-border bg-card/90 text-foreground/80 hover:border-primary/40 hover:bg-primary/5",
                           )}
                         >
-                          <p className="text-sm font-medium uppercase tracking-wide text-primary">
+                          <p className="text-sm font-semibold uppercase text-primary">
                             {pkg.name}
                           </p>
-                          <p className="mt-4 text-3xl font-medium tracking-wide">
+                          <p className="mt-4 text-3xl font-semibold ">
                             {pkg.price}
-                            <span className="ml-1 text-sm font-medium text-foreground/50">
+                            <span className="ml-1 text-sm font-semibold text-foreground/50">
                               /{pkg.cycle}
                             </span>
                           </p>
@@ -627,7 +627,7 @@ export default function RegistrationPage() {
               {step === 4 ? (
                 <div className="space-y-8">
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wide text-foreground/40">
+                    <p className="text-xs font-semibold uppercase text-foreground/40">
                       Payment Method
                     </p>
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -758,7 +758,7 @@ export default function RegistrationPage() {
                     <IconCheck size={38} stroke={3} />
                   </div>
                   <div className="text-center">
-                    <h3 className="text-2xl font-medium tracking-wide text-foreground">
+                    <h3 className="text-2xl font-semibold  text-foreground">
                       Everything looks ready
                     </h3>
                     <p className="mt-3 text-sm leading-6 text-foreground/70">
@@ -794,10 +794,10 @@ export default function RegistrationPage() {
                         key={item.label}
                         className="rounded-3xl border border-border bg-card/85 p-4"
                       >
-                        <p className="text-xs font-medium uppercase tracking-wide text-foreground/40">
+                        <p className="text-xs font-semibold uppercase text-foreground/40">
                           {item.label}
                         </p>
-                        <p className="mt-2 text-sm font-medium text-foreground">
+                        <p className="mt-2 text-sm font-semibold text-foreground">
                           {item.value}
                         </p>
                       </div>
@@ -805,17 +805,17 @@ export default function RegistrationPage() {
                   </div>
 
                   <div className="rounded-3xl border border-border bg-card/85 p-5">
-                    <p className="text-xs font-medium uppercase tracking-wide text-foreground/40">
+                    <p className="text-xs font-semibold uppercase text-foreground/40">
                       Payment Gateway Details
                     </p>
                     {formData.paymentMethod === "mpesa" ? (
-                      <div className="mt-3 space-y-2 text-sm font-medium text-foreground">
+                      <div className="mt-3 space-y-2 text-sm font-semibold text-foreground">
                         <p>Phone: {formData.mpesaPhone || "-"}</p>
                         <p>Reference: {formData.mpesaReference || "-"}</p>
                         <p>Account Name: {formData.mpesaAccountName || "-"}</p>
                       </div>
                     ) : (
-                      <div className="mt-3 space-y-2 text-sm font-medium text-foreground">
+                      <div className="mt-3 space-y-2 text-sm font-semibold text-foreground">
                         <p>Card Holder: {formData.cardHolderName || "-"}</p>
                         <p>Billing Email: {formData.billingEmail || "-"}</p>
                         <p>
@@ -841,7 +841,7 @@ export default function RegistrationPage() {
                     type="button"
                     onClick={prevStep}
                     className={cn(
-                      "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border px-5 py-3 text-[15px] font-medium transition-all",
+                      "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border px-5 py-3 text-[15px] font-semibold transition-all",
                       "border-border bg-background hover:border-primary/50 hover:bg-primary/5 text-foreground/80 hover:text-foreground",
                     )}
                   >
@@ -856,7 +856,7 @@ export default function RegistrationPage() {
                   type="submit"
                   disabled={isLoading}
                   className={cn(
-                    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-6 py-3 text-[15px] font-medium tracking-wide transition-all",
+                    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-6 py-3 text-[15px] font-semibold  transition-all",
                     "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70",
                   )}
                 >
@@ -871,13 +871,13 @@ export default function RegistrationPage() {
             </form>
 
             <div className="mt-8 border-t border-border pt-6 text-center">
-              <p className="text-xs font-medium uppercase tracking-wide text-foreground/40">
+              <p className="text-xs font-semibold uppercase text-foreground/40">
                 Already have an account?
               </p>
               <Link
                 href="/login"
                 className={cn(
-                  "mt-4 inline-flex cursor-pointer items-center justify-center rounded-2xl border px-6 py-2 text-[15px] font-medium transition-all",
+                  "mt-4 inline-flex cursor-pointer items-center justify-center rounded-2xl border px-6 py-2 text-[15px] font-semibold transition-all",
                   "border-border text-foreground/80 hover:text-foreground hover:border-primary/50 hover:bg-primary/5 shadow-sm",
                 )}
               >
@@ -902,7 +902,7 @@ function AuthField({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-medium tracking-wide text-foreground/85">
+      <span className="mb-2 block text-sm font-semibold  text-foreground/85">
         {label}
       </span>
       <div
@@ -917,7 +917,7 @@ function AuthField({
         <input
           {...inputProps}
           className={cn(
-            "w-full bg-transparent px-3 py-3.5 text-sm font-medium focus:outline-none",
+            "w-full bg-transparent px-3 py-3.5 text-sm font-semibold focus:outline-none",
             "text-foreground placeholder:text-foreground/30",
           )}
         />
@@ -942,7 +942,7 @@ function PaymentTab({
       type="button"
       onClick={onClick}
       className={cn(
-        "inline-flex cursor-pointer items-center justify-center gap-3 rounded-3xl border px-5 py-4 text-[15px] font-medium tracking-wide transition-all",
+        "inline-flex cursor-pointer items-center justify-center gap-3 rounded-3xl border px-5 py-4 text-[15px] font-semibold  transition-all",
         active
           ? "border-primary bg-primary/10 text-foreground"
           : "border-border bg-background text-foreground/60 hover:border-primary/40 hover:bg-primary/5",

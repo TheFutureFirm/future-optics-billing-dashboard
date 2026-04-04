@@ -51,7 +51,7 @@ export default function MpesaTransactionsPage() {
           rightElement={
             <Button
               variant="outline"
-              className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-4 transition-all cursor-pointer"
+              className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-medium uppercase gap-2 px-4 transition-all cursor-pointer"
             >
               <IconDownload size={18} /> Export Data
             </Button>
@@ -62,25 +62,25 @@ export default function MpesaTransactionsPage() {
             <table className="w-full text-left border-collapse min-w-[900px]">
               <thead>
                 <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Mpesa Code
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Account
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Paybill/Till
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Name
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Amount
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Status
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em] text-right">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase text-right">
                     Date
                   </th>
                 </tr>
@@ -104,13 +104,13 @@ export default function MpesaTransactionsPage() {
                       <td className="px-6 py-4 text-[13px] md:text-sm font-mono text-primary group-hover:underline">
                         {item.code || item.trx || item.transactionId || "N/A"}
                       </td>
-                      <td className="px-6 py-4 text-[13px] md:text-sm font-normal text-foreground">
+                      <td className="px-6 py-4 text-[13px] md:text-sm font-medium text-foreground">
                         {item.account || item.customer || "N/A"}
                       </td>
                       <td className="px-6 py-4 text-[13px] md:text-sm font-mono text-foreground/70">
                         {item.paybill || item.till || "N/A"}
                       </td>
-                      <td className="px-6 py-4 text-[13px] md:text-sm font-normal text-foreground">
+                      <td className="px-6 py-4 text-[13px] md:text-sm font-medium text-foreground">
                         {item.name || item.customerName || "N/A"}
                       </td>
                       <td className="px-6 py-4 text-[13px] md:text-sm font-mono text-foreground">
@@ -122,7 +122,7 @@ export default function MpesaTransactionsPage() {
                       <td className="px-6 py-4">
                         <span
                           className={cn(
-                            "inline-flex items-center justify-center px-2 py-0.5 rounded text-[11px] md:text-xs font-normal border",
+                            "inline-flex items-center justify-center px-2 py-0.5 rounded text-[11px] md:text-xs font-medium border",
                             String(item.status || "")
                               .toLowerCase()
                               .includes("success")

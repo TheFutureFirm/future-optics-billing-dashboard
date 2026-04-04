@@ -259,10 +259,10 @@ export default function TalkToSupportPage() {
                 <stat.icon size={20} className={stat.color} />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] uppercase tracking-wide text-foreground/40 font-medium truncate">
+                <p className="text-[10px] uppercase text-foreground/40 font-semibold truncate">
                   {stat.label}
                 </p>
-                <p className="text-xl font-mono font-medium text-foreground truncate">
+                <p className="text-xl font-mono font-semibold text-foreground truncate">
                   {stat.value}
                 </p>
               </div>
@@ -285,14 +285,14 @@ export default function TalkToSupportPage() {
           >
             <div className="p-5 border-b border-border/60 space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-medium tracking-wide flex items-center gap-2">
+                <h3 className="text-sm font-semibold  flex items-center gap-2">
                   <IconHistory size={16} className="text-primary" /> Active
                   Threads
                 </h3>
                 <Button
                   onClick={() => setShowNewThread(!showNewThread)}
                   size="sm"
-                  className="h-8 px-3 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all text-[10px] font-medium uppercase tracking-wide"
+                  className="h-8 px-3 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all text-[10px] font-semibold uppercase "
                 >
                   {showNewThread ? <IconX size={14} /> : <IconPlus size={14} />}
                 </Button>
@@ -355,7 +355,7 @@ export default function TalkToSupportPage() {
                     <div className="flex items-center justify-between mb-1.5">
                       <span
                         className={cn(
-                          "text-xs font-medium truncate",
+                          "text-xs font-semibold truncate",
                           activeThreadId === t.id
                             ? "text-primary"
                             : "text-foreground/80",
@@ -416,7 +416,7 @@ export default function TalkToSupportPage() {
                       <IconHeadset size={20} />
                     </div>
                     <div className="min-w-0">
-                      <h4 className="text-sm font-medium text-foreground truncate uppercase tracking-wide">
+                      <h4 className="text-sm font-semibold text-foreground truncate uppercase ">
                         {activeThread.subject}
                       </h4>
                       <div className="flex items-center gap-1.5 mt-0.5">
@@ -424,7 +424,7 @@ export default function TalkToSupportPage() {
                           size={8}
                           className="text-green-400 animate-pulse"
                         />
-                        <span className="text-[10px] text-foreground/30 font-mono tracking-wide uppercase">
+                        <span className="text-[10px] text-foreground/30 font-mono  uppercase">
                           Support Online
                         </span>
                       </div>
@@ -438,7 +438,7 @@ export default function TalkToSupportPage() {
                           status: "resolved",
                         })
                       }
-                      className="h-8 px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 hover:bg-emerald-500 hover:text-white transition-all text-[10px] font-bold uppercase tracking-wide cursor-pointer"
+                      className="h-8 px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 hover:bg-emerald-500 hover:text-white transition-all text-[10px] font-medium uppercase cursor-pointer"
                     >
                       Resolve
                     </Button>
@@ -506,7 +506,7 @@ export default function TalkToSupportPage() {
                             </div>
                           </div>
                         </div>
-                        <span className="text-[9px] font-mono text-foreground/20 mt-1 px-12 tracking-wide uppercase">
+                        <span className="text-[9px] font-mono text-foreground/20 mt-1 px-12  uppercase">
                           {formatMessageTime(m.createdAt)}
                         </span>
                       </div>
@@ -514,7 +514,7 @@ export default function TalkToSupportPage() {
                   ) : (
                     <div className="h-full flex flex-col items-center justify-center opacity-30 gap-4 py-20">
                       <IconHeadset size={48} stroke={1} />
-                      <p className="text-xs uppercase tracking-wide">
+                      <p className="text-xs uppercase ">
                         Awaiting support interaction
                       </p>
                     </div>
@@ -524,7 +524,7 @@ export default function TalkToSupportPage() {
                 {/* PREMIUM INPUT BAR */}
                 <div className="p-5 bg-white/2 border-t border-border/60 shrink-0">
                   <div className="bg-background/40 border border-border/60 rounded-[24px] overflow-hidden focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
-                    <div className="px-5 py-1.5 text-[10px] font-mono text-foreground/20 border-b border-border/60 flex items-center justify-between uppercase tracking-wide">
+                    <div className="px-5 py-1.5 text-[10px] font-mono text-foreground/20 border-b border-border/60 flex items-center justify-between uppercase ">
                       <span>{typingLabel || "Encryption Active"}</span>
                     </div>
                     <div className="flex items-end gap-2 p-3.5">
@@ -576,7 +576,7 @@ export default function TalkToSupportPage() {
                       </button>
                     </div>
                   </div>
-                  <p className="text-center text-[9px] text-foreground/20 mt-3 tracking-wide uppercase">
+                  <p className="text-center text-[9px] text-foreground/20 mt-3  uppercase">
                     Secured Socket v1 &bull; 256-bit Encryption
                   </p>
                 </div>

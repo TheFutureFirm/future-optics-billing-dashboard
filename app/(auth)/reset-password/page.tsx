@@ -82,10 +82,10 @@ export default function ResetPasswordPage() {
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
             <IconKey size={24} />
           </div>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+          <p className="mt-6 text-xs font-semibold uppercase text-primary">
             Reset Password
           </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground">
+          <h1 className="mt-3 text-3xl font-semibold  text-foreground">
             Choose a new password
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-6 text-foreground/70">
@@ -111,7 +111,7 @@ export default function ResetPasswordPage() {
               type="submit"
               disabled={isLoading}
               className={cn(
-                "inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-semibold tracking-wide transition-all",
+                "inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-semibold  transition-all",
                 "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:-translate-y-0.5 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70",
               )}
             >
@@ -148,7 +148,7 @@ function PasswordField({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-semibold tracking-tight text-foreground/85">
+      <span className="mb-2 block text-sm font-semibold  text-foreground/85">
         {label}
       </span>
       <div className="group flex items-center rounded-3xl border border-border bg-background shadow-sm transition-all focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15">
@@ -160,7 +160,7 @@ function PasswordField({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}
-          className="w-full bg-transparent px-3 py-3.5 text-sm font-medium text-foreground placeholder:text-foreground/30 focus:outline-none"
+          className="w-full bg-transparent px-3 py-3.5 text-sm font-semibold text-foreground placeholder:text-foreground/30 focus:outline-none"
         />
       </div>
     </label>

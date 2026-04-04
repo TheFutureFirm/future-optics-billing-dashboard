@@ -123,6 +123,7 @@ type RequestOptions<T> = {
   body?: unknown;
   query?: Record<string, string | number | boolean | undefined | null>;
   headers?: HeadersInit;
+  tenantId?: string | number;
   resource: string;
   normalize?: (data: unknown) => T;
 };
@@ -305,13 +306,14 @@ function extractErrorMessage(payload: unknown, status: number) {
 async function requestEkinpay<T>(
   scope: EkinpayScope,
   path: string,
-  { method = "GET", body, headers, query, resource, normalize }: RequestOptions<T>
+  { method = "GET", body, headers, query, tenantId, resource, normalize }: RequestOptions<T>
 ): Promise<ApiEnvelope<T>> {
   const response = await fetch(buildUrl(path, query), {
     method,
     headers: {
       Accept: "application/json",
       ...buildAuthHeaders(scope),
+      ...(tenantId ? { "x-tenant-id": String(tenantId), "x-company-id": String(tenantId) } : {}),
       ...(body ? { "Content-Type": "application/json" } : {}),
       ...headers,
     },
@@ -588,15 +590,17 @@ function normalizeGenericRecord(record: unknown) {
   return normalizeEntity(isObject(record) ? record : {});
 }
 
-export async function getAnalytics() {
+export async function getAnalytics(tenantId?: string | number) {
   return requestEkinpay("company", "/api/v1/analytics", {
+    tenantId,
     resource: "analytics",
     normalize: (data) => normalizeEntity(isObject(data) ? data : {}),
   });
 }
 
-export async function getCustomers(filters?: Record<string, unknown>) {
+export async function getCustomers(filters?: Record<string, unknown>, tenantId?: string | number) {
   const result = await requestEkinpay("company", "/api/v1/customers", {
+    tenantId,
     resource: "customers",
     query: filters as RequestOptions<unknown>["query"],
     normalize: (data) => normalizeCollection(data, normalizeCustomer),
@@ -667,8 +671,9 @@ export async function performCustomerAction(
   });
 }
 
-export async function getPackages() {
+export async function getPackages(tenantId?: string | number) {
   const result = await requestEkinpay("company", "/api/v1/packages", {
+    tenantId,
     resource: "packages",
     normalize: (data) => normalizeCollection(data, normalizePackage),
   });
@@ -680,8 +685,9 @@ export async function getPackages() {
   };
 }
 
-export async function getSites() {
+export async function getSites(tenantId?: string | number) {
   const result = await requestEkinpay("company", "/api/v1/sites", {
+    tenantId,
     resource: "sites",
     normalize: (data) => normalizeCollection(data, normalizeSite),
   });
@@ -693,13 +699,14 @@ export async function getSites() {
   };
 }
 
-export async function getTransactions(view: TransactionsView = "period") {
+export async function getTransactions(view: TransactionsView = "period", tenantId?: string | number) {
   const endpoint =
     view === "daily"
       ? "/api/v1/transactions/daily"
       : "/api/v1/transactions/period";
 
   const result = await requestEkinpay("company", endpoint, {
+    tenantId,
     resource: "transactions",
     normalize: (data) => normalizeCollection(data, normalizeTransaction),
   });
@@ -877,8 +884,9 @@ export async function getSystemTransactions() {
   };
 }
 
-export async function getRoles() {
+export async function getRoles(tenantId?: string | number) {
   const result = await requestEkinpay("superadmin", "/api/v1/roles", {
+    tenantId,
     resource: "roles",
     normalize: (data) => normalizeCollection(data, normalizeGenericRecord),
   });
@@ -890,10 +898,11 @@ export async function getRoles() {
   };
 }
 
-export async function createRole(payload: Record<string, unknown>) {
+export async function createRole(payload: Record<string, unknown>, tenantId?: string | number) {
   return requestEkinpay("superadmin", "/api/v1/roles", {
     method: "POST",
     body: payload,
+    tenantId,
     resource: "roles",
     normalize: normalizeGenericRecord,
   });
@@ -936,8 +945,9 @@ export async function getStaff() {
   };
 }
 
-export async function getCompanyStaff() {
+export async function getCompanyStaff(tenantId?: string | number) {
   const result = await requestEkinpay("company", "/api/v1/staff", {
+    tenantId,
     resource: "staff",
     normalize: (data) => normalizeCollection(data, normalizeGenericRecord),
   });
@@ -949,17 +959,19 @@ export async function getCompanyStaff() {
   };
 }
 
-export async function createCompanyStaff(payload: Record<string, unknown>) {
+export async function createCompanyStaff(payload: Record<string, unknown>, tenantId?: string | number) {
   return requestEkinpay("company", "/api/v1/staff", {
     method: "POST",
     body: payload,
+    tenantId,
     resource: "staff",
     normalize: normalizeGenericRecord,
   });
 }
 
-export async function getReferrals(scope: EkinpayScope = "company") {
+export async function getReferrals(scope: EkinpayScope = "company", tenantId?: string | number) {
   const result = await requestEkinpay(scope, "/api/v1/referrals", {
+    tenantId,
     resource: "referrals",
     normalize: (data) => normalizeCollection(data, normalizeGenericRecord),
   });
@@ -971,8 +983,9 @@ export async function getReferrals(scope: EkinpayScope = "company") {
   };
 }
 
-export async function getExpenses() {
+export async function getExpenses(tenantId?: string | number) {
   const result = await requestEkinpay("company", "/api/v1/expenses", {
+    tenantId,
     resource: "expenses",
     normalize: (data) => normalizeCollection(data, normalizeGenericRecord),
   });
@@ -984,17 +997,19 @@ export async function getExpenses() {
   };
 }
 
-export async function createExpense(payload: Record<string, unknown>) {
+export async function createExpense(payload: Record<string, unknown>, tenantId?: string | number) {
   return requestEkinpay("company", "/api/v1/expenses", {
     method: "POST",
     body: payload,
+    tenantId,
     resource: "expenses",
     normalize: normalizeGenericRecord,
   });
 }
 
-export async function getInvoices() {
+export async function getInvoices(tenantId?: string | number) {
   const result = await requestEkinpay("company", "/api/v1/invoices", {
+    tenantId,
     resource: "invoices",
     normalize: (data) => normalizeCollection(data, normalizeGenericRecord),
   });
@@ -1006,17 +1021,19 @@ export async function getInvoices() {
   };
 }
 
-export async function createInvoice(payload: Record<string, unknown>) {
+export async function createInvoice(payload: Record<string, unknown>, tenantId?: string | number) {
   return requestEkinpay("company", "/api/v1/invoices", {
     method: "POST",
     body: payload,
+    tenantId,
     resource: "invoices",
     normalize: normalizeGenericRecord,
   });
 }
 
-export async function getAcsClients() {
+export async function getAcsClients(tenantId?: string | number) {
   const result = await requestEkinpay("company", "/api/v1/acs-clients", {
+    tenantId,
     resource: "acs-clients",
     normalize: (data) => normalizeCollection(data, normalizeGenericRecord),
   });

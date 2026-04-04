@@ -76,7 +76,7 @@ export default function ReferralProgramPage() {
             <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-4 shrink-0 transition-transform group-hover:scale-110 duration-300 shadow-xl shadow-primary/5">
               <IconGift size={32} />
             </div>
-            <h2 className="text-2xl font-normal tracking-[0.12em] text-foreground mb-2">
+            <h2 className="text-2xl font-medium  text-foreground mb-2">
               Invite and Earn
             </h2>
             <p className="text-foreground/60 text-[14px] max-w-sm mb-6 leading-relaxed">
@@ -95,7 +95,7 @@ export default function ReferralProgramPage() {
                 className="rounded-lg h-9 px-4 bg-primary hover:bg-primary-hover text-white transition-all shadow-md flex gap-1.5 items-center"
               >
                 {copied ? <IconCheck size={16} /> : <IconCopy size={16} />}
-                <span className="text-[12px] uppercase tracking-[0.18em] font-normal">
+                <span className="text-[12px] uppercase font-medium">
                   {copied ? "Copied" : "Copy"}
                 </span>
               </Button>
@@ -104,7 +104,7 @@ export default function ReferralProgramPage() {
               <Button
                 variant="outline"
                 disabled
-                className="h-9 px-4 text-xs font-normal uppercase tracking-[0.18em] border-white/10 bg-white/5 text-foreground/80 hover:bg-white/10 transition-colors gap-2 shadow-sm"
+                className="h-9 px-4 text-xs font-medium uppercase border-white/10 bg-white/5 text-foreground/80 hover:bg-white/10 transition-colors gap-2 shadow-sm"
               >
                 <IconShare size={16} className="text-primary" /> Share on
                 Socials
@@ -117,10 +117,10 @@ export default function ReferralProgramPage() {
                 <IconUsersGroup size={24} />
               </div>
               <div>
-                <p className="text-[11px] font-normal text-foreground/50 uppercase tracking-[0.18em] mb-1">
+                <p className="text-[11px] font-medium text-foreground/50 uppercase mb-1">
                   Active Referrals
                 </p>
-                <h3 className="text-3xl font-mono font-normal text-foreground tracking-[0.06em]">
+                <h3 className="text-3xl font-mono font-medium text-foreground ">
                   {activeReferrals}
                 </h3>
               </div>
@@ -130,10 +130,10 @@ export default function ReferralProgramPage() {
                 <IconWallet size={24} />
               </div>
               <div>
-                <p className="text-[11px] font-normal text-foreground/50 uppercase tracking-[0.18em] mb-1">
+                <p className="text-[11px] font-medium text-foreground/50 uppercase mb-1">
                   Earned Commission
                 </p>
-                <h3 className="text-3xl font-mono font-normal text-foreground tracking-[0.06em]">
+                <h3 className="text-3xl font-mono font-medium text-foreground ">
                   <span className="text-lg text-primary mr-1">KES</span>
                   {earnedCommission.toLocaleString()}
                 </h3>
@@ -159,22 +159,22 @@ export default function ReferralProgramPage() {
             <table className="w-full text-left border-collapse min-w-[700px]">
               <thead>
                 <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Name
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Email
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Joined On
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em] text-right">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase text-right">
                     Commission
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Status
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Paid Out
                   </th>
                 </tr>
@@ -186,22 +186,22 @@ export default function ReferralProgramPage() {
                       key={referral._id || referral.id}
                       className="group hover:bg-white/5 transition-all duration-300"
                     >
-                      <td className="px-6 py-4 text-[13px] font-normal tracking-[0.08em] text-foreground">
+                      <td className="px-6 py-4 text-[13px] font-medium  text-foreground">
                         {referral.name}
                       </td>
-                      <td className="px-6 py-4 text-[13px] font-normal tracking-[0.08em] text-foreground/70">
+                      <td className="px-6 py-4 text-[13px] font-medium  text-foreground/70">
                         {referral.email}
                       </td>
                       <td className="px-6 py-4 text-[13px] font-mono text-foreground">
                         {referral.date || referral.createdAt || "-"}
                       </td>
-                      <td className="px-6 py-4 text-[13px] font-mono text-primary font-normal text-right">
+                      <td className="px-6 py-4 text-[13px] font-mono text-primary font-medium text-right">
                         KES {Number(referral.reward || 0).toLocaleString()}
                       </td>
                       <td className="px-6 py-4">
                         <span
                           className={cn(
-                            "inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[11px] font-normal border",
+                            "inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[11px] font-medium border",
                             String(referral.status || "").toLowerCase() ===
                               "active"
                               ? "bg-green-500/10 text-green-500 border-green-500/20"
@@ -214,7 +214,7 @@ export default function ReferralProgramPage() {
                       <td className="px-6 py-4">
                         <span
                           className={cn(
-                            "inline-flex items-center gap-1.5 text-[12px] font-normal tracking-[0.18em] uppercase",
+                            "inline-flex items-center gap-1.5 text-[12px] font-medium  uppercase",
                             referral.paid
                               ? "text-green-500"
                               : "text-foreground/40",

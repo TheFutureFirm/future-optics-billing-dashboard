@@ -57,7 +57,7 @@ export default function SitesPage() {
           rightElement={
             <Button
               onClick={() => refetch()}
-              className="h-10 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-5 shadow-lg shadow-primary/20 transition-all cursor-pointer"
+              className="h-10 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-medium uppercase gap-2 px-5 shadow-lg shadow-primary/20 transition-all cursor-pointer"
             >
               <IconRefresh size={18} /> Refresh Sites
             </Button>
@@ -69,19 +69,19 @@ export default function SitesPage() {
             <table className="w-full text-left border-collapse min-w-[900px]">
               <thead>
                 <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Site Name
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Location
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Connection
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Status
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em] text-center">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase text-center">
                     Action
                   </th>
                 </tr>
@@ -102,7 +102,7 @@ export default function SitesPage() {
                       key={item.id}
                       className="group hover:bg-primary/5 transition-all duration-300"
                     >
-                      <td className="px-6 py-4 text-[13px] md:text-[14px] font-normal text-foreground/90">
+                      <td className="px-6 py-4 text-[13px] md:text-[14px] font-medium text-foreground/90">
                         {item.name}
                       </td>
                       <td className="px-6 py-4 text-[13px] md:text-[14px] text-foreground/70">
@@ -114,7 +114,7 @@ export default function SitesPage() {
                       <td className="px-6 py-4">
                         <span
                           className={cn(
-                            "inline-flex items-center justify-center px-2 py-0.5 rounded text-[11px] font-normal border",
+                            "inline-flex items-center justify-center px-2 py-0.5 rounded text-[11px] font-medium border",
                             String(item.status || "")
                               .toLowerCase()
                               .includes("on") ||

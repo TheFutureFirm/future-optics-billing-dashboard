@@ -23,7 +23,7 @@ export function UnsupportedFeatureNotice({
         className,
       )}
     >
-      <p className="text-base font-normal tracking-[0.08em] text-foreground">
+      <p className="text-base font-medium  text-foreground">
         {title}
       </p>
       <p className="mt-2 leading-6">{description}</p>

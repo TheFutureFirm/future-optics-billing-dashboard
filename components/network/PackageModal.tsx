@@ -48,7 +48,7 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
 
   const Toggle = ({ name, label, checked }: { name: string, label: string, checked: boolean }) => (
     <div className="flex items-center justify-between py-2 border-b border-border/60 last:border-0">
-      <span className="text-[12px] font-medium text-foreground/80">{label}</span>
+      <span className="text-[12px] font-semibold text-foreground/80">{label}</span>
       <label className="relative inline-flex items-center cursor-pointer">
         <input type="checkbox" name={name} checked={checked} onChange={handleChange} className="sr-only peer" />
         <div className="w-9 h-5 bg-background/50 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary border border-white/10"></div>
@@ -62,7 +62,7 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Device <span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Device <span className="text-red-500">*</span></label>
             <select 
               name="device"
               required
@@ -75,7 +75,7 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
             </select>
           </div>
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Plan Name <span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Plan Name <span className="text-red-500">*</span></label>
             <input 
               name="planName"
               required
@@ -87,7 +87,7 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Plan Price <span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Plan Price <span className="text-red-500">*</span></label>
             <input 
               name="planPrice"
               type="number"
@@ -99,7 +99,7 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Plan Type <span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Plan Type <span className="text-red-500">*</span></label>
             <select 
               name="planType"
               required
@@ -113,7 +113,7 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Shared Users <span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Shared Users <span className="text-red-500">*</span></label>
             <input 
               name="sharedUsers"
               type="number"
@@ -126,7 +126,7 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
           </div>
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1.5">
-              <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Plan Validity <span className="text-red-500">*</span></label>
+              <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Plan Validity <span className="text-red-500">*</span></label>
               <input 
                 name="planValidity"
                 type="number"
@@ -138,7 +138,7 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Validity Unit <span className="text-red-500">*</span></label>
+              <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Validity Unit <span className="text-red-500">*</span></label>
               <select 
                 name="validityUnit"
                 required
@@ -156,7 +156,7 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
 
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1.5">
-              <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Download Speed <span className="text-red-500">*</span></label>
+              <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Download Speed <span className="text-red-500">*</span></label>
               <input 
                 name="downloadSpeed"
                 type="number"
@@ -168,7 +168,7 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Speed Unit <span className="text-red-500">*</span></label>
+              <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Speed Unit <span className="text-red-500">*</span></label>
               <select 
                 name="downloadSpeedUnit"
                 required
@@ -184,7 +184,7 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
 
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1.5">
-              <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Upload Speed <span className="text-red-500">*</span></label>
+              <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Upload Speed <span className="text-red-500">*</span></label>
               <input 
                 name="uploadSpeed"
                 type="number"
@@ -196,7 +196,7 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Speed Unit <span className="text-red-500">*</span></label>
+              <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Speed Unit <span className="text-red-500">*</span></label>
               <select 
                 name="uploadSpeedUnit"
                 required
@@ -217,7 +217,7 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
           
           <div className="grid grid-cols-2 gap-4 pt-3 pb-1 border-b border-border/60">
             <div className="space-y-1.5">
-              <label className="text-[12px] font-medium text-foreground/80">Tax Percentage (Optional)</label>
+              <label className="text-[12px] font-semibold text-foreground/80">Tax Percentage (Optional)</label>
               <input 
                 name="taxPercentage"
                 placeholder="16% VAT"
@@ -227,7 +227,7 @@ export function PackageModal({ isOpen, onClose, onSubmit, isLoading }: PackageMo
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-[12px] font-medium text-foreground/80">Tax Type (Optional)</label>
+              <label className="text-[12px] font-semibold text-foreground/80">Tax Type (Optional)</label>
               <select 
                 name="taxType"
                 value={formData.taxType}

@@ -73,7 +73,7 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1">
-            <label className="text-[12px] font-medium text-foreground/80">Device<span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80">Device<span className="text-red-500">*</span></label>
             <input
               type="text"
               value={formData.device}
@@ -83,7 +83,7 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
             />
           </div>
           <div className="space-y-1">
-            <label className="text-[12px] font-medium text-foreground/80">Plan Name<span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80">Plan Name<span className="text-red-500">*</span></label>
             <input
               type="text"
               value={formData.planName}
@@ -94,7 +94,7 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
           </div>
 
           <div className="space-y-1">
-            <label className="text-[12px] font-medium text-foreground/80">Plan Price<span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80">Plan Price<span className="text-red-500">*</span></label>
             <input
               type="number"
               value={formData.planPrice}
@@ -104,7 +104,7 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
             />
           </div>
           <div className="space-y-1">
-            <label className="text-[12px] font-medium text-foreground/80">Plan Type<span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80">Plan Type<span className="text-red-500">*</span></label>
             <select
               value={formData.planType}
               onChange={(e) => setFormData({ ...formData, planType: e.target.value })}
@@ -118,7 +118,7 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
 
           <div className="space-y-1 md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-1">
-              <label className="text-[12px] font-medium text-foreground/80">Shared Users<span className="text-red-500">*</span></label>
+              <label className="text-[12px] font-semibold text-foreground/80">Shared Users<span className="text-red-500">*</span></label>
               <input
                 type="number"
                 value={formData.sharedUsers}
@@ -128,7 +128,7 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
               />
             </div>
             <div className="space-y-1">
-              <label className="text-[12px] font-medium text-foreground/80">Plan Validity<span className="text-red-500">*</span></label>
+              <label className="text-[12px] font-semibold text-foreground/80">Plan Validity<span className="text-red-500">*</span></label>
               <input
                 type="number"
                 value={formData.planValidity}
@@ -138,7 +138,7 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
               />
             </div>
             <div className="space-y-1">
-              <label className="text-[12px] font-medium text-foreground/80">Validity Unit<span className="text-red-500">*</span></label>
+              <label className="text-[12px] font-semibold text-foreground/80">Validity Unit<span className="text-red-500">*</span></label>
               <select
                 value={formData.validityUnit}
                 onChange={(e) => setFormData({ ...formData, validityUnit: e.target.value })}
@@ -155,7 +155,7 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
 
           <div className="space-y-1 md:col-span-2 grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="space-y-1">
-              <label className="text-[12px] font-medium text-foreground/80">Download Speed<span className="text-red-500">*</span></label>
+              <label className="text-[12px] font-semibold text-foreground/80">Download Speed<span className="text-red-500">*</span></label>
               <input
                 type="number"
                 value={formData.downloadSpeed}
@@ -165,7 +165,7 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
               />
             </div>
             <div className="space-y-1">
-              <label className="text-[12px] font-medium text-foreground/80">Speed Unit<span className="text-red-500">*</span></label>
+              <label className="text-[12px] font-semibold text-foreground/80">Speed Unit<span className="text-red-500">*</span></label>
               <select
                 value={formData.downloadSpeedUnit}
                 onChange={(e) => setFormData({ ...formData, downloadSpeedUnit: e.target.value })}
@@ -176,7 +176,7 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
               </select>
             </div>
             <div className="space-y-1">
-              <label className="text-[12px] font-medium text-foreground/80">Upload Speed<span className="text-red-500">*</span></label>
+              <label className="text-[12px] font-semibold text-foreground/80">Upload Speed<span className="text-red-500">*</span></label>
               <input
                 type="number"
                 value={formData.uploadSpeed}
@@ -186,7 +186,7 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
               />
             </div>
             <div className="space-y-1">
-              <label className="text-[12px] font-medium text-foreground/80">Speed Unit<span className="text-red-500">*</span></label>
+              <label className="text-[12px] font-semibold text-foreground/80">Speed Unit<span className="text-red-500">*</span></label>
               <select
                 value={formData.uploadSpeedUnit}
                 onChange={(e) => setFormData({ ...formData, uploadSpeedUnit: e.target.value })}
@@ -209,7 +209,7 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
           </div>
 
           <div className="space-y-1">
-            <label className="text-[12px] font-medium text-foreground/80">Tax Percentage (Optional)</label>
+            <label className="text-[12px] font-semibold text-foreground/80">Tax Percentage (Optional)</label>
             <input
               type="number"
               value={formData.taxPercentage}
@@ -218,7 +218,7 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
             />
           </div>
           <div className="space-y-1">
-            <label className="text-[12px] font-medium text-foreground/80">Tax Type (Optional)</label>
+            <label className="text-[12px] font-semibold text-foreground/80">Tax Type (Optional)</label>
             <select
               value={formData.taxType}
               onChange={(e) => setFormData({ ...formData, taxType: e.target.value })}
@@ -251,14 +251,14 @@ export function EditPackageModal({ isOpen, onClose, onSubmit, isLoading, package
           <button
             type="button"
             onClick={onClose}
-            className="px-6 py-2 rounded-lg text-sm font-medium text-foreground bg-white/10 hover:bg-white/15 transition-colors"
+            className="px-6 py-2 rounded-lg text-sm font-semibold text-foreground bg-white/10 hover:bg-white/15 transition-colors"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={isLoading}
-            className="px-8 py-2 rounded-lg text-sm font-medium text-white bg-indigo-500 hover:bg-indigo-600 transition-colors shadow-lg shadow-indigo-500/20 disabled:opacity-50"
+            className="px-8 py-2 rounded-lg text-sm font-semibold text-white bg-indigo-500 hover:bg-indigo-600 transition-colors shadow-lg shadow-indigo-500/20 disabled:opacity-50"
           >
             {isLoading ? "Updating..." : "Update"}
           </button>

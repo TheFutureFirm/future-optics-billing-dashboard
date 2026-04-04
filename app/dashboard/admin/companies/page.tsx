@@ -1,6 +1,7 @@
 "use client";
 
 import React, { Fragment, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   IconBuildingSkyscraper,
   IconDotsVertical,
@@ -74,6 +75,7 @@ function companyStatusTone(status?: string) {
 }
 
 export default function AdminCompaniesPage() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [editor, setEditor] = useState<CompanyEditor | null>(null);
@@ -164,8 +166,11 @@ export default function AdminCompaniesPage() {
     try {
       const result = await impersonateCompany.mutateAsync(company.id);
       toast.success(`Impersonation ready for ${company.name}`, {
-        description: result?.message || "Ekinpay accepted the impersonation request.",
+        description: result?.message || "Workspace context is being updated. Redirecting...",
       });
+      
+      // Redirect to the dashboard with proxy params to trigger proxied layout and data scoping
+      router.push(`/dashboard?proxyId=${company.id}&proxyCompany=${encodeURIComponent(company.name)}`);
     } catch (error) {
       toast.error("Unable to impersonate company", {
         description: error instanceof Error ? error.message : "An unexpected error occurred",
@@ -191,7 +196,7 @@ export default function AdminCompaniesPage() {
           rightElement={
             <Button
               onClick={() => setEditor(emptyEditor)}
-              className="h-10 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-normal uppercase tracking-wide gap-2 px-4 shadow-lg shadow-primary/20 transition-all cursor-pointer"
+              className="h-10 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-medium uppercase gap-2 px-4 shadow-lg shadow-primary/20 transition-all cursor-pointer"
             >
               <IconPlus size={18} /> New Company
             </Button>
@@ -215,13 +220,13 @@ export default function AdminCompaniesPage() {
                   <div className="flex flex-wrap gap-2">
                     <span
                       className={cn(
-                        "text-[10px] font-normal uppercase tracking-wide px-2.5 py-1 rounded-md border",
+                        "text-[10px] font-medium uppercase px-2.5 py-1 rounded-md border",
                         company.plan ? "bg-primary/10 text-primary border-primary/20" : "bg-white/5 text-foreground/60 border-white/10"
                       )}
                     >
                       {company.plan || "No plan"}
                     </span>
-                    <span className={cn("text-[10px] font-normal uppercase tracking-wide px-2.5 py-1 rounded-md border", companyStatusTone(company.status))}>
+                    <span className={cn("text-[10px] font-medium uppercase px-2.5 py-1 rounded-md border", companyStatusTone(company.status))}>
                       {companyStatusLabel(company.status)}
                     </span>
                   </div>
@@ -248,7 +253,7 @@ export default function AdminCompaniesPage() {
                                 className={cn(active ? "bg-white/5" : "", "group flex w-full items-center gap-3 px-4 py-2 text-sm text-foreground/80 transition-colors cursor-pointer")}
                               >
                                 <IconLogin size={16} className="text-primary" />
-                                <span className="font-normal tracking-wide">Login as Company</span>
+                                <span className="font-medium ">Login as Company</span>
                               </button>
                             )}
                           </Menu.Item>
@@ -269,7 +274,7 @@ export default function AdminCompaniesPage() {
                                 className={cn(active ? "bg-white/5" : "", "group flex w-full items-center gap-3 px-4 py-2 text-sm text-foreground/80 transition-colors cursor-pointer")}
                               >
                                 <IconEdit size={16} className="text-foreground/50" />
-                                <span className="font-normal tracking-wide">Edit Details</span>
+                                <span className="font-medium ">Edit Details</span>
                               </button>
                             )}
                           </Menu.Item>
@@ -300,7 +305,7 @@ export default function AdminCompaniesPage() {
                                   }}
                                   className="group flex w-full items-center gap-3 px-4 py-2 text-sm text-foreground/80 transition-colors cursor-pointer hover:bg-white/5"
                                 >
-                                  <span className="font-normal tracking-wide">
+                                  <span className="font-medium ">
                                     {nextStatus === "active"
                                       ? "Activate Company"
                                       : "Suspend Company"}
@@ -318,7 +323,7 @@ export default function AdminCompaniesPage() {
                                 className={cn(active ? "bg-rose-500/10 text-rose-500" : "text-rose-500", "group flex w-full items-center gap-3 px-4 py-2 text-sm transition-colors cursor-pointer")}
                               >
                                 <IconTrash size={16} />
-                                <span className="font-normal tracking-wide">Delete Company</span>
+                                <span className="font-medium ">Delete Company</span>
                               </button>
                             )}
                           </Menu.Item>
@@ -332,7 +337,7 @@ export default function AdminCompaniesPage() {
                   <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20 mb-4 shadow-sm group-hover:scale-105 transition-transform">
                     <IconBuildingSkyscraper className="text-primary" size={32} stroke={1.5} />
                   </div>
-                  <h3 className="text-lg font-normal tracking-wide text-foreground mb-1">{company.name}</h3>
+                  <h3 className="text-lg font-medium  text-foreground mb-1">{company.name}</h3>
                   <p className="text-xs text-foreground/50 mb-0.5">{company.email || "No email"}</p>
                   <p className="text-xs text-foreground/50">{company.phone || "No phone"}</p>
                 </div>
@@ -340,15 +345,15 @@ export default function AdminCompaniesPage() {
                 <div className="mt-8 space-y-5">
                   <div className="grid grid-cols-3 gap-2 border-t border-border/60 pt-4">
                     <div className="text-center">
-                      <p className="text-[10px] text-foreground/40 uppercase tracking-[0.18em] mb-1">Expiry</p>
+                      <p className="text-[10px] text-foreground/40 uppercase mb-1">Expiry</p>
                       <p className="text-xs font-mono text-foreground/80">{company.expiry || "N/A"}</p>
                     </div>
                     <div className="text-center border-x border-border/60">
-                      <p className="text-[10px] text-foreground/40 uppercase tracking-[0.18em] mb-1">Users</p>
+                      <p className="text-[10px] text-foreground/40 uppercase mb-1">Users</p>
                       <p className="text-xs font-mono text-foreground/80">{Number(company.users || 0).toLocaleString()}</p>
                     </div>
                     <div className="text-center">
-                      <p className="text-[10px] text-foreground/40 uppercase tracking-[0.18em] mb-1">Owner</p>
+                      <p className="text-[10px] text-foreground/40 uppercase mb-1">Owner</p>
                       <p className="text-xs font-mono text-foreground/80">{company.adminName || "N/A"}</p>
                     </div>
                   </div>
@@ -359,7 +364,7 @@ export default function AdminCompaniesPage() {
         ) : (
           <div className="flex flex-col items-center justify-center py-24 rounded-3xl border border-dashed border-white/10 bg-card/20 backdrop-blur-sm">
             <IconBuildingSkyscraper size={48} stroke={1.5} className="text-primary/40 mb-4" />
-            <p className="text-sm font-normal tracking-wide text-foreground/60">
+            <p className="text-sm font-medium  text-foreground/60">
               No companies found matching your query.
             </p>
           </div>
@@ -385,38 +390,38 @@ export default function AdminCompaniesPage() {
             <form onSubmit={handleSaveCompany} className="space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="space-y-2">
-                  <label className="text-xs font-normal uppercase tracking-wide text-foreground/60">Company Name</label>
+                  <label className="text-xs font-medium uppercase text-foreground/60">Company Name</label>
                   <input required type="text" value={editor.name} onChange={(event) => setEditor({ ...editor, name: event.target.value })} className={inputClass} />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-normal uppercase tracking-wide text-foreground/60">Admin Email</label>
+                  <label className="text-xs font-medium uppercase text-foreground/60">Admin Email</label>
                   <input required type="email" value={editor.email} onChange={(event) => setEditor({ ...editor, email: event.target.value })} className={inputClass} />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-normal uppercase tracking-wide text-foreground/60">Support Phone</label>
+                  <label className="text-xs font-medium uppercase text-foreground/60">Support Phone</label>
                   <input required type="text" value={editor.phone} onChange={(event) => setEditor({ ...editor, phone: event.target.value })} className={inputClass} />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-normal uppercase tracking-wide text-foreground/60">HQ Location</label>
+                  <label className="text-xs font-medium uppercase text-foreground/60">HQ Location</label>
                   <input type="text" value={editor.location} onChange={(event) => setEditor({ ...editor, location: event.target.value })} className={inputClass} />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-normal uppercase tracking-wide text-foreground/60">Owner Fullname</label>
+                  <label className="text-xs font-medium uppercase text-foreground/60">Owner Fullname</label>
                   <input required type="text" value={editor.adminName} onChange={(event) => setEditor({ ...editor, adminName: event.target.value })} className={inputClass} />
                 </div>
                 {!editor.id ? (
                   <div className="space-y-2">
-                    <label className="text-xs font-normal uppercase tracking-wide text-foreground/60">Initial Password</label>
+                    <label className="text-xs font-medium uppercase text-foreground/60">Initial Password</label>
                     <input required type="password" value={editor.password} onChange={(event) => setEditor({ ...editor, password: event.target.value })} className={inputClass} />
                   </div>
                 ) : null}
               </div>
 
               <div className="pt-4 flex items-center justify-end gap-3 border-t border-border/60 mt-6">
-                <Button type="button" variant="outline" onClick={() => setEditor(null)} className="h-10 rounded-xl border-white/10 bg-transparent text-xs uppercase tracking-[0.18em] cursor-pointer">
+                <Button type="button" variant="outline" onClick={() => setEditor(null)} className="h-10 rounded-xl border-white/10 bg-transparent text-xs uppercase cursor-pointer">
                   Cancel
                 </Button>
-                <Button type="submit" className="h-10 rounded-xl bg-primary hover:bg-primary/90 text-white text-xs uppercase tracking-[0.18em] cursor-pointer px-6 shadow-lg shadow-primary/20">
+                <Button type="submit" className="h-10 rounded-xl bg-primary hover:bg-primary/90 text-white text-xs uppercase cursor-pointer px-6 shadow-lg shadow-primary/20">
                   {editor.id ? "Save Changes" : "Provision Workspace"}
                 </Button>
               </div>

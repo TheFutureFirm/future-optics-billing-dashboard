@@ -101,10 +101,10 @@ export default function ExpensesPage() {
             <div className="absolute top-4 right-4 p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/20">
               <IconReceipt size={22} />
             </div>
-            <p className="text-[13px] font-normal text-foreground/60 tracking-[0.12em] uppercase">
+            <p className="text-[13px] font-medium text-foreground/60  uppercase">
               Total Expenses
             </p>
-            <h3 className="text-3xl font-mono font-normal tracking-[0.06em] text-foreground">
+            <h3 className="text-3xl font-mono font-medium  text-foreground">
               {filteredEntries.length}
             </h3>
           </div>
@@ -112,10 +112,10 @@ export default function ExpensesPage() {
             <div className="absolute top-4 right-4 p-2.5 rounded-xl bg-green-500/10 text-green-500 border border-green-500/20">
               <IconCurrencyDollar size={22} />
             </div>
-            <p className="text-[13px] font-normal text-foreground/60 tracking-[0.12em] uppercase">
+            <p className="text-[13px] font-medium text-foreground/60  uppercase">
               Total Amount
             </p>
-            <h3 className="text-3xl font-mono font-normal tracking-[0.06em] text-foreground">
+            <h3 className="text-3xl font-mono font-medium  text-foreground">
               {totalAmount.toLocaleString(undefined, {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2,
@@ -139,13 +139,13 @@ export default function ExpensesPage() {
               <Button
                 disabled
                 variant="outline"
-                className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-4 transition-all"
+                className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-medium uppercase gap-2 px-4 transition-all"
               >
                 <IconDownload size={18} /> Export
               </Button>
               <Button
                 onClick={() => setIsModalOpen(true)}
-                className="h-10 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-normal uppercase tracking-[0.18em] py-2 gap-2 px-5 shadow-lg shadow-primary/20 transition-all cursor-pointer"
+                className="h-10 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-medium uppercase py-2 gap-2 px-5 shadow-lg shadow-primary/20 transition-all cursor-pointer"
               >
                 <IconPlus size={18} /> Create Expense
               </Button>
@@ -157,16 +157,16 @@ export default function ExpensesPage() {
             <table className="w-full text-left border-collapse min-w-[900px]">
               <thead>
                 <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Title
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Date
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Amount
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Description
                   </th>
                 </tr>
@@ -187,7 +187,7 @@ export default function ExpensesPage() {
                       key={item._id || item.id}
                       className="group hover:bg-primary/5 transition-all duration-300 cursor-pointer"
                     >
-                      <td className="px-6 py-4 text-[13px] md:text-sm font-normal text-foreground group-hover:text-primary transition-colors">
+                      <td className="px-6 py-4 text-[13px] md:text-sm font-medium text-foreground group-hover:text-primary transition-colors">
                         {item.title}
                       </td>
                       <td className="px-6 py-4 text-[13px] md:text-sm font-mono text-foreground/70">
@@ -199,7 +199,7 @@ export default function ExpensesPage() {
                           maximumFractionDigits: 2,
                         })}
                       </td>
-                      <td className="px-6 py-4 text-[13px] md:text-sm font-normal text-foreground/60">
+                      <td className="px-6 py-4 text-[13px] md:text-sm font-medium text-foreground/60">
                         {item.description || item.desc || "-"}
                       </td>
                     </tr>

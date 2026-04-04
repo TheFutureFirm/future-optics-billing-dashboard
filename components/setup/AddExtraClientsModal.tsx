@@ -29,12 +29,12 @@ export function AddExtraClientsModal({ isOpen, onClose, onSubmit, isLoading }: A
     <Modal isOpen={isOpen} onClose={onClose} title="Add Extra Clients" size="sm">
       <form onSubmit={handleSubmit} className="space-y-5">
         
-        <div className="text-sm font-medium text-foreground/80">
-          Current Plan: <span className="font-medium text-foreground">Annual unlimited</span>
+        <div className="text-sm font-semibold text-foreground/80">
+          Current Plan: <span className="font-semibold text-foreground">Annual unlimited</span>
         </div>
 
         <div className="space-y-1.5 flex flex-col">
-          <label className="text-[12px] font-medium text-foreground/80">Number of Additional Clients</label>
+          <label className="text-[12px] font-semibold text-foreground/80">Number of Additional Clients</label>
           <div className="flex gap-2">
             <input 
               type="number"
@@ -56,14 +56,14 @@ export function AddExtraClientsModal({ isOpen, onClose, onSubmit, isLoading }: A
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80">Total Cost for Additional Clients:</label>
-          <div className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-[14px] text-foreground font-mono font-medium">
+          <label className="text-[12px] font-semibold text-foreground/80">Total Cost for Additional Clients:</label>
+          <div className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-[14px] text-foreground font-mono font-semibold">
             KES {calculatedCost}
           </div>
         </div>
 
         <div className="space-y-1.5 pt-2 border-t border-border/60 mt-4">
-          <label className="text-[12px] font-medium text-foreground/80">Mpesa Phone Number <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80">Mpesa Phone Number <span className="text-red-500">*</span></label>
           <input 
             type="tel"
             required

@@ -75,14 +75,14 @@ export default function ACSManagementPage() {
               <div className="p-2.5 bg-primary/10 text-primary rounded-xl">
                 <IconRouter size={20} />
               </div>
-              <span className="text-[11px] font-normal bg-green-500/10 text-green-500 px-2 py-0.5 rounded uppercase tracking-[0.18em]">
+              <span className="text-[11px] font-medium bg-green-500/10 text-green-500 px-2 py-0.5 rounded uppercase ">
                 Live
               </span>
             </div>
-            <h3 className="text-3xl font-mono font-normal tracking-[0.06em] text-foreground mb-1">
+            <h3 className="text-3xl font-mono font-medium  text-foreground mb-1">
               {entries.length}
             </h3>
-            <p className="text-[13px] font-normal text-foreground/60 uppercase tracking-[0.12em]">
+            <p className="text-[13px] font-medium text-foreground/60 uppercase ">
               Total Managed CPEs
             </p>
           </div>
@@ -92,10 +92,10 @@ export default function ACSManagementPage() {
                 <IconActivity size={20} />
               </div>
             </div>
-            <h3 className="text-3xl font-mono font-normal tracking-[0.06em] text-foreground mb-1">
+            <h3 className="text-3xl font-mono font-medium  text-foreground mb-1">
               {onlineCount}
             </h3>
-            <p className="text-[13px] font-normal text-foreground/60 uppercase tracking-[0.12em]">
+            <p className="text-[13px] font-medium text-foreground/60 uppercase ">
               Online Nodes
             </p>
           </div>
@@ -105,10 +105,10 @@ export default function ACSManagementPage() {
                 <IconCloudDownload size={20} />
               </div>
             </div>
-            <h3 className="text-3xl font-mono font-normal tracking-[0.06em] text-foreground mb-1">
+            <h3 className="text-3xl font-mono font-medium  text-foreground mb-1">
               {pendingUpgrades}
             </h3>
-            <p className="text-[13px] font-normal text-foreground/60 uppercase tracking-[0.12em]">
+            <p className="text-[13px] font-medium text-foreground/60 uppercase ">
               Pending FW Upgrades
             </p>
           </div>
@@ -117,7 +117,7 @@ export default function ACSManagementPage() {
               size={32}
               className="text-white mb-2 group-hover:rotate-90 transition-transform duration-500"
             />
-            <h3 className="text-lg font-normal tracking-[0.12em] text-white">Global Policy</h3>
+            <h3 className="text-lg font-medium  text-white">Global Policy</h3>
             <p className="text-xs text-white/80 mt-1">
               Mass configure TR-069 nodes
             </p>
@@ -144,7 +144,7 @@ export default function ACSManagementPage() {
             <Button
               variant="outline"
               disabled
-              className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-4 transition-all"
+              className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-medium uppercase gap-2 px-4 transition-all"
             >
               <IconCloudDownload size={18} /> Push Firmware
             </Button>
@@ -156,28 +156,28 @@ export default function ACSManagementPage() {
             <table className="w-full text-left border-collapse min-w-[950px]">
               <thead>
                 <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     MAC Address
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Customer
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     IP Address
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Uptime
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Firmware
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Last Sync
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Status
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em] text-center">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase text-center">
                     Action
                   </th>
                 </tr>
@@ -201,7 +201,7 @@ export default function ACSManagementPage() {
                       <td className="px-6 py-4 text-[13px] md:text-sm font-mono text-primary group-hover:underline cursor-pointer">
                         {item.mac || "N/A"}
                       </td>
-                      <td className="px-6 py-4 text-[13px] md:text-sm font-normal text-foreground">
+                      <td className="px-6 py-4 text-[13px] md:text-sm font-medium text-foreground">
                         {item.customer || "Unknown customer"}
                       </td>
                       <td className="px-6 py-4 text-[13px] md:text-sm font-mono text-foreground/70">
@@ -221,7 +221,7 @@ export default function ACSManagementPage() {
                       <td className="px-6 py-4">
                         <span
                           className={cn(
-                            "inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[11px] font-normal border",
+                            "inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[11px] font-medium border",
                             String(item.status || "").toLowerCase() === "online"
                               ? "bg-green-500/10 text-green-500 border-green-500/20"
                               : "bg-red-500/10 text-red-500 border-red-500/20",

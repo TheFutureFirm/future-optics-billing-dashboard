@@ -133,7 +133,7 @@ export default function ProfilePage() {
                     className="border-2 border-primary shadow-xl shadow-primary/15"
                   />
                 </div>
-                <h2 className="text-lg font-normal tracking-[0.12em] text-foreground relative z-10">
+                <h2 className="text-lg font-medium  text-foreground relative z-10">
                   {formData.fullName ||
                     currentUser?.username ||
                     "No profile yet"}
@@ -148,12 +148,12 @@ export default function ProfilePage() {
 
               <div className="bg-card border border-white/10 rounded-2xl p-6 shadow-sm space-y-4">
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-[11px] font-normal uppercase tracking-wide text-foreground/50">
+                  <h3 className="text-[11px] font-medium uppercase text-foreground/50">
                     Account Overview
                   </h3>
                   <button
                     onClick={() => void refetch()}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-normal tracking-[0.08em] text-foreground/70 transition-colors hover:text-primary"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium  text-foreground/70 transition-colors hover:text-primary"
                   >
                     <IconRefresh
                       size={14}
@@ -165,13 +165,13 @@ export default function ProfilePage() {
                 <div className="space-y-3 text-sm">
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-foreground/50">Username</span>
-                    <span className="font-normal text-foreground font-mono">
+                    <span className="font-medium text-foreground font-mono">
                       @{currentUser?.username || "session"}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-foreground/50">Display Name</span>
-                    <span className="font-normal text-foreground truncate">
+                    <span className="font-medium text-foreground truncate">
                       {currentUser?.fullName ||
                         currentUser?.username ||
                         "Unknown"}
@@ -179,13 +179,13 @@ export default function ProfilePage() {
                   </div>
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-foreground/50">Access Level</span>
-                    <span className="font-normal text-foreground uppercase tracking-[0.12em]">
+                    <span className="font-medium text-foreground uppercase ">
                       {currentUser?.role || "member"}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-foreground/50">Refresh State</span>
-                    <span className="font-normal text-foreground">
+                    <span className="font-medium text-foreground">
                       {isFetching ? "Refreshing" : "Current"}
                     </span>
                   </div>
@@ -197,7 +197,7 @@ export default function ProfilePage() {
               <div className="bg-card border border-white/10 rounded-2xl p-6 shadow-sm space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <label className="space-y-2">
-                    <span className="text-xs font-normal text-foreground/60 uppercase tracking-wide flex items-center gap-2">
+                    <span className="text-xs font-medium text-foreground/60 uppercase flex items-center gap-2">
                       <IconUser size={14} /> Full Name
                     </span>
                     <input
@@ -214,7 +214,7 @@ export default function ProfilePage() {
                   </label>
 
                   <label className="space-y-2">
-                    <span className="text-xs font-normal text-foreground/60 uppercase tracking-wide flex items-center gap-2">
+                    <span className="text-xs font-medium text-foreground/60 uppercase flex items-center gap-2">
                       <IconAt size={14} /> Username
                     </span>
                     <input
@@ -226,7 +226,7 @@ export default function ProfilePage() {
                   </label>
 
                   <label className="space-y-2">
-                    <span className="text-xs font-normal text-foreground/60 uppercase tracking-wide flex items-center gap-2">
+                    <span className="text-xs font-medium text-foreground/60 uppercase flex items-center gap-2">
                       <IconMail size={14} /> Email Address
                     </span>
                     <input
@@ -243,7 +243,7 @@ export default function ProfilePage() {
                   </label>
 
                   <label className="space-y-2">
-                    <span className="text-xs font-normal text-foreground/60 uppercase tracking-wide flex items-center gap-2">
+                    <span className="text-xs font-medium text-foreground/60 uppercase flex items-center gap-2">
                       <IconPhone size={14} /> Phone Number
                     </span>
                     <input
@@ -260,16 +260,16 @@ export default function ProfilePage() {
                   </label>
 
                   <label className="space-y-2 sm:col-span-2">
-                    <span className="text-xs font-normal text-foreground/60 uppercase tracking-wide flex items-center gap-2">
+                    <span className="text-xs font-medium text-foreground/60 uppercase flex items-center gap-2">
                       <IconShield size={14} /> Role
                     </span>
                     <input
                       type="text"
                       value={currentUser?.role || ""}
                       disabled
-                      className="w-full bg-background/30 border border-white/10 rounded-xl px-4 py-3 text-sm text-foreground/50 cursor-not-allowed uppercase tracking-wide"
+                      className="w-full bg-background/30 border border-white/10 rounded-xl px-4 py-3 text-sm text-foreground/50 cursor-not-allowed uppercase "
                     />
-                    <p className="text-[11px] font-normal tracking-[0.08em] text-foreground/45">
+                    <p className="text-[11px] font-medium  text-foreground/45">
                       Access level is managed by administrators and reflected here automatically.
                     </p>
                   </label>
@@ -283,7 +283,7 @@ export default function ProfilePage() {
                   <button
                     onClick={() => void handleSave()}
                     disabled={updateProfile.isPending || !isDirty}
-                    className="bg-primary hover:bg-primary-hover text-white px-6 py-2 rounded-xl text-xs font-normal uppercase tracking-wide gap-2 flex items-center transition-all shadow-lg shadow-primary/20 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                    className="bg-primary hover:bg-primary-hover text-white px-6 py-2 rounded-xl text-xs font-medium uppercase gap-2 flex items-center transition-all shadow-lg shadow-primary/20 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <IconDeviceFloppy size={18} />
                     {updateProfile.isPending ? "Saving..." : "Save Changes"}

@@ -5,7 +5,8 @@ export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const view = searchParams.get("view") === "daily" ? "daily" : "period";
-    const result = await getTransactions(view);
+    const proxyId = req.headers.get("x-proxy-company-id");
+    const result = await getTransactions(view, proxyId || undefined);
     return NextResponse.json(result);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to fetch transactions";

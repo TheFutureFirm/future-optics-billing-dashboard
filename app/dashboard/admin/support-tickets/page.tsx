@@ -329,10 +329,10 @@ export default function AdminSupportTicketsPage() {
                 <stat.icon size={20} className={stat.color} stroke={1.5} />
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-wide text-foreground/40 font-medium mb-0.5">
+                <p className="text-[10px] uppercase text-foreground/40 font-semibold mb-0.5">
                   {stat.label}
                 </p>
-                <p className="text-2xl font-mono font-medium text-foreground">
+                <p className="text-2xl font-mono font-semibold text-foreground">
                   {stat.value}
                 </p>
               </div>
@@ -353,7 +353,7 @@ export default function AdminSupportTicketsPage() {
           >
             <div className="p-4 border-b border-border/60 space-y-3 shrink-0">
               <div className="flex items-center justify-between">
-                <h3 className="text-[13px] font-medium tracking-wide text-foreground flex items-center gap-2">
+                <h3 className="text-[13px] font-semibold  text-foreground flex items-center gap-2">
                   <IconHistory size={16} className="text-primary" /> Queue
                 </h3>
                 <span className="text-[11px] font-mono bg-white/5 text-foreground/40 px-2 py-0.5 rounded-md border border-border/60">
@@ -376,7 +376,7 @@ export default function AdminSupportTicketsPage() {
                     key={s}
                     onClick={() => setStatusFilter(s)}
                     className={cn(
-                      "flex-1 h-8 text-[11px] font-medium rounded-lg uppercase tracking-wider transition-all cursor-pointer",
+                      "flex-1 h-8 text-[11px] font-semibold rounded-lg uppercase r transition-all cursor-pointer",
                       statusFilter === s
                         ? "bg-white/10 text-foreground shadow-sm"
                         : "text-foreground/40 hover:text-foreground/60",
@@ -421,7 +421,7 @@ export default function AdminSupportTicketsPage() {
                       <div className="flex items-start justify-between gap-2 mb-1.5">
                         <span
                           className={cn(
-                            "text-[13px] font-medium truncate",
+                            "text-[13px] font-semibold truncate",
                             isActive
                               ? "text-primary"
                               : "text-foreground/90 group-hover:text-foreground",
@@ -442,7 +442,7 @@ export default function AdminSupportTicketsPage() {
                         <div className="flex items-center gap-1.5">
                           <span
                             className={cn(
-                              "text-[9px] uppercase tracking-wide px-1.5 py-0.5 rounded border",
+                              "text-[9px] uppercase px-1.5 py-0.5 rounded border",
                               getPriorityStyle(priority),
                             )}
                           >
@@ -450,7 +450,7 @@ export default function AdminSupportTicketsPage() {
                           </span>
                           <span
                             className={cn(
-                              "text-[9px] uppercase tracking-wide px-1.5 py-0.5 rounded border",
+                              "text-[9px] uppercase px-1.5 py-0.5 rounded border",
                               getStatusStyle(thread.status),
                             )}
                           >
@@ -463,7 +463,7 @@ export default function AdminSupportTicketsPage() {
                             : "--"}
                         </span>
                       </div>
-                      <p className="text-[10px] text-foreground/30 mt-2 font-medium">
+                      <p className="text-[10px] text-foreground/30 mt-2 font-semibold">
                         {companyName}
                       </p>
                     </button>
@@ -512,7 +512,7 @@ export default function AdminSupportTicketsPage() {
                       )}
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-sm font-medium text-foreground truncate tracking-wide">
+                      <h3 className="text-sm font-semibold text-foreground truncate ">
                         {activeThread.subject}
                       </h3>
                       <div className="flex items-center gap-1.5 mt-0.5 text-[10px] text-foreground/40 font-mono">
@@ -708,7 +708,7 @@ export default function AdminSupportTicketsPage() {
                   <IconHeadset size={40} stroke={1} />
                 </div>
                 <div className="space-y-2">
-                  <h2 className="text-xl font-medium text-foreground tracking-wide">
+                  <h2 className="text-xl font-semibold text-foreground ">
                     Support Command Center
                   </h2>
                   <p className="max-w-xs text-sm text-foreground/40 leading-relaxed">
@@ -716,7 +716,7 @@ export default function AdminSupportTicketsPage() {
                     support session.
                   </p>
                 </div>
-                <div className="flex items-center gap-2 text-[10px] uppercase font-medium tracking-wide text-primary animate-pulse">
+                <div className="flex items-center gap-2 text-[10px] uppercase font-semibold  text-primary animate-pulse">
                   <IconArrowRight size={14} /> Choose a thread
                 </div>
               </div>

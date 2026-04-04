@@ -1,1 +1,1 @@
-export { GET, PATCH, DELETE } from "@/app/api/vouchers/[id]/route";
+export { GET, DELETE } from "@/app/api/vouchers/[id]/route";

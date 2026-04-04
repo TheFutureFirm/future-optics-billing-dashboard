@@ -158,7 +158,7 @@ export default function AdminPlansPage() {
           rightElement={
             <Button
               onClick={() => setEditor(toEditor())}
-              className="h-10 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-medium uppercase tracking-wider gap-2 px-4 shadow-lg shadow-primary/20 transition-all cursor-pointer"
+              className="h-10 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-semibold uppercase r gap-2 px-4 shadow-lg shadow-primary/20 transition-all cursor-pointer"
             >
               <IconPlus size={18} /> Create New Plan
             </Button>
@@ -181,18 +181,18 @@ export default function AdminPlansPage() {
                 <div className="absolute -z-10 inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-700 blur-2xl bg-primary" />
 
                 <div className="flex items-start justify-between mb-8 relative z-10">
-                  <span className="text-[10px] font-medium uppercase tracking-wide px-3 py-1.5 rounded-lg border backdrop-blur-md shadow-sm bg-primary/10 text-primary border-primary/20">
+                  <span className="text-[10px] font-semibold uppercase px-3 py-1.5 rounded-lg border backdrop-blur-md shadow-sm bg-primary/10 text-primary border-primary/20">
                     {plan.name}
                   </span>
 
                   <div className="text-right">
                     <div className="flex items-end justify-end gap-1 mb-1">
-                      <span className="text-xs font-medium tracking-wide text-primary/70 mb-1">KES</span>
-                      <span className="text-[28px] leading-none font-medium tracking-wide font-mono text-white">
+                      <span className="text-xs font-semibold  text-primary/70 mb-1">KES</span>
+                      <span className="text-[28px] leading-none font-semibold  font-mono text-white">
                         {Number(plan.price || 0).toLocaleString()}
                       </span>
                     </div>
-                    <span className="text-[11px] font-medium text-foreground/40 uppercase tracking-wide">
+                    <span className="text-[11px] font-semibold text-foreground/40 uppercase ">
                       /{plan.duration || 1} month
                     </span>
                   </div>
@@ -203,7 +203,7 @@ export default function AdminPlansPage() {
                     <div className="shrink-0 p-1 rounded-full bg-primary/10 text-primary">
                       <IconCheck size={14} stroke={3} />
                     </div>
-                    <span className="text-[13px] font-medium text-foreground/80 tracking-wide">
+                    <span className="text-[13px] font-semibold text-foreground/80 ">
                       Visible: {plan.isVisible ? "Yes" : "No"}
                     </span>
                   </div>
@@ -215,7 +215,7 @@ export default function AdminPlansPage() {
                         <IconCheck size={14} stroke={3} />
                       )}
                     </div>
-                    <span className="text-[13px] font-medium tracking-wide text-foreground/80">
+                    <span className="text-[13px] font-semibold  text-foreground/80">
                       {Number(plan.maxCustomers || 0) < 0
                         ? "Unlimited customers"
                         : `${Number(plan.maxCustomers || 0).toLocaleString()} customer limit`}
@@ -225,7 +225,7 @@ export default function AdminPlansPage() {
                     <div className="shrink-0 p-1 rounded-full bg-primary/10 text-primary">
                       <IconCheck size={14} stroke={3} />
                     </div>
-                    <span className="text-[13px] font-medium text-foreground/80 tracking-wide">
+                    <span className="text-[13px] font-semibold text-foreground/80 ">
                       {Number(plan.companyCount || 0).toLocaleString()} companies assigned
                     </span>
                   </div>
@@ -239,7 +239,7 @@ export default function AdminPlansPage() {
                   <div className="flex items-center justify-between gap-3 opacity-60 group-hover:opacity-100 transition-opacity duration-300">
                     <button
                       onClick={() => setEditor(toEditor(plan))}
-                      className="flex-1 h-11 flex items-center justify-center gap-2 rounded-xl bg-white/5 border border-border/60 text-foreground hover:bg-white/10 hover:text-white transition-all cursor-pointer font-medium text-xs uppercase tracking-wider"
+                      className="flex-1 h-11 flex items-center justify-center gap-2 rounded-xl bg-white/5 border border-border/60 text-foreground hover:bg-white/10 hover:text-white transition-all cursor-pointer font-semibold text-xs uppercase r"
                     >
                       <IconEdit size={16} /> Edit
                     </button>
@@ -257,7 +257,7 @@ export default function AdminPlansPage() {
         ) : (
           <div className="flex flex-col items-center justify-center py-24 rounded-3xl border border-dashed border-white/10 bg-card/20 backdrop-blur-sm">
             <IconPackage size={48} stroke={1.5} className="text-primary/40 mb-4" />
-            <p className="text-sm font-medium tracking-wide text-foreground/60">
+            <p className="text-sm font-semibold  text-foreground/60">
               No plans found matching your query.
             </p>
           </div>
@@ -273,31 +273,31 @@ export default function AdminPlansPage() {
             <form onSubmit={handleSavePlan} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="space-y-2">
-                  <label className="text-xs font-medium uppercase tracking-wide text-foreground/60">Name</label>
+                  <label className="text-xs font-semibold uppercase text-foreground/60">Name</label>
                   <input required type="text" value={editor.name} onChange={(event) => setEditor({ ...editor, name: event.target.value })} className={inputClass} />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-medium uppercase tracking-wide text-foreground/60">Price</label>
+                  <label className="text-xs font-semibold uppercase text-foreground/60">Price</label>
                   <input required type="number" value={editor.price} onChange={(event) => setEditor({ ...editor, price: event.target.value })} className={cn(inputClass, "font-mono")} />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-medium uppercase tracking-wide text-foreground/60">Duration (months)</label>
+                  <label className="text-xs font-semibold uppercase text-foreground/60">Duration (months)</label>
                   <input required type="number" value={editor.duration} onChange={(event) => setEditor({ ...editor, duration: event.target.value })} className={cn(inputClass, "font-mono")} />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-medium uppercase tracking-wide text-foreground/60">Maximum Customers</label>
+                  <label className="text-xs font-semibold uppercase text-foreground/60">Maximum Customers</label>
                   <input required type="number" value={editor.maxCustomers} onChange={(event) => setEditor({ ...editor, maxCustomers: event.target.value })} className={cn(inputClass, "font-mono")} />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-medium uppercase tracking-wide text-foreground/60">Description</label>
+                <label className="text-xs font-semibold uppercase text-foreground/60">Description</label>
                 <textarea rows={3} value={editor.description} onChange={(event) => setEditor({ ...editor, description: event.target.value })} className="w-full bg-background/50 border border-white/10 rounded-xl p-4 text-sm focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all resize-none" />
               </div>
 
               <div className="flex items-center justify-between border-t border-border/60 pt-6 pb-2">
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-medium uppercase tracking-wide text-foreground/60">Plan Visibility</span>
+                  <span className="text-xs font-semibold uppercase text-foreground/60">Plan Visibility</span>
                   <Switch
                     checked={editor.isVisible}
                     onChange={(value) => setEditor({ ...editor, isVisible: value })}
@@ -309,10 +309,10 @@ export default function AdminPlansPage() {
               </div>
 
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-border/60">
-                <Button type="button" variant="outline" onClick={() => setEditor(null)} className="h-10 rounded-xl border-white/10 bg-transparent text-xs uppercase tracking-wider cursor-pointer font-medium hover:bg-white/5 text-foreground/80">
+                <Button type="button" variant="outline" onClick={() => setEditor(null)} className="h-10 rounded-xl border-white/10 bg-transparent text-xs uppercase r cursor-pointer font-semibold hover:bg-white/5 text-foreground/80">
                   Cancel
                 </Button>
-                <Button type="submit" className="h-10 rounded-xl bg-primary hover:bg-primary/90 text-white text-xs uppercase tracking-wider cursor-pointer px-6 shadow-lg shadow-primary/20 font-medium">
+                <Button type="submit" className="h-10 rounded-xl bg-primary hover:bg-primary/90 text-white text-xs uppercase r cursor-pointer px-6 shadow-lg shadow-primary/20 font-semibold">
                   {editor.id ? "Save Plan" : "Create Plan"}
                 </Button>
               </div>

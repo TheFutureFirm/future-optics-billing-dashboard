@@ -23,29 +23,29 @@ export default function LicensePage() {
         />
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
           <div className="bg-card border border-primary/30 rounded-2xl p-6 shadow-sm flex flex-col h-full xl:col-span-1">
-            <h3 className="text-[17px] font-normal text-foreground tracking-[0.12em] mb-6">
+            <h3 className="text-[17px] font-medium text-foreground  mb-6">
               Current License Information
             </h3>
             <div className="space-y-4 flex-1">
               <div className="flex justify-between items-center text-[13px] border-b border-border/60 pb-3">
-                <span className="font-normal tracking-[0.08em] text-foreground/90">
+                <span className="font-medium  text-foreground/90">
                   Plan Name:
                 </span>
-                <span className="font-normal tracking-[0.08em] text-foreground">
+                <span className="font-medium  text-foreground">
                   Pending live billing sync
                 </span>
               </div>
               <div className="flex justify-between items-center text-[13px] border-b border-border/60 pb-3">
-                <span className="font-normal tracking-[0.08em] text-foreground/90">
+                <span className="font-medium  text-foreground/90">
                   Maximum Customers:
                 </span>
-                <span className="font-mono text-foreground font-normal">-</span>
+                <span className="font-mono text-foreground font-medium">-</span>
               </div>
               <div className="flex justify-between items-center text-[13px] pb-2">
-                <span className="font-normal tracking-[0.08em] text-foreground/90">
+                <span className="font-medium  text-foreground/90">
                   Latest Payment:
                 </span>
-                <span className="font-mono text-foreground font-normal">
+                <span className="font-mono text-foreground font-medium">
                   Not available
                 </span>
               </div>
@@ -67,7 +67,7 @@ export default function LicensePage() {
           </div>
           <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl p-6 shadow-sm xl:col-span-2 overflow-hidden flex flex-col">
             <div className="flex justify-between items-center mb-6">
-              <h3 className="text-[15px] font-normal text-foreground/80 tracking-[0.12em]">
+              <h3 className="text-[15px] font-medium text-foreground/80 ">
                 Recent Payments
               </h3>
             </div>
@@ -80,21 +80,21 @@ export default function LicensePage() {
           </div>
         </div>
         <div>
-          <h2 className="text-xl font-normal tracking-[0.12em] text-foreground mb-4">
+          <h2 className="text-xl font-medium  text-foreground mb-4">
             Our Plans
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             <div className="bg-transparent border border-primary/30 rounded-2xl p-6 flex flex-col h-full">
               <div className="mb-4 inline-flex">
-                <span className="bg-primary/20 text-primary-foreground text-xs font-normal px-2 py-0.5 rounded uppercase tracking-[0.18em]">
+                <span className="bg-primary/20 text-primary-foreground text-xs font-medium px-2 py-0.5 rounded uppercase ">
                   Awaiting Provider Catalog
                 </span>
               </div>
               <div className="mb-6 flex items-baseline">
-                <span className="text-primary font-normal tracking-[0.08em] text-sm mr-1">
+                <span className="text-primary font-medium  text-sm mr-1">
                   KES
                 </span>
-                <span className="text-primary font-normal text-3xl font-mono tracking-[0.06em]">
+                <span className="text-primary font-medium text-3xl font-mono ">
                   -
                 </span>
               </div>
@@ -108,7 +108,7 @@ export default function LicensePage() {
               </div>
               <Button
                 disabled
-                className="w-full bg-primary hover:bg-primary-hover text-white rounded-xl py-5 shadow-lg shadow-primary/20 transition-all font-normal tracking-[0.12em] text-sm"
+                className="w-full bg-primary hover:bg-primary-hover text-white rounded-xl py-5 shadow-lg shadow-primary/20 transition-all font-medium  text-sm"
               >
                 Subscribe
               </Button>

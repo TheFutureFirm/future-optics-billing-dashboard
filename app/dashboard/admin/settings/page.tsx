@@ -20,10 +20,10 @@ import { useAdminSettings, useUpdateAdminSettings } from "@/lib/hooks/useApi";
 import { toast } from "sonner";
 
 const inputClass =
-  "h-11 w-full rounded-2xl border border-white/10 bg-background/40 px-4 text-[13px] font-normal tracking-[0.08em] text-foreground outline-none transition-all focus:border-primary/30 focus:ring-1 focus:ring-primary/30";
+  "h-11 w-full rounded-2xl border border-white/10 bg-background/40 px-4 text-[13px] font-medium  text-foreground outline-none transition-all focus:border-primary/30 focus:ring-1 focus:ring-primary/30";
 const textAreaClass =
-  "min-h-[116px] w-full rounded-2xl border border-white/10 bg-background/40 px-4 py-3 text-[13px] font-normal tracking-[0.08em] text-foreground outline-none transition-all focus:border-primary/30 focus:ring-1 focus:ring-primary/30";
-const labelClass = "text-[10px] font-normal uppercase tracking-wide text-foreground/45";
+  "min-h-[116px] w-full rounded-2xl border border-white/10 bg-background/40 px-4 py-3 text-[13px] font-medium  text-foreground outline-none transition-all focus:border-primary/30 focus:ring-1 focus:ring-primary/30";
+const labelClass = "text-[10px] font-medium uppercase text-foreground/45";
 
 function emptySettings(): AdminSettingsPayload {
   return {
@@ -121,8 +121,8 @@ function ToggleRow({
       className="flex w-full cursor-pointer items-center justify-between rounded-2xl border border-white/10 bg-background/30 px-4 py-4 text-left transition-all hover:border-primary/20 hover:bg-white/5"
     >
       <div className="space-y-1 pr-4">
-        <p className="text-[13px] font-normal tracking-wide text-foreground">{label}</p>
-        <p className="text-[11px] font-normal tracking-[0.08em] text-foreground/50">{description}</p>
+        <p className="text-[13px] font-medium  text-foreground">{label}</p>
+        <p className="text-[11px] font-medium  text-foreground/50">{description}</p>
       </div>
       <div className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${checked ? "bg-primary" : "bg-white/10"}`}>
         <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform ${checked ? "translate-x-5" : "translate-x-0.5"}`} />
@@ -261,14 +261,14 @@ export default function AdminSettingsPage() {
             <div className="sticky bottom-4 z-10 rounded-3xl border border-white/10 bg-card/75 px-5 py-4 backdrop-blur-3xl">
               <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                 <div className="space-y-1">
-                  <p className="text-[11px] font-normal uppercase tracking-wide text-foreground/40">Save State</p>
-                  <p className="text-[12px] font-normal tracking-[0.08em] text-foreground/55">
+                  <p className="text-[11px] font-medium uppercase text-foreground/40">Save State</p>
+                  <p className="text-[12px] font-medium  text-foreground/55">
                     {hasUnsavedChanges ? "You have unsaved live-setting changes." : "No pending changes."}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <Button type="button" onClick={() => setSettings(baseline)} disabled={!hasUnsavedChanges || isSaving} className="h-10 cursor-pointer rounded-xl border border-white/10 bg-white/5 px-4 text-[11px] font-normal uppercase tracking-[0.2em] text-foreground/70 shadow-none hover:bg-white/10">Reset</Button>
-                  <Button type="button" onClick={saveSettings} disabled={!hasUnsavedChanges || isSaving} className="h-10 cursor-pointer rounded-xl bg-primary px-4 text-[11px] font-normal uppercase tracking-[0.2em] text-white shadow-lg shadow-primary/20 hover:bg-primary/90">{isSaving ? "Saving..." : "Save Changes"}</Button>
+                  <Button type="button" onClick={() => setSettings(baseline)} disabled={!hasUnsavedChanges || isSaving} className="h-10 cursor-pointer rounded-xl border border-white/10 bg-white/5 px-4 text-[11px] font-medium uppercase text-foreground/70 shadow-none hover:bg-white/10">Reset</Button>
+                  <Button type="button" onClick={saveSettings} disabled={!hasUnsavedChanges || isSaving} className="h-10 cursor-pointer rounded-xl bg-primary px-4 text-[11px] font-medium uppercase text-white shadow-lg shadow-primary/20 hover:bg-primary/90">{isSaving ? "Saving..." : "Save Changes"}</Button>
                 </div>
               </div>
             </div>

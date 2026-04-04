@@ -42,7 +42,7 @@ type CouponEditor = {
 };
 
 const inputClass =
-  "h-11 w-full rounded-2xl border border-white/10 bg-background/40 px-4 text-[13px] font-normal tracking-[0.08em] text-foreground outline-none transition-all focus:border-primary/30 focus:ring-1 focus:ring-primary/30";
+  "h-11 w-full rounded-2xl border border-white/10 bg-background/40 px-4 text-[13px] font-medium  text-foreground outline-none transition-all focus:border-primary/30 focus:ring-1 focus:ring-primary/30";
 
 export default function AdminCouponsPage() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -133,7 +133,7 @@ export default function AdminCouponsPage() {
           onTabChange={setActiveTab}
           placeholder="Search code, company, or email..."
           rightElement={
-            <Button type="button" onClick={() => setEditorOpen(true)} className="h-10 cursor-pointer rounded-xl bg-primary px-4 text-[11px] font-normal uppercase tracking-[0.2em] text-white shadow-lg shadow-primary/20 hover:bg-primary/90">
+            <Button type="button" onClick={() => setEditorOpen(true)} className="h-10 cursor-pointer rounded-xl bg-primary px-4 text-[11px] font-medium uppercase text-white shadow-lg shadow-primary/20 hover:bg-primary/90">
               <IconPlus size={16} />
               New Coupon
             </Button>
@@ -151,7 +151,7 @@ export default function AdminCouponsPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-180 text-left">
                     <thead>
-                      <tr className="border-b border-border/60 text-[10px] font-normal uppercase tracking-wide text-foreground/40">
+                      <tr className="border-b border-border/60 text-[10px] font-medium uppercase text-foreground/40">
                         <th className="px-2 py-3">Code</th>
                         <th className="px-2 py-3">Company</th>
                         <th className="px-2 py-3">Type</th>
@@ -200,30 +200,30 @@ export default function AdminCouponsPage() {
       <Modal isOpen={editorOpen} onClose={() => setEditorOpen(false)} title="Create Coupon" size="md">
         <div className="space-y-5">
           <label className="space-y-2 block">
-            <span className="text-[10px] font-normal uppercase tracking-wide text-foreground/45">Coupon Code</span>
+            <span className="text-[10px] font-medium uppercase text-foreground/45">Coupon Code</span>
             <input className={inputClass} value={editor.code} onChange={(event) => setEditor({ ...editor, code: event.target.value.toUpperCase() })} />
           </label>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <label className="space-y-2 block">
-              <span className="text-[10px] font-normal uppercase tracking-wide text-foreground/45">Type</span>
+              <span className="text-[10px] font-medium uppercase text-foreground/45">Type</span>
               <input className={inputClass} value={editor.type} onChange={(event) => setEditor({ ...editor, type: event.target.value })} />
             </label>
             <label className="space-y-2 block">
-              <span className="text-[10px] font-normal uppercase tracking-wide text-foreground/45">Discount Type</span>
+              <span className="text-[10px] font-medium uppercase text-foreground/45">Discount Type</span>
               <input className={inputClass} value={editor.discountType} onChange={(event) => setEditor({ ...editor, discountType: event.target.value })} />
             </label>
             <label className="space-y-2 block">
-              <span className="text-[10px] font-normal uppercase tracking-wide text-foreground/45">Discount Value</span>
+              <span className="text-[10px] font-medium uppercase text-foreground/45">Discount Value</span>
               <input className={inputClass} type="number" value={editor.discountValue} onChange={(event) => setEditor({ ...editor, discountValue: event.target.value })} />
             </label>
             <label className="space-y-2 block">
-              <span className="text-[10px] font-normal uppercase tracking-wide text-foreground/45">Expiry</span>
+              <span className="text-[10px] font-medium uppercase text-foreground/45">Expiry</span>
               <input className={inputClass} type="datetime-local" value={editor.expiresAt} onChange={(event) => setEditor({ ...editor, expiresAt: event.target.value })} />
             </label>
           </div>
           <div className="flex justify-end gap-2">
-            <Button type="button" onClick={() => setEditorOpen(false)} className="h-10 cursor-pointer rounded-xl border border-white/10 bg-white/5 px-4 text-[11px] font-normal uppercase tracking-[0.2em] text-foreground/70 shadow-none hover:bg-white/10">Cancel</Button>
-            <Button type="button" onClick={handleCreateCoupon} className="h-10 cursor-pointer rounded-xl bg-primary px-4 text-[11px] font-normal uppercase tracking-[0.2em] text-white shadow-lg shadow-primary/20 hover:bg-primary/90">Create Coupon</Button>
+            <Button type="button" onClick={() => setEditorOpen(false)} className="h-10 cursor-pointer rounded-xl border border-white/10 bg-white/5 px-4 text-[11px] font-medium uppercase text-foreground/70 shadow-none hover:bg-white/10">Cancel</Button>
+            <Button type="button" onClick={handleCreateCoupon} className="h-10 cursor-pointer rounded-xl bg-primary px-4 text-[11px] font-medium uppercase text-white shadow-lg shadow-primary/20 hover:bg-primary/90">Create Coupon</Button>
           </div>
         </div>
       </Modal>

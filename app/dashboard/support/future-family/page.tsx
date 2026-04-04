@@ -297,10 +297,10 @@ export default function FutureFamilyPage() {
                 <stat.icon size={20} className={stat.color} />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] uppercase tracking-wide text-foreground/40 font-medium truncate">
+                <p className="text-[10px] uppercase text-foreground/40 font-semibold truncate">
                   {stat.label}
                 </p>
-                <p className="text-xl font-mono font-medium text-foreground">
+                <p className="text-xl font-mono font-semibold text-foreground">
                   {stat.value}
                 </p>
               </div>
@@ -324,13 +324,13 @@ export default function FutureFamilyPage() {
           >
             <div className="p-5 border-b border-border/60 space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-medium tracking-wide">
+                <h3 className="text-sm font-semibold ">
                   Channels
                 </h3>
                 <Button
                   onClick={() => setShowCreateRoom(!showCreateRoom)}
                   size="sm"
-                  className="h-8 px-3 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all text-[11px] font-medium uppercase tracking-wide"
+                  className="h-8 px-3 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all text-[11px] font-semibold uppercase "
                 >
                   {showCreateRoom ? (
                     <IconX size={14} />
@@ -363,7 +363,7 @@ export default function FutureFamilyPage() {
                   <Button
                     onClick={handleCreateChannel}
                     disabled={createChannel.isPending}
-                    className="w-full h-9 rounded-xl text-xs font-medium uppercase tracking-wide bg-primary text-white shadow-lg shadow-primary/20"
+                    className="w-full h-9 rounded-xl text-xs font-semibold uppercase bg-primary text-white shadow-lg shadow-primary/20"
                   >
                     Create
                   </Button>
@@ -391,7 +391,7 @@ export default function FutureFamilyPage() {
                     <div className="flex items-center justify-between mb-1.5">
                       <span
                         className={cn(
-                          "text-sm font-medium tracking-wide truncate",
+                          "text-sm font-semibold  truncate",
                           resolvedChannelId === c.id
                             ? "text-primary"
                             : "text-foreground/80",
@@ -403,11 +403,11 @@ export default function FutureFamilyPage() {
                         {c.lastMessageLabel || "active"}
                       </span>
                     </div>
-                    <p className="text-[11px] text-foreground/40 line-clamp-1 mb-2 tracking-wide font-normal">
+                    <p className="text-[11px] text-foreground/40 line-clamp-1 mb-2  font-medium">
                       {c.topic || c.description || "No topic set"}
                     </p>
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] text-emerald-400 font-medium">
+                      <span className="text-[10px] text-emerald-400 font-semibold">
                         {c.onlineCount} presence
                       </span>
                       <IconChevronRight
@@ -447,7 +447,7 @@ export default function FutureFamilyPage() {
                       <IconBroadcast size={20} />
                     </div>
                     <div className="min-w-0">
-                      <h4 className="text-sm font-medium text-foreground truncate uppercase tracking-wide">
+                      <h4 className="text-sm font-semibold text-foreground truncate uppercase ">
                         {activeChannel.name}
                       </h4>
                       <p className="text-[10px] text-foreground/30 truncate mt-0.5">
@@ -463,7 +463,7 @@ export default function FutureFamilyPage() {
                       <IconInfoCircle size={20} />
                     </button>
                     <div className="hidden lg:block text-right">
-                      <p className="text-[10px] uppercase tracking-wide text-foreground/20">
+                      <p className="text-[10px] uppercase text-foreground/20">
                         Activity
                       </p>
                       <p className="text-[11px] font-mono text-foreground/40 mt-0.5">
@@ -513,7 +513,7 @@ export default function FutureFamilyPage() {
                               >
                                 <div
                                   className={cn(
-                                    "flex items-center gap-2 mb-1.5 text-[10px] font-medium tracking-wide",
+                                    "flex items-center gap-2 mb-1.5 text-[10px] font-semibold ",
                                     self
                                       ? "text-white/60"
                                       : "text-foreground/30",
@@ -523,7 +523,7 @@ export default function FutureFamilyPage() {
                                     {m.author.fullName || m.author.username}
                                   </span>
                                   {m.kind === "announcement" && (
-                                    <span className="text-[9px] bg-amber-500/20 text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/20 uppercase tracking-wide">
+                                    <span className="text-[9px] bg-amber-500/20 text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/20 uppercase ">
                                       Notice
                                     </span>
                                   )}
@@ -600,11 +600,11 @@ export default function FutureFamilyPage() {
 
                 {/* PREMIUM INPUT BAR */}
                 <div className="p-5 bg-white/2 border-t border-border/60 shrink-0">
-                  <div className="bg-background/40 border border-border/60 rounded-[24px] overflow-hidden focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/5 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
+                  <div className="bg-background/40 border border-border/60 rounded-3xl overflow-hidden focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/5 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
                     <div className="px-5 py-1.5 text-[10px] font-mono text-foreground/20 border-b border-border/60 flex items-center justify-between">
                       <span>{typingText || "Community Mode"}</span>
                       {announcementMode && (
-                        <span className="text-amber-400 uppercase tracking-wide font-bold">
+                        <span className="text-amber-400 uppercase font-medium">
                           Public Announcement
                         </span>
                       )}
@@ -634,13 +634,13 @@ export default function FutureFamilyPage() {
                         }}
                         placeholder="Message the community..."
                         rows={1}
-                        className="flex-1 bg-transparent text-[14px] py-2.5 px-1 focus:outline-none resize-none min-h-[44px] max-h-[160px] leading-relaxed text-foreground no-scrollbar placeholder:text-foreground/20"
+                        className="flex-1 bg-transparent text-[14px] py-2.5 px-1 focus:outline-none resize-none min-h-11 max-h-40 leading-relaxed text-foreground no-scrollbar placeholder:text-foreground/20"
                       />
                       {canModerate && (
                         <button
                           onClick={() => setAnnouncementMode(!announcementMode)}
                           className={cn(
-                            "h-10 px-3 rounded-2xl text-[10px] uppercase font-bold tracking-wide border transition-all cursor-pointer mb-0.5",
+                            "h-10 px-3 rounded-2xl text-[10px] uppercase font-medium  border transition-all cursor-pointer mb-0.5",
                             announcementMode
                               ? "bg-amber-500 text-white shadow-lg shadow-amber-500/20"
                               : "bg-white/5 border-white/10 text-foreground/30 hover:text-amber-400 hover:border-amber-400/30",
@@ -687,7 +687,7 @@ export default function FutureFamilyPage() {
           {/* === ASIDE: Pulse/Members === */}
           <aside
             className={cn(
-              "w-full lg:w-[280px] shrink-0 bg-card/50 backdrop-blur-3xl border border-border/60 lg:rounded-3xl flex flex-col overflow-hidden transition-all duration-300",
+              "w-full lg:w-70 shrink-0 bg-card/50 backdrop-blur-3xl border border-border/60 lg:rounded-3xl flex flex-col overflow-hidden transition-all duration-300",
               activeMobileView === "info"
                 ? "translate-x-0"
                 : activeMobileView === "chat"
@@ -696,7 +696,7 @@ export default function FutureFamilyPage() {
             )}
           >
             <div className="p-5 border-b border-border/60 flex items-center justify-between">
-              <h3 className="text-sm font-medium tracking-wide">
+              <h3 className="text-sm font-semibold ">
                 Community Pulse
               </h3>
               <button
@@ -709,7 +709,7 @@ export default function FutureFamilyPage() {
 
             <div className="flex-1 overflow-y-auto no-scrollbar space-y-6 p-5">
               <div className="space-y-3">
-                <p className="text-[10px] uppercase tracking-wide text-foreground/30 font-bold">
+                <p className="text-[10px] uppercase text-foreground/30 font-medium">
                   Online Now
                 </p>
                 <div className="space-y-3">
@@ -735,13 +735,13 @@ export default function FutureFamilyPage() {
               </div>
 
               <div className="space-y-3 pt-6 border-t border-border/60">
-                <p className="text-[10px] uppercase tracking-wide text-foreground/30 font-bold">
+                <p className="text-[10px] uppercase text-foreground/30 font-medium">
                   Resources
                 </p>
                 <div className="space-y-4">
                   {resources.map((r) => (
                     <a key={r.id} href={r.url || "#"} className="block group">
-                      <p className="text-xs font-medium text-foreground/80 group-hover:text-primary transition-colors">
+                      <p className="text-xs font-semibold text-foreground/80 group-hover:text-primary transition-colors">
                         {r.title}
                       </p>
                       <p className="text-[10px] text-foreground/30 mt-1 line-clamp-2">

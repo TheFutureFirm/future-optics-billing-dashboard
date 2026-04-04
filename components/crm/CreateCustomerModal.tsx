@@ -133,7 +133,7 @@ export function CreateCustomerModal({
   const inputClass =
     "w-full bg-background/60 border border-white/10 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary/40 text-foreground placeholder:text-foreground/25 transition-all";
   const labelClass =
-    "block text-xs font-medium text-foreground/60 mb-1.5 uppercase tracking-wider";
+    "block text-xs font-semibold text-foreground/60 mb-1.5 uppercase r";
   const fieldGroupClass = "space-y-1.5";
 
   return (
@@ -374,7 +374,7 @@ export function CreateCustomerModal({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex-1 h-11 bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed text-white rounded-xl text-sm font-medium uppercase tracking-wider shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="flex-1 h-11 bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed text-white rounded-xl text-sm font-semibold uppercase r shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             {isSubmitting ? (
               <>
@@ -388,7 +388,7 @@ export function CreateCustomerModal({
             type="button"
             onClick={handleClose}
             disabled={isSubmitting}
-            className="flex-1 h-11 bg-rose-500/10 hover:bg-rose-500/20 disabled:opacity-60 text-rose-400 rounded-xl text-sm font-medium uppercase tracking-wider transition-all cursor-pointer"
+            className="flex-1 h-11 bg-rose-500/10 hover:bg-rose-500/20 disabled:opacity-60 text-rose-400 rounded-xl text-sm font-semibold uppercase r transition-all cursor-pointer"
           >
             Cancel
           </button>

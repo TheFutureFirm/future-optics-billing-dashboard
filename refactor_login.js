@@ -13,7 +13,7 @@ const newReturn = `  return (
           <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/10 blur-[100px] rounded-full -translate-x-1/2 translate-y-1/2 pointer-events-none" />
           
           <div className="relative z-10 mt-8">
-            <h1 className="text-4xl font-semibold tracking-tight text-foreground">Future Billing</h1>
+            <h1 className="text-4xl font-semibold  text-foreground">Future Billing</h1>
             <p className="mt-5 text-[15px] leading-relaxed text-foreground/70 max-w-sm">
               The premium, all-in-one ISP & Hotspot management ecosystem designed to scale your network effortlessly.
             </p>
@@ -21,10 +21,10 @@ const newReturn = `  return (
           
           <div className="relative z-10 mb-8">
             <blockquote className="space-y-4 rounded-4xl border border-primary/20 bg-background/60 p-8 backdrop-blur-md shadow-lg shadow-background/5">
-              <p className="text-sm font-medium leading-[1.8] text-foreground/80">
+              <p className="text-sm font-semibold leading-[1.8] text-foreground/80">
                 “Managing automated PPPoE payments and Hotspot vouchers used to be chaotic. Now, it runs itself.”
               </p>
-              <footer className="text-xs font-medium text-primary uppercase tracking-[0.2em]">
+              <footer className="text-xs font-semibold text-primary uppercase ">
                 — Network Admin
               </footer>
             </blockquote>
@@ -36,10 +36,10 @@ const newReturn = `  return (
           <div className="absolute top-6 right-8 w-64 h-64 bg-primary/10 blur-[100px] rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none lg:hidden" />
           
           <div className="mb-10">
-            <p className={cn("text-xs font-medium uppercase tracking-[0.3em] text-primary")}>
+            <p className={cn("text-xs font-semibold uppercase  text-primary")}>
               Sign In
             </p>
-            <h2 className={cn("mt-3 text-3xl font-semibold tracking-tight text-foreground")}>
+            <h2 className={cn("mt-3 text-3xl font-semibold  text-foreground")}>
               Welcome back
             </h2>
             <p className={cn("mt-3 text-[15px] leading-relaxed text-foreground/70")}>
@@ -52,7 +52,7 @@ const newReturn = `  return (
               mode="login"
               disabled={isLoading}
               className={cn(
-                "flex w-full items-center justify-center gap-3 rounded-[1.25rem] border px-4 py-4 text-[15px] font-medium shadow-sm transition-all",
+                "flex w-full items-center justify-center gap-3 rounded-[1.25rem] border px-4 py-4 text-[15px] font-semibold shadow-sm transition-all",
                 "border-border bg-background hover:border-primary/50 hover:bg-primary/5 text-foreground/80 hover:text-foreground",
               )}
               label="Continue with Google"
@@ -80,7 +80,7 @@ const newReturn = `  return (
 
             <div className="flex items-center gap-4 py-2">
               <div className={cn("h-px flex-1 bg-border/80")} />
-              <span className={cn("text-[11px] font-medium uppercase tracking-wide text-foreground/40")}>
+              <span className={cn("text-[11px] font-semibold uppercase  text-foreground/40")}>
                 or
               </span>
               <div className={cn("h-px flex-1 bg-border/80")} />
@@ -138,7 +138,7 @@ const newReturn = `  return (
                   )}
                   disabled={isLoading}
                 />
-                <span className={cn("text-[14px] font-medium text-foreground/70")}>
+                <span className={cn("text-[14px] font-semibold text-foreground/70")}>
                   Remember me
                 </span>
               </label>
@@ -158,7 +158,7 @@ const newReturn = `  return (
               type="submit"
               disabled={isLoading}
               className={cn(
-                "inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[1.25rem] px-5 py-4 text-[15px] font-semibold tracking-wide transition-all disabled:cursor-not-allowed disabled:opacity-70",
+                "inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[1.25rem] px-5 py-4 text-[15px] font-semibold  transition-all disabled:cursor-not-allowed disabled:opacity-70",
                 "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 hover:bg-primary-hover"
               )}
             >
@@ -168,7 +168,7 @@ const newReturn = `  return (
           </form>
 
           <div className={cn("mt-12 border-t border-border/60 pt-8 text-center")}>
-            <p className={cn("text-xs font-medium uppercase tracking-[0.25em] text-foreground/40")}>
+            <p className={cn("text-xs font-semibold uppercase  text-foreground/40")}>
               New to our platform?
             </p>
             <Link

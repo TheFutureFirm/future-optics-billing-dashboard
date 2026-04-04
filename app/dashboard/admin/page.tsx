@@ -10,6 +10,9 @@ import {
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { DashboardHeader } from "@/components/ui/DashboardHeader";
 import { useAdminCompanies, useAdminPlans, useSystemTransactions } from "@/lib/hooks/useApi";
+import ResourceUtilization from "@/components/dashboard/admin/ResourceUtilization";
+import RecentOrderGraph from "@/components/dashboard/admin/RecentOrderGraph";
+import DistributionAnalysis from "@/components/dashboard/admin/DistributionAnalysis";
 
 type Company = {
   id: string;
@@ -54,7 +57,7 @@ function StatCard({
     <div className="rounded-3xl border border-white/10 bg-card/40 p-6 shadow-sm">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="text-[10px] uppercase tracking-wide text-foreground/40">{label}</p>
+          <p className="text-[10px] uppercase text-foreground/40">{label}</p>
           <p className="mt-3 text-3xl font-mono text-foreground">{value}</p>
           <p className="mt-2 text-[12px] text-foreground/55">{helper}</p>
         </div>
@@ -93,6 +96,45 @@ export default function SuperAdminDashboard() {
   }, [plans]);
 
   const recentOrders = useMemo(() => orders.slice(0, 6), [orders]);
+
+  const recentOrdersTimeline = useMemo(() => {
+    const last7Days = Array.from({ length: 7 }, (_, i) => {
+      const d = new Date();
+      d.setDate(d.getDate() - (6 - i));
+      return {
+        day: d.toLocaleDateString(undefined, { weekday: "short" }),
+        value: 0,
+        dateStr: d.toISOString().split("T")[0],
+      };
+    });
+
+    orders.forEach((order: Order) => {
+      const dateStr = (order.date || order.createdAt || "").split("T")[0];
+      const dayEntry = last7Days.find((d) => d.dateStr === dateStr);
+      if (dayEntry) {
+        dayEntry.value += 1;
+      }
+    });
+
+    return last7Days.map(({ day, value }) => ({ day, value }));
+  }, [orders]);
+
+  const revenueByPlan = useMemo(() => {
+    const bucket: Record<string, number> = {};
+    orders.forEach((order: Order) => {
+      // Find the name from multiple possible fields in TransactionRecord
+      const name = (order as any).packageName || (order as any).packageTitle || (order as any).planName || "Other";
+      bucket[name] = (bucket[name] || 0) + Number((order as any).amount || (order as any).amountPaid || 0);
+    });
+
+    const colors = ["#6366f1", "#0ea5e9", "#8b5cf6", "#10b981", "#f59e0b"];
+    return Object.entries(bucket).map(([name, value], i) => ({
+      name,
+      value,
+      color: colors[i % colors.length],
+    }));
+  }, [orders]);
+
   const isLoading = companiesLoading || plansLoading || ordersLoading;
 
   return (
@@ -130,7 +172,14 @@ export default function SuperAdminDashboard() {
           />
         </div>
 
-        <div className="w-full border-t border-border/60 pt-12" />
+        <div className="w-full border-t border-border/60 pt-12">
+          <ResourceUtilization />
+        </div>
+
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <RecentOrderGraph data={recentOrdersTimeline} />
+          <DistributionAnalysis data={revenueByPlan} />
+        </div>
 
         {isLoading ? (
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">

@@ -13,7 +13,7 @@ export function TopCompaniesList() {
   return (
     <div className="w-full space-y-4 h-full flex flex-col">
       <div className="flex items-center justify-between px-2">
-        <h3 className="text-xl font-medium tracking-wide">
+        <h3 className="text-xl font-semibold ">
           Top Ecosystem Earners
         </h3>
       </div>
@@ -29,7 +29,7 @@ export function TopCompaniesList() {
                   <IconBuildingSkyscraper size={18} stroke={1.5} />
                 </div>
                 <div>
-                  <p className="text-[14px] font-medium tracking-wide">
+                  <p className="text-[14px] font-semibold ">
                     {company.name}
                   </p>
                   <p className="text-[12px] text-foreground/50 font-mono mt-0.5">
@@ -38,11 +38,11 @@ export function TopCompaniesList() {
                 </div>
               </div>
               <div className="text-right flex flex-col items-end">
-                <p className="text-[14px] font-medium tracking-wide font-mono text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-md">
+                <p className="text-[14px] font-semibold  font-mono text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-md">
                   KES {company.mrr.toLocaleString()}
                 </p>
                 <div
-                  className={`flex items-center gap-1 mt-1 text-[11px] font-mono tracking-wide ${company.growth.startsWith("+") ? "text-emerald-500" : "text-rose-500"}`}
+                  className={`flex items-center gap-1 mt-1 text-[11px] font-mono  ${company.growth.startsWith("+") ? "text-emerald-500" : "text-rose-500"}`}
                 >
                   {company.growth.startsWith("+") ? (
                     <IconArrowUpRight size={12} />
@@ -66,7 +66,7 @@ export function RevenueByPlanDonut() {
   return (
     <div className="w-full space-y-4 h-full flex flex-col">
       <div className="flex items-center justify-between px-2">
-        <h3 className="text-xl font-medium tracking-wide">
+        <h3 className="text-xl font-semibold ">
           Revenue Distribution
         </h3>
       </div>
@@ -106,10 +106,10 @@ export function RevenueByPlanDonut() {
             </PieChart>
           </ResponsiveContainer>
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <span className="text-[10px] font-medium text-foreground/40 uppercase tracking-wide mb-1">
+            <span className="text-[10px] font-semibold text-foreground/40 uppercase mb-1">
               Total MRR
             </span>
-            <span className="text-xl font-mono tracking-wide text-foreground">
+            <span className="text-xl font-mono  text-foreground">
               {Math.round(totalRevenue / 1000)}k
             </span>
           </div>
@@ -123,11 +123,11 @@ export function RevenueByPlanDonut() {
                   className="w-2 h-2 rounded-full"
                   style={{ backgroundColor: plan.color }}
                 />
-                <span className="text-[12px] font-medium tracking-wide">
+                <span className="text-[12px] font-semibold ">
                   {plan.name}
                 </span>
               </div>
-              <span className="text-[11px] font-mono tracking-wide text-foreground/50 border border-border/50 px-1.5 py-px rounded bg-card">
+              <span className="text-[11px] font-mono  text-foreground/50 border border-border/50 px-1.5 py-px rounded bg-card">
                 {Math.round((plan.value / totalRevenue) * 100)}%
               </span>
             </div>

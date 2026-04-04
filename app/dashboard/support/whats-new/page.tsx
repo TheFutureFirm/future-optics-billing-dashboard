@@ -17,7 +17,7 @@ export default function WhatsNewPage() {
         <div className="rounded-2xl border border-white/10 bg-card p-8 shadow-sm">
           <div className="flex items-center gap-3 text-primary">
             <IconSparkles size={22} />
-            <p className="text-sm font-normal tracking-[0.12em] uppercase">
+            <p className="text-sm font-medium  uppercase">
               Product Updates
             </p>
           </div>

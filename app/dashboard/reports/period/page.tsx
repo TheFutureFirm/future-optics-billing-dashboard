@@ -44,12 +44,12 @@ export default function PeriodTransactionsPage() {
         <div className="grid grid-cols-1 xl:grid-cols-4 gap-6">
           <div className="xl:col-span-1">
             <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl p-6 shadow-default sticky top-24">
-              <h3 className="text-lg font-normal tracking-[0.12em] text-foreground mb-6">
+              <h3 className="text-lg font-medium  text-foreground mb-6">
                 Filter by Period
               </h3>
               <div className="space-y-4">
                 <div className="space-y-1.5">
-                  <label className="text-[13px] font-normal tracking-[0.08em] text-foreground/70">
+                  <label className="text-[13px] font-medium  text-foreground/70">
                     Start Date
                   </label>
                   <input
@@ -58,7 +58,7 @@ export default function PeriodTransactionsPage() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[13px] font-normal tracking-[0.08em] text-foreground/70">
+                  <label className="text-[13px] font-medium  text-foreground/70">
                     End Date
                   </label>
                   <input
@@ -66,7 +66,7 @@ export default function PeriodTransactionsPage() {
                     className="w-full bg-background/50 border border-white/10 rounded-xl px-4 py-2 text-[13px] focus:outline-none focus:ring-1 focus:ring-primary/40 font-mono text-foreground/90 cursor-pointer hover:border-white/20 transition-colors"
                   />
                 </div>
-                <button className="w-full bg-primary hover:bg-primary-hover text-white rounded-xl py-3 font-normal tracking-[0.14em] text-sm transition-all mt-4 shadow-sm shadow-primary/20 cursor-pointer">
+                <button className="w-full bg-primary hover:bg-primary-hover text-white rounded-xl py-3 font-medium  text-sm transition-all mt-4 shadow-sm shadow-primary/20 cursor-pointer">
                   Apply Filters
                 </button>
               </div>
@@ -75,18 +75,18 @@ export default function PeriodTransactionsPage() {
           <div className="xl:col-span-3 space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-primary/90 text-white rounded-xl p-5 shadow-sm">
-                <p className="text-[13px] text-white/80 font-normal tracking-[0.14em] mb-2 uppercase">
+                <p className="text-[13px] text-white/80 font-medium  mb-2 uppercase">
                   Total Transactions
                 </p>
-                <h3 className="text-3xl font-mono font-normal">
+                <h3 className="text-3xl font-mono font-medium">
                   {entries.length}
                 </h3>
               </div>
               <div className="bg-amber-500/90 text-white rounded-xl p-5 shadow-sm">
-                <p className="text-[13px] text-white/80 font-normal tracking-[0.14em] mb-2 uppercase">
+                <p className="text-[13px] text-white/80 font-medium  mb-2 uppercase">
                   Pending
                 </p>
-                <h3 className="text-3xl font-mono font-normal">
+                <h3 className="text-3xl font-mono font-medium">
                   {
                     entries.filter((item: TransactionRecord) =>
                       String(item.status || "")
@@ -97,10 +97,10 @@ export default function PeriodTransactionsPage() {
                 </h3>
               </div>
               <div className="bg-green-500/90 text-white rounded-xl p-5 shadow-sm">
-                <p className="text-[13px] text-white/80 font-normal tracking-[0.14em] mb-2 uppercase">
+                <p className="text-[13px] text-white/80 font-medium  mb-2 uppercase">
                   Total Period Amount
                 </p>
-                <h3 className="text-3xl font-mono font-normal tracking-[0.08em]">
+                <h3 className="text-3xl font-mono font-medium ">
                   Ksh {totalAmount.toLocaleString()}
                 </h3>
               </div>
@@ -118,7 +118,7 @@ export default function PeriodTransactionsPage() {
               rightElement={
                 <Button
                   variant="outline"
-                  className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-4 transition-all cursor-pointer"
+                  className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-medium uppercase gap-2 px-4 transition-all cursor-pointer"
                 >
                   <IconDownload size={18} /> Export Data
                 </Button>
@@ -129,25 +129,25 @@ export default function PeriodTransactionsPage() {
                 <table className="w-full text-left border-collapse min-w-[800px]">
                   <thead>
                     <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
-                      <th className="px-5 py-4 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                      <th className="px-5 py-4 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                         Customer
                       </th>
-                      <th className="px-5 py-4 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                      <th className="px-5 py-4 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                         Package
                       </th>
-                      <th className="px-5 py-4 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                      <th className="px-5 py-4 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                         Phone
                       </th>
-                      <th className="px-5 py-4 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                      <th className="px-5 py-4 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                         Mpesa Trx
                       </th>
-                      <th className="px-5 py-4 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                      <th className="px-5 py-4 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                         Amount
                       </th>
-                      <th className="px-5 py-4 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                      <th className="px-5 py-4 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                         Status
                       </th>
-                      <th className="px-5 py-4 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em] text-right">
+                      <th className="px-5 py-4 text-[11px] md:text-xs font-medium text-foreground/60 uppercase text-right">
                         Date
                       </th>
                     </tr>
@@ -192,7 +192,7 @@ export default function PeriodTransactionsPage() {
                           <td className="px-5 py-3.5">
                             <span
                               className={cn(
-                                "inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[11px] font-normal border",
+                                "inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[11px] font-medium border",
                                 String(item.status || "")
                                   .toLowerCase()
                                   .includes("success")

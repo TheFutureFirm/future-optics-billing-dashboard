@@ -58,7 +58,7 @@ export default function BillingHistory() {
   return (
     <div className="bg-card rounded-lg border border-border overflow-hidden shadow-sm">
       <div className="p-6 border-b border-border flex justify-between items-center">
-        <h2 className="text-xl font-normal">Billing History</h2>
+        <h2 className="text-xl font-medium">Billing History</h2>
         <div className="flex gap-2">
           <select className="bg-transparent border border-border rounded-md px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-primary appearance-none pr-8 bg-size-[1.25rem_1.25rem] bg-position-[right_0.5rem_center] bg-no-repeat bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20stroke%3D%22%236b7280%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.5%22%20d%3D%22m6%208%204%204%204-4%22%2F%3E%3C%2Fsvg%3E')]">
             <option>Select Status</option>
@@ -74,22 +74,22 @@ export default function BillingHistory() {
         <table className="w-full text-left">
           <thead>
             <tr className="bg-zinc-50 dark:bg-white/5 border-b border-border">
-              <th className="px-6 py-3 text-xs font-medium uppercase opacity-60">
+              <th className="px-6 py-3 text-xs font-semibold uppercase opacity-60">
                 ID
               </th>
-              <th className="px-6 py-3 text-xs font-medium uppercase opacity-60">
+              <th className="px-6 py-3 text-xs font-semibold uppercase opacity-60">
                 Status
               </th>
-              <th className="px-6 py-3 text-xs font-medium uppercase opacity-60">
+              <th className="px-6 py-3 text-xs font-semibold uppercase opacity-60">
                 Client
               </th>
-              <th className="px-6 py-3 text-xs font-medium uppercase opacity-60 text-right">
+              <th className="px-6 py-3 text-xs font-semibold uppercase opacity-60 text-right">
                 Total
               </th>
-              <th className="px-6 py-3 text-xs font-medium uppercase opacity-60">
+              <th className="px-6 py-3 text-xs font-semibold uppercase opacity-60">
                 Issued Date
               </th>
-              <th className="px-6 py-3 text-xs font-medium uppercase opacity-60 text-center">
+              <th className="px-6 py-3 text-xs font-semibold uppercase opacity-60 text-center">
                 Actions
               </th>
             </tr>
@@ -100,7 +100,7 @@ export default function BillingHistory() {
                 key={row.id}
                 className="hover:bg-zinc-50 dark:hover:bg-white/5 transition-colors"
               >
-                <td className="px-6 py-4 text-sm font-normal text-primary cursor-pointer hover:underline font-mono">
+                <td className="px-6 py-4 text-sm font-medium text-primary cursor-pointer hover:underline font-mono">
                   {row.id}
                 </td>
                 <td className="px-6 py-4">
@@ -109,7 +109,7 @@ export default function BillingHistory() {
                   </div>
                 </td>
                 <td className="px-6 py-4 text-sm">{row.client}</td>
-                <td className="px-6 py-4 text-sm text-right font-mono font-normal">
+                <td className="px-6 py-4 text-sm text-right font-mono font-medium">
                   {row.total}
                 </td>
                 <td className="px-6 py-4 text-sm opacity-70">

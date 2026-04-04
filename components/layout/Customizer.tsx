@@ -75,7 +75,7 @@ export function Customizer() {
               {/* Header */}
               <div className="p-6 border-b border-border/50 flex items-center justify-between bg-sidebar">
                 <div>
-                  <h2 className="text-lg font-medium tracking-wide">
+                  <h2 className="text-lg font-semibold ">
                     Template Customizer
                   </h2>
                   <p className="text-xs text-foreground/60 mt-1">
@@ -110,10 +110,10 @@ export function Customizer() {
               <div className="flex-1 overflow-y-auto p-6 space-y-8 no-scrollbar scroll-smooth">
                 {/* Style (Mode) */}
                 <section>
-                  <div className="bg-primary/10 text-primary text-[12px] font-medium px-2.5 py-1 rounded inline-block uppercase tracking-wide mb-4">
+                  <div className="bg-primary/10 text-primary text-[12px] font-semibold px-2.5 py-1 rounded inline-block uppercase mb-4">
                     Theming
                   </div>
-                  <h3 className="text-[11px] font-medium mb-4 text-foreground/60 uppercase tracking-wide">
+                  <h3 className="text-[11px] font-semibold mb-4 text-foreground/60 uppercase ">
                     STYLE (MODE)
                   </h3>
                   <div className="grid grid-cols-3 gap-3">
@@ -137,7 +137,7 @@ export function Customizer() {
                         )}
                       >
                         <mode.icon size={22} />
-                        <span className="text-[12px] font-medium uppercase tracking-wide">
+                        <span className="text-[12px] font-semibold uppercase ">
                           {mode.label}
                         </span>
                       </button>
@@ -147,7 +147,7 @@ export function Customizer() {
 
                 {/* Themes */}
                 <section>
-                  <h3 className="text-[11px] font-medium mb-4 text-foreground/40 uppercase tracking-wide">
+                  <h3 className="text-[11px] font-semibold mb-4 text-foreground/40 uppercase ">
                     Themes
                   </h3>
                   <div className="grid grid-cols-3 gap-3">
@@ -177,7 +177,7 @@ export function Customizer() {
                             <div className="absolute top-5 left-1 w-4 bottom-1 bg-primary/20 rounded-sm" />
                           )}
                         </div>
-                        <span className="text-[12px] font-medium uppercase tracking-wideer text-foreground/60">
+                        <span className="text-[12px] font-semibold uppercase er text-foreground/60">
                           {t.label}
                         </span>
                       </button>
@@ -188,13 +188,13 @@ export function Customizer() {
                 <div className="h-px bg-border/50" />
 
                 <section>
-                  <div className="bg-primary/10 text-primary text-[12px] font-medium px-2.5 py-1 rounded inline-block uppercase tracking-wide mb-4">
+                  <div className="bg-primary/10 text-primary text-[12px] font-semibold px-2.5 py-1 rounded inline-block uppercase mb-4">
                     Layout
                   </div>
 
                   {/* Menu (Navigation) */}
                   <div className="mb-6">
-                    <h3 className="text-[11px] font-medium mb-4 text-foreground/40 uppercase tracking-wide">
+                    <h3 className="text-[11px] font-semibold mb-4 text-foreground/40 uppercase ">
                       Menu (Navigation)
                     </h3>
                     <div className="grid grid-cols-2 gap-3">
@@ -221,7 +221,7 @@ export function Customizer() {
                           )}
                         >
                           <m.icon size={20} />
-                          <span className="text-[12px] font-medium uppercase tracking-wide">
+                          <span className="text-[12px] font-semibold uppercase ">
                             {m.label}
                           </span>
                         </button>
@@ -231,7 +231,7 @@ export function Customizer() {
 
                   {/* Navbar Type */}
                   <div className="mb-6">
-                    <h3 className="text-[11px] font-medium mb-4 text-foreground/40 uppercase tracking-wide">
+                    <h3 className="text-[11px] font-semibold mb-4 text-foreground/40 uppercase ">
                       Navbar Type
                     </h3>
                     <div className="grid grid-cols-3 gap-3">
@@ -259,7 +259,7 @@ export function Customizer() {
                           )}
                         >
                           <n.icon size={18} />
-                          <span className="text-[12px] font-medium uppercase tracking-wide">
+                          <span className="text-[12px] font-semibold uppercase ">
                             {n.label}
                           </span>
                         </button>
@@ -269,7 +269,7 @@ export function Customizer() {
 
                   {/* Content Width */}
                   <div className="mb-6">
-                    <h3 className="text-[11px] font-medium mb-4 text-foreground/40 uppercase tracking-wide">
+                    <h3 className="text-[11px] font-semibold mb-4 text-foreground/40 uppercase ">
                       Content
                     </h3>
                     <div className="grid grid-cols-2 gap-3">
@@ -292,7 +292,7 @@ export function Customizer() {
                           )}
                         >
                           <c.icon size={20} />
-                          <span className="text-[12px] font-medium uppercase tracking-wide">
+                          <span className="text-[12px] font-semibold uppercase ">
                             {c.label}
                           </span>
                         </button>
@@ -302,7 +302,7 @@ export function Customizer() {
 
                   {/* Direction */}
                   <div>
-                    <h3 className="text-[11px] font-medium mb-4 text-foreground/40 uppercase tracking-wide">
+                    <h3 className="text-[11px] font-semibold mb-4 text-foreground/40 uppercase ">
                       Direction
                     </h3>
                     <div className="grid grid-cols-2 gap-3">
@@ -321,7 +321,7 @@ export function Customizer() {
                           )}
                         >
                           <d.icon size={20} />
-                          <span className="text-[12px] font-medium uppercase tracking-wide">
+                          <span className="text-[12px] font-semibold uppercase ">
                             {d.label}
                           </span>
                         </button>

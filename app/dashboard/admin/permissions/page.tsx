@@ -164,7 +164,7 @@ export default function AdminPermissionsPage() {
               <Button
                 type="button"
                 onClick={() => setEditor({ name: "", permissions: "" })}
-                className="h-10 cursor-pointer rounded-xl bg-primary px-4 text-[11px] font-normal uppercase tracking-[0.2em] text-white shadow-lg shadow-primary/20 hover:bg-primary/90"
+                className="h-10 cursor-pointer rounded-xl bg-primary px-4 text-[11px] font-medium uppercase text-white shadow-lg shadow-primary/20 hover:bg-primary/90"
               >
                 <IconPlus size={16} />
                 New Role
@@ -179,7 +179,7 @@ export default function AdminPermissionsPage() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-180 text-left">
                   <thead>
-                    <tr className="border-b border-border/60 text-[10px] font-normal uppercase tracking-wide text-foreground/40">
+                    <tr className="border-b border-border/60 text-[10px] font-medium uppercase text-foreground/40">
                       <th className="px-2 py-3">Role</th>
                       <th className="px-2 py-3">Permissions</th>
                       <th className="px-2 py-3">Assignments</th>
@@ -190,7 +190,7 @@ export default function AdminPermissionsPage() {
                     {filteredRoles.map((role: Role) => (
                       <tr key={role.id} className="hover:bg-white/5">
                         <td className="px-2 py-4">
-                          <p className="text-[13px] font-normal tracking-[0.08em] text-foreground">{role.name}</p>
+                          <p className="text-[13px] font-medium  text-foreground">{role.name}</p>
                           <p className="text-[12px] text-foreground/50">ID: {role.id}</p>
                         </td>
                         <td className="px-2 py-4">
@@ -214,14 +214,14 @@ export default function AdminPermissionsPage() {
                                   permissions: (role.permissions || []).join(", "),
                                 })
                               }
-                              className="h-9 cursor-pointer rounded-xl border border-white/10 bg-white/5 px-4 text-[11px] font-normal uppercase tracking-[0.2em] text-foreground/70 shadow-none hover:bg-white/10"
+                              className="h-9 cursor-pointer rounded-xl border border-white/10 bg-white/5 px-4 text-[11px] font-medium uppercase text-foreground/70 shadow-none hover:bg-white/10"
                             >
                               Edit
                             </Button>
                             <Button
                               type="button"
                               onClick={() => setRoleToDelete(role)}
-                              className="h-9 cursor-pointer rounded-xl bg-rose-500 px-4 text-[11px] font-normal uppercase tracking-[0.2em] text-white shadow-lg shadow-rose-500/20 hover:bg-rose-600"
+                              className="h-9 cursor-pointer rounded-xl bg-rose-500 px-4 text-[11px] font-medium uppercase text-white shadow-lg shadow-rose-500/20 hover:bg-rose-600"
                             >
                               <IconTrash size={15} />
                             </Button>
@@ -244,7 +244,7 @@ export default function AdminPermissionsPage() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-180 text-left">
                   <thead>
-                    <tr className="border-b border-border/60 text-[10px] font-normal uppercase tracking-wide text-foreground/40">
+                    <tr className="border-b border-border/60 text-[10px] font-medium uppercase text-foreground/40">
                       <th className="px-2 py-3">Operator</th>
                       <th className="px-2 py-3">Role</th>
                       <th className="px-2 py-3">Status</th>
@@ -255,7 +255,7 @@ export default function AdminPermissionsPage() {
                     {filteredStaff.map((member: Staff, index: number) => (
                       <tr key={member.id || index} className="hover:bg-white/5">
                         <td className="px-2 py-4">
-                          <p className="text-[13px] font-normal tracking-[0.08em] text-foreground">
+                          <p className="text-[13px] font-medium  text-foreground">
                             {member.name || member.fullName || "Unnamed"}
                           </p>
                           <p className="text-[12px] text-foreground/50">{member.email || "No email"}</p>
@@ -291,7 +291,7 @@ export default function AdminPermissionsPage() {
         {editor ? (
           <div className="space-y-5">
             <label className="space-y-2 block">
-              <span className="text-[10px] font-normal uppercase tracking-wide text-foreground/45">Role Name</span>
+              <span className="text-[10px] font-medium uppercase text-foreground/45">Role Name</span>
               <input
                 className="h-11 w-full rounded-2xl border border-white/10 bg-background/40 px-4 text-[13px] text-foreground outline-none transition-all focus:border-primary/30 focus:ring-1 focus:ring-primary/30"
                 value={editor.name}
@@ -299,7 +299,7 @@ export default function AdminPermissionsPage() {
               />
             </label>
             <label className="space-y-2 block">
-              <span className="text-[10px] font-normal uppercase tracking-wide text-foreground/45">Permissions</span>
+              <span className="text-[10px] font-medium uppercase text-foreground/45">Permissions</span>
               <textarea
                 rows={5}
                 className="w-full rounded-2xl border border-white/10 bg-background/40 px-4 py-3 text-[13px] text-foreground outline-none transition-all focus:border-primary/30 focus:ring-1 focus:ring-primary/30"
@@ -309,8 +309,8 @@ export default function AdminPermissionsPage() {
               />
             </label>
             <div className="flex justify-end gap-2">
-              <Button type="button" onClick={() => setEditor(null)} className="h-10 cursor-pointer rounded-xl border border-white/10 bg-white/5 px-4 text-[11px] font-normal uppercase tracking-[0.2em] text-foreground/70 shadow-none hover:bg-white/10">Cancel</Button>
-              <Button type="button" onClick={handleSaveRole} className="h-10 cursor-pointer rounded-xl bg-primary px-4 text-[11px] font-normal uppercase tracking-[0.2em] text-white shadow-lg shadow-primary/20 hover:bg-primary/90">Save Role</Button>
+              <Button type="button" onClick={() => setEditor(null)} className="h-10 cursor-pointer rounded-xl border border-white/10 bg-white/5 px-4 text-[11px] font-medium uppercase text-foreground/70 shadow-none hover:bg-white/10">Cancel</Button>
+              <Button type="button" onClick={handleSaveRole} className="h-10 cursor-pointer rounded-xl bg-primary px-4 text-[11px] font-medium uppercase text-white shadow-lg shadow-primary/20 hover:bg-primary/90">Save Role</Button>
             </div>
           </div>
         ) : null}

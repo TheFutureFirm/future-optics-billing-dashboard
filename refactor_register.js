@@ -12,7 +12,7 @@ const newReturn = `  return (
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/10 blur-[100px] rounded-full translate-x-1/2 translate-y-1/2 pointer-events-none" />
           
           <div className="relative z-10 mt-8">
-            <h1 className="text-4xl font-semibold tracking-tight text-foreground">Launch Your Network</h1>
+            <h1 className="text-4xl font-semibold  text-foreground">Launch Your Network</h1>
             <p className="mt-5 text-[15px] leading-relaxed text-foreground/70 max-w-sm">
               Join hundreds of ISPs utilizing Future Billing to automate payments, scale efficiently, and delight customers.
             </p>
@@ -42,13 +42,13 @@ const newReturn = `  return (
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.3em] text-primary">Create Account</p>
-                  <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground">
+                  <p className="text-xs font-semibold uppercase  text-primary">Create Account</p>
+                  <h2 className="mt-3 text-3xl font-semibold  text-foreground">
                     Start your onboarding
                   </h2>
                 </div>
-                <div className="rounded-2xl border border-border bg-background/85 px-4 py-2 text-sm font-medium text-foreground/70 shadow-sm backdrop-blur-sm">
-                  Step <span className="font-medium text-foreground">{step}</span> of 5
+                <div className="rounded-2xl border border-border bg-background/85 px-4 py-2 text-sm font-semibold text-foreground/70 shadow-sm backdrop-blur-sm">
+                  Step <span className="font-semibold text-foreground">{step}</span> of 5
                 </div>
               </div>
 
@@ -71,7 +71,7 @@ const newReturn = `  return (
                           {isComplete ? <IconCheck size={18} stroke={3} /> : <div className="[&>svg]:stroke-[2.5px] [&>svg]:w-[1.2rem]">{item.icon}</div>}
                         </div>
                         <div className="hidden min-w-0 xl:block">
-                          <p className={cn("text-[11px] font-medium uppercase tracking-wide", isActive || isComplete ? "text-foreground" : "text-foreground/40")}>{item.label}</p>
+                          <p className={cn("text-[11px] font-semibold uppercase ", isActive || isComplete ? "text-foreground" : "text-foreground/40")}>{item.label}</p>
                         </div>
                       </div>
                       {index < steps.length - 1 ? (

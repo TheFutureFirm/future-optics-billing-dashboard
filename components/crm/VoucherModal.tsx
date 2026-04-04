@@ -36,7 +36,7 @@ export function VoucherModal({ isOpen, onClose, onSubmit, isLoading }: VoucherMo
         
         {/* Code Type */}
         <div className="space-y-2">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Code Type <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Code Type <span className="text-red-500">*</span></label>
           <div className="flex items-center gap-6">
             <label className="flex items-center gap-2 cursor-pointer">
               <input 
@@ -65,7 +65,7 @@ export function VoucherModal({ isOpen, onClose, onSubmit, isLoading }: VoucherMo
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Number of Vouchers <span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Number of Vouchers <span className="text-red-500">*</span></label>
             <input 
               type="number" 
               name="numberOfVouchers"
@@ -77,7 +77,7 @@ export function VoucherModal({ isOpen, onClose, onSubmit, isLoading }: VoucherMo
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Number of Devices <span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Number of Devices <span className="text-red-500">*</span></label>
             <input 
               type="number" 
               name="numberOfDevices"
@@ -91,7 +91,7 @@ export function VoucherModal({ isOpen, onClose, onSubmit, isLoading }: VoucherMo
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Select Package <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Select Package <span className="text-red-500">*</span></label>
           <select 
             name="package"
             value={formData.package}
@@ -107,7 +107,7 @@ export function VoucherModal({ isOpen, onClose, onSubmit, isLoading }: VoucherMo
         </div>
 
         <div className="flex items-center justify-between pt-2">
-          <label className="text-[13px] font-medium text-foreground/80">Compensation</label>
+          <label className="text-[13px] font-semibold text-foreground/80">Compensation</label>
           <label className="relative inline-flex items-center cursor-pointer">
             <input 
               type="checkbox" 

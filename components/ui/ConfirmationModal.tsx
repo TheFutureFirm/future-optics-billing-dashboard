@@ -91,7 +91,7 @@ export function ConfirmationModal({
                     <div>
                       <Dialog.Title
                         as="h3"
-                        className="text-xl font-medium text-foreground uppercase tracking-wide"
+                        className="text-xl font-semibold text-foreground uppercase "
                       >
                         {title}
                       </Dialog.Title>
@@ -117,7 +117,7 @@ export function ConfirmationModal({
                       type="button"
                       onClick={onClose}
                       disabled={isLoading}
-                      className="flex-1 h-10 rounded-2xl border border-white/10 bg-white/5 text-foreground font-medium hover:bg-white/10 transition-all disabled:opacity-50 cursor-pointer uppercase tracking-wide text-xs"
+                      className="flex-1 h-10 rounded-2xl border border-white/10 bg-white/5 text-foreground font-semibold hover:bg-white/10 transition-all disabled:opacity-50 cursor-pointer uppercase text-xs"
                     >
                       {cancelLabel}
                     </button>
@@ -126,7 +126,7 @@ export function ConfirmationModal({
                       onClick={onConfirm}
                       disabled={isLoading}
                       className={cn(
-                        "flex-1 h-10 rounded-2xl font-medium transition-all shadow-lg cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wide text-xs",
+                        "flex-1 h-10 rounded-2xl font-semibold transition-all shadow-lg cursor-pointer flex items-center justify-center gap-2 uppercase text-xs",
                         styles.button,
                         isLoading ? "opacity-60 cursor-not-allowed" : "",
                       )}

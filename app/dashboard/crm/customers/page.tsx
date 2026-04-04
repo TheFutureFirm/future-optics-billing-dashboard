@@ -157,10 +157,10 @@ export default function CustomersPage() {
               className="bg-card backdrop-blur-md border border-white/10 dark:border-border/60 rounded-2xl p-6 flex items-center justify-between group hover:border-primary/20 transition-all shadow-sm"
             >
               <div>
-                <p className="text-[11px] font-normal text-foreground/50 uppercase tracking-wider mb-1.5">
+                <p className="text-[11px] font-medium text-foreground/50 uppercase r mb-1.5">
                   {stat.label}
                 </p>
-                <h3 className="text-3xl font-mono font-medium tracking-wide">
+                <h3 className="text-3xl font-mono font-semibold ">
                   {stat.val}
                 </h3>
               </div>
@@ -202,12 +202,12 @@ export default function CustomersPage() {
               <div key={filter.label} className="space-y-4">
                 <div className="flex items-center gap-2 ml-1">
                   <filter.icon size={12} className="text-foreground/30" />
-                  <label className="text-[11px] font-medium text-foreground/45 uppercase tracking-[0.2em]">
+                  <label className="text-[11px] font-semibold text-foreground/45 uppercase ">
                     {filter.label}
                   </label>
                 </div>
                 <div className="relative group">
-                  <select className="w-full bg-background/50 hover:bg-background/80 focus:bg-background border border-white/10 rounded-xl px-4 py-2 text-[14px] font-normal appearance-none focus:outline-none focus:ring-1 focus:ring-primary/40 transition-all cursor-pointer">
+                  <select className="w-full bg-background/50 hover:bg-background/80 focus:bg-background border border-white/10 rounded-xl px-4 py-2 text-[14px] font-medium appearance-none focus:outline-none focus:ring-1 focus:ring-primary/40 transition-all cursor-pointer">
                     {filter.options.map((opt) => (
                       <option key={opt}>{opt}</option>
                     ))}
@@ -233,13 +233,13 @@ export default function CustomersPage() {
             <div className="flex items-center gap-2">
               <Button
                 variant="outline"
-                className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-medium uppercase tracking-wider gap-2 px-4 transition-all"
+                className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-semibold uppercase r gap-2 px-4 transition-all"
               >
                 <IconRefresh size={18} /> Sync Radius
               </Button>
               <Button
                 onClick={() => setIsCreateModalOpen(true)}
-                className="h-10 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-medium uppercase tracking-wider gap-2 px-5 shadow-lg shadow-primary/20 transition-all cursor-pointer"
+                className="h-10 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-semibold uppercase r gap-2 px-5 shadow-lg shadow-primary/20 transition-all cursor-pointer"
               >
                 <IconPlus size={18} /> Create
               </Button>
@@ -251,28 +251,28 @@ export default function CustomersPage() {
           <table className="w-full text-left border-collapse min-w-250">
             <thead>
               <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
-                <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                   Full Name
                 </th>
-                <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                   Account
                 </th>
-                <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                   Phone
                 </th>
-                <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                   Plan
                 </th>
-                <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                   Status
                 </th>
-                <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                   Online
                 </th>
-                <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                   Expiry
                 </th>
-                <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em] text-right">
+                <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase text-right">
                   Uptime
                 </th>
               </tr>
@@ -316,13 +316,13 @@ export default function CustomersPage() {
                           name={customer.fullName || "User"}
                           size="sm"
                         />
-                        <span className="text-[14px] font-normal text-foreground group-hover:text-primary transition-colors">
+                        <span className="text-[14px] font-medium text-foreground group-hover:text-primary transition-colors">
                           {customer.fullName}
                         </span>
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="text-[13px] font-medium text-indigo-500 bg-indigo-500/5 px-2 py-1 rounded-lg border border-indigo-500/10">
+                      <span className="text-[13px] font-semibold text-indigo-500 bg-indigo-500/5 px-2 py-1 rounded-lg border border-indigo-500/10">
                         {customer.username}
                       </span>
                     </td>
@@ -330,14 +330,14 @@ export default function CustomersPage() {
                       {customer.phone}
                     </td>
                     <td className="px-6 py-4">
-                      <span className="px-2.5 py-1 rounded-lg bg-background border border-white/10 text-[10.5px] font-medium uppercase tracking-wider text-foreground/60">
+                      <span className="px-2.5 py-1 rounded-lg bg-background border border-white/10 text-[10.5px] font-semibold uppercase r text-foreground/60">
                         {customer.service}
                       </span>
                     </td>
                     <td className="px-6 py-4">
                       <span
                         className={cn(
-                          "flex items-center gap-1.5 w-fit px-2.5 py-1 rounded-full text-[12px] font-medium uppercase tracking-wider border",
+                          "flex items-center gap-1.5 w-fit px-2.5 py-1 rounded-full text-[12px] font-semibold uppercase r border",
                           customer.status === "on"
                             ? "bg-green-500/10 text-green-500 border-green-500/20"
                             : customer.status === "suspended"
@@ -365,7 +365,7 @@ export default function CustomersPage() {
                     <td className="px-6 py-4">
                       <span
                         className={cn(
-                          "text-xs font-medium",
+                          "text-xs font-semibold",
                           customer.isOnline
                             ? "text-green-500"
                             : "text-foreground/30",

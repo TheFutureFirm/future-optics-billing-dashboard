@@ -77,10 +77,10 @@ export default function AdminStatsGrid() {
 
           {/* Content */}
           <div className="min-w-0">
-            <p className="text-[10px] uppercase tracking-wide text-foreground/40 font-medium mb-0.5 truncate">
+            <p className="text-[10px] uppercase text-foreground/40 font-semibold mb-0.5 truncate">
               {stat.label}
             </p>
-            <h3 className="text-xl lg:text-2xl font-mono font-medium text-foreground truncate transition-colors">
+            <h3 className="text-xl lg:text-2xl font-mono font-semibold text-foreground truncate transition-colors">
               {stat.value}
             </h3>
           </div>

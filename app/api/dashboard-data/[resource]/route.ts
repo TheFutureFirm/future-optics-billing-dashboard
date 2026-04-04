@@ -28,32 +28,34 @@ export async function GET(
 ) {
   try {
     const { resource } = await params;
+    const proxyId = req.headers.get("x-proxy-company-id") || undefined;
+
     if (resource === "expense-items") {
-      return NextResponse.json(await getExpenses());
+      return NextResponse.json(await getExpenses(proxyId));
     }
 
     if (resource === "invoice-items") {
-      return NextResponse.json(await getInvoices());
+      return NextResponse.json(await getInvoices(proxyId));
     }
 
     if (resource === "acs-devices") {
-      return NextResponse.json(await getAcsClients());
+      return NextResponse.json(await getAcsClients(proxyId));
     }
 
     if (resource === "roles") {
-      return NextResponse.json(await getRoles());
+      return NextResponse.json(await getRoles(proxyId));
     }
 
     if (resource === "system-users") {
-      return NextResponse.json(await getCompanyStaff());
+      return NextResponse.json(await getCompanyStaff(proxyId));
     }
 
     if (resource === "referrals") {
-      return NextResponse.json(await getReferrals("company"));
+      return NextResponse.json(await getReferrals("company", proxyId));
     }
 
     if (resource === "orders") {
-      return NextResponse.json(await getTransactions("period"));
+      return NextResponse.json(await getTransactions("period", proxyId));
     }
 
     const config = getDashboardCollectionConfig(resource);
@@ -93,20 +95,22 @@ export async function POST(
     const { resource } = await params;
     const body = await req.json();
 
+    const proxyId = req.headers.get("x-proxy-company-id") || undefined;
+
     if (resource === "expense-items") {
-      return NextResponse.json(await createExpense(body), { status: 201 });
+      return NextResponse.json(await createExpense(body, proxyId), { status: 201 });
     }
 
     if (resource === "invoice-items") {
-      return NextResponse.json(await createInvoice(body), { status: 201 });
+      return NextResponse.json(await createInvoice(body, proxyId), { status: 201 });
     }
 
     if (resource === "roles") {
-      return NextResponse.json(await createRole(body), { status: 201 });
+      return NextResponse.json(await createRole(body, proxyId), { status: 201 });
     }
 
     if (resource === "system-users") {
-      return NextResponse.json(await createCompanyStaff(body), { status: 201 });
+      return NextResponse.json(await createCompanyStaff(body, proxyId), { status: 201 });
     }
 
     const config = getDashboardCollectionConfig(resource);

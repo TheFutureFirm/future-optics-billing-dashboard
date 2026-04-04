@@ -34,7 +34,7 @@ export function SiteModal({ isOpen, onClose, onSubmit, isLoading }: SiteModalPro
       <form onSubmit={handleSubmit} className="space-y-4">
         
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Site Name <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Site Name <span className="text-red-500">*</span></label>
           <input 
             name="siteName"
             required
@@ -46,7 +46,7 @@ export function SiteModal({ isOpen, onClose, onSubmit, isLoading }: SiteModalPro
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">IP Address <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">IP Address <span className="text-red-500">*</span></label>
           <input 
             name="ipAddress"
             required
@@ -59,7 +59,7 @@ export function SiteModal({ isOpen, onClose, onSubmit, isLoading }: SiteModalPro
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Radius Secret <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Radius Secret <span className="text-red-500">*</span></label>
           <input 
             name="secret"
             required
@@ -72,7 +72,7 @@ export function SiteModal({ isOpen, onClose, onSubmit, isLoading }: SiteModalPro
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Connection Type</label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Connection Type</label>
             <select 
               name="type"
               required
@@ -85,7 +85,7 @@ export function SiteModal({ isOpen, onClose, onSubmit, isLoading }: SiteModalPro
             </select>
           </div>
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Initial Status</label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Initial Status</label>
             <select 
               name="status"
               required

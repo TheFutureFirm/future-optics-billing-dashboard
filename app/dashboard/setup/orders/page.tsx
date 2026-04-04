@@ -65,31 +65,31 @@ export default function OrdersPage() {
             <table className="w-full text-left border-collapse min-w-[1000px]">
               <thead>
                 <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Order ID
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Name
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Plan Name
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Price
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Status
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Payment Type
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Date
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Coupon
                   </th>
-                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-4.5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Invoice
                   </th>
                 </tr>
@@ -113,10 +113,10 @@ export default function OrdersPage() {
                       <td className="px-6 py-4 text-[13px] font-mono text-foreground/80">
                         {order.id || order.orderId}
                       </td>
-                      <td className="px-6 py-4 text-[13px] font-normal text-foreground uppercase tracking-[0.12em]">
+                      <td className="px-6 py-4 text-[13px] font-medium text-foreground uppercase ">
                         {order.name || order.companyName || "-"}
                       </td>
-                      <td className="px-6 py-4 text-[13px] font-normal text-foreground/90">
+                      <td className="px-6 py-4 text-[13px] font-medium text-foreground/90">
                         {order.plan || order.planName || "-"}
                       </td>
                       <td className="px-6 py-4 text-[13px] font-mono text-foreground">
@@ -125,7 +125,7 @@ export default function OrdersPage() {
                       <td className="px-6 py-4">
                         <span
                           className={cn(
-                            "inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[11px] font-normal border",
+                            "inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[11px] font-medium border",
                             String(order.status || "")
                               .toLowerCase()
                               .includes("success")
@@ -136,7 +136,7 @@ export default function OrdersPage() {
                           {order.status || "Unknown"}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-[13px] font-normal text-foreground/80">
+                      <td className="px-6 py-4 text-[13px] font-medium text-foreground/80">
                         {order.type || order.paymentType || "-"}
                       </td>
                       <td className="px-6 py-4 text-[13px] font-mono text-foreground/70">
@@ -145,7 +145,7 @@ export default function OrdersPage() {
                       <td className="px-6 py-4 text-[13px] font-mono text-foreground/50 text-center">
                         {order.coupon || "-"}
                       </td>
-                      <td className="px-6 py-4 text-[13px] font-normal text-foreground/80">
+                      <td className="px-6 py-4 text-[13px] font-medium text-foreground/80">
                         {order.invoice || order.invoiceNote || "-"}
                       </td>
                     </tr>

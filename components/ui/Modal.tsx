@@ -77,7 +77,7 @@ export function Modal({
                 
                 {title && (
                   <div className="px-6 pt-6 pb-2">
-                    <h3 className="text-xl font-medium leading-6 text-foreground tracking-wide">
+                    <h3 className="text-xl font-semibold leading-6 text-foreground ">
                       {title}
                     </h3>
                   </div>

@@ -181,7 +181,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
   ];
 
   return (
-    <div className="space-y-12 max-w-400 mx-auto text-foreground font-normal">
+    <div className="space-y-12 max-w-400 mx-auto text-foreground font-medium">
       {/* Top Section: Header & Actions Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Profile Card & Info Table */}
@@ -192,17 +192,17 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 <UserAvatar name={customerName} size="md" />
                 <div className="space-y-0.5">
                   <h2
-                    className="text-xl font-normal text-foreground tracking-wide cursor-pointer hover:text-primary transition-colors"
+                    className="text-xl font-medium text-foreground  cursor-pointer hover:text-primary transition-colors"
                     onClick={() => setActiveModal("edit_client")}
                   >
                     {customerName}
                   </h2>
-                  <p className="text-md font-normal text-foreground/40">
+                  <p className="text-md font-medium text-foreground/40">
                     {customerEmail}
                   </p>
                 </div>
               </div>
-              <div className="flex flex-col items-end text-[11px] font-normal text-foreground/40 space-y-1">
+              <div className="flex flex-col items-end text-[11px] font-medium text-foreground/40 space-y-1">
                 <p>
                   MAC: <span className="text-foreground/80 ml-1">N/A</span>
                 </p>
@@ -215,7 +215,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 mb-8 text-md font-normal w-full">
+            <div className="flex flex-wrap items-center gap-3 mb-8 text-md font-medium w-full">
               <span
                 className="text-emerald-500 text-base cursor-pointer hover:underline"
                 onClick={() => setActiveModal("edit_client")}
@@ -275,12 +275,12 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                         key={row.label}
                         className="hover:bg-white/5 transition-colors"
                       >
-                        <td className="px-4 py-3 text-md font-normal text-foreground/60 w-1/3">
+                        <td className="px-4 py-3 text-md font-medium text-foreground/60 w-1/3">
                           {row.label}
                         </td>
                         <td
                           className={cn(
-                            "px-4 py-3 text-md font-normal",
+                            "px-4 py-3 text-md font-medium",
                             row.color || "text-foreground/80",
                           )}
                         >
@@ -293,10 +293,10 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
               </div>
 
               <div className="flex flex-col">
-                <h3 className="text-sm font-normal text-foreground mb-3">
+                <h3 className="text-sm font-medium text-foreground mb-3">
                   Child Accounts
                 </h3>
-                <div className="h-full min-h-35 rounded-md border border-border/60 flex items-center justify-center p-6 text-foreground/40 text-sm font-normal">
+                <div className="h-full min-h-35 rounded-md border border-border/60 flex items-center justify-center p-6 text-foreground/40 text-sm font-medium">
                   No child accounts found
                 </div>
               </div>
@@ -313,7 +313,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                   key={action.id}
                   onClick={() => setActiveModal(action.id)}
                   className={cn(
-                    "py-3 px-2 rounded-md transition-all text-center cursor-pointer text-md font-normal w-full",
+                    "py-3 px-2 rounded-md transition-all text-center cursor-pointer text-md font-medium w-full",
                     action.bg,
                     action.color,
                     "hover:brightness-110 active:scale-95",
@@ -325,13 +325,13 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
               ))}
               <button
                 onClick={() => setActiveModal("resolve_payment")}
-                className="col-span-2 py-2 rounded-md bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-500 text-md font-normal transition-all cursor-pointer mt-1"
+                className="col-span-2 py-2 rounded-md bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-500 text-md font-medium transition-all cursor-pointer mt-1"
               >
                 Resolve Payment
               </button>
               <button
                 onClick={() => setActiveModal("create_invoice")}
-                className="col-span-2 py-2 rounded-md bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 text-md font-normal transition-all cursor-pointer"
+                className="col-span-2 py-2 rounded-md bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 text-md font-medium transition-all cursor-pointer"
               >
                 Create Invoice
               </button>
@@ -381,10 +381,10 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             className="bg-card/40 backdrop-blur-xl border border-white/10 rounded-xl p-5 flex items-center justify-between shadow-lg"
           >
             <div className="space-y-1">
-              <p className="text-md font-normal text-foreground/50">
+              <p className="text-md font-medium text-foreground/50">
                 {stat.label}
               </p>
-              <p className={cn("text-sm font-normal", stat.color)}>
+              <p className={cn("text-sm font-medium", stat.color)}>
                 {stat.val}
               </p>
             </div>
@@ -408,7 +408,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "flex items-center gap-2 px-4 sm:px-6 py-2 rounded-lg text-sm font-normal transition-all",
+                "flex items-center gap-2 px-4 sm:px-6 py-2 rounded-lg text-sm font-medium transition-all",
                 activeTab === tab.id
                   ? "bg-[#6366f1] text-white shadow-lg"
                   : "text-foreground/50 hover:text-foreground hover:bg-white/5",
@@ -426,10 +426,10 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               <div className="space-y-18">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-normal text-foreground/60">
+                  <h4 className="text-sm font-medium text-foreground/60">
                     Realtime Traffic
                   </h4>
-                  <div className="flex items-center gap-4 text-[12px] font-normal">
+                  <div className="flex items-center gap-4 text-[12px] font-medium">
                     <div className="flex items-center gap-1.5 text-indigo-400">
                       <div className="w-2 h-2 rounded-full bg-indigo-500" />
                       <span>Downloads</span>
@@ -530,7 +530,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
               </div>
 
               <div className="flex flex-col min-h-75">
-                <h4 className="text-sm font-normal text-foreground/60 w-full text-left mb-6">
+                <h4 className="text-sm font-medium text-foreground/60 w-full text-left mb-6">
                   Monthly Data Usage
                 </h4>
                 <div className="flex-1 border-l border-b border-border/60 relative mt-4">
@@ -555,7 +555,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
           ) : (
             <div className="space-y-4">
               {/* Table Controls */}
-              <div className="flex items-center justify-between text-md font-normal text-foreground/60 px-1">
+              <div className="flex items-center justify-between text-md font-medium text-foreground/60 px-1">
                 <div className="flex items-center gap-2">
                   <span>Show</span>
                   <select className="bg-background/40 border border-white/10 rounded px-2 py-1 outline-none cursor-pointer">
@@ -592,7 +592,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                         ].map((h) => (
                           <th
                             key={h}
-                            className="px-4 py-3 text-[12px] font-normal text-foreground/60"
+                            className="px-4 py-3 text-[12px] font-medium text-foreground/60"
                           >
                             {h} <SortArrows />
                           </th>
@@ -609,7 +609,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                         ].map((h) => (
                           <th
                             key={h}
-                            className="px-4 py-3 text-[12px] font-normal text-foreground/60"
+                            className="px-4 py-3 text-[12px] font-medium text-foreground/60"
                           >
                             {h} <SortArrows />
                           </th>
@@ -625,7 +625,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                         ].map((h) => (
                           <th
                             key={h}
-                            className="px-4 py-3 text-[12px] font-normal text-foreground/60"
+                            className="px-4 py-3 text-[12px] font-medium text-foreground/60"
                           >
                             {h} <SortArrows />
                           </th>
@@ -638,7 +638,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                         colSpan={10}
                         className="px-6 py-8 text-center bg-background/20"
                       >
-                        <p className="text-sm font-normal text-foreground/40">
+                        <p className="text-sm font-medium text-foreground/40">
                           No data available in table
                         </p>
                       </td>
@@ -649,7 +649,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
 
               {/* Pagination Info */}
               <div className="flex items-center justify-between px-1 py-2">
-                <p className="text-md font-normal text-foreground/50">
+                <p className="text-md font-medium text-foreground/50">
                   Showing <span className="font-mono">0</span> to{" "}
                   <span className="font-mono">0</span> of{" "}
                   <span className="font-mono">0</span> entries
@@ -766,7 +766,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
       >
         <div className="space-y-4">
           <textarea
-            className="w-full h-32 bg-background/50 border border-white/10 rounded-xl p-4 text-sm font-normal focus:outline-none focus:ring-1 focus:ring-primary/40 transition-all placeholder:text-foreground/20"
+            className="w-full h-32 bg-background/50 border border-white/10 rounded-xl p-4 text-sm font-medium focus:outline-none focus:ring-1 focus:ring-primary/40 transition-all placeholder:text-foreground/20"
             placeholder="Type your message here..."
           />
         </div>
@@ -781,11 +781,11 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
         <div className="space-y-4 mt-2">
           <p className="text-sm text-foreground/60">
             Add balance to{" "}
-            <span className="text-foreground font-medium">{customerName}</span>
+            <span className="text-foreground font-semibold">{customerName}</span>
             's account.
           </p>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
+            <label className="text-xs font-semibold text-foreground/60 uppercase ">
               Amount (KES)
             </label>
             <input
@@ -812,7 +812,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 setDepositAmount("");
               }}
               disabled={isActionLoading}
-              className="flex-1 h-10 bg-primary hover:bg-primary/90 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wide shadow-primary/20 shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="flex-1 h-10 bg-primary hover:bg-primary/90 disabled:opacity-60 text-white rounded-xl text-xs font-semibold uppercase shadow-primary/20 shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               {isActionLoading ? (
                 <IconLoader2 size={16} className="animate-spin" />
@@ -822,7 +822,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             </button>
             <button
               onClick={closeModal}
-              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wide cursor-pointer transition-all border border-white/10"
+              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-semibold uppercase cursor-pointer transition-all border border-white/10"
             >
               Cancel
             </button>
@@ -839,10 +839,10 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
         <div className="space-y-4 mt-2">
           <p className="text-sm text-foreground/60">
             Select a new plan for{" "}
-            <span className="text-foreground font-medium">{customerName}</span>.
+            <span className="text-foreground font-semibold">{customerName}</span>.
           </p>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
+            <label className="text-xs font-semibold text-foreground/60 uppercase ">
               Select Package
             </label>
             <select
@@ -865,7 +865,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 )
               }
               disabled={isActionLoading}
-              className="flex-1 h-10 bg-primary hover:bg-primary/90 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wide shadow-primary/20 shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="flex-1 h-10 bg-primary hover:bg-primary/90 disabled:opacity-60 text-white rounded-xl text-xs font-semibold uppercase shadow-primary/20 shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               {isActionLoading ? (
                 <IconLoader2 size={16} className="animate-spin" />
@@ -875,7 +875,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             </button>
             <button
               onClick={closeModal}
-              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wide cursor-pointer transition-all border border-white/10"
+              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-semibold uppercase cursor-pointer transition-all border border-white/10"
             >
               Cancel
             </button>
@@ -892,10 +892,10 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
         <div className="space-y-4 mt-2">
           <p className="text-sm text-foreground/60">
             Temporarily override the package for{" "}
-            <span className="text-foreground font-medium">{customerName}</span>.
+            <span className="text-foreground font-semibold">{customerName}</span>.
           </p>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
+            <label className="text-xs font-semibold text-foreground/60 uppercase ">
               Override Package
             </label>
             <select
@@ -918,7 +918,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 )
               }
               disabled={isActionLoading}
-              className="flex-1 h-10 bg-cyan-500 hover:bg-cyan-600 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wide flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="flex-1 h-10 bg-cyan-500 hover:bg-cyan-600 disabled:opacity-60 text-white rounded-xl text-xs font-semibold uppercase flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               {isActionLoading ? (
                 <IconLoader2 size={16} className="animate-spin" />
@@ -928,7 +928,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             </button>
             <button
               onClick={closeModal}
-              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wide cursor-pointer transition-all border border-white/10"
+              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-semibold uppercase cursor-pointer transition-all border border-white/10"
             >
               Cancel
             </button>
@@ -945,10 +945,10 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
         <div className="space-y-4 mt-2">
           <p className="text-sm text-foreground/60">
             Create a child account linked to{" "}
-            <span className="text-foreground font-medium">{customerName}</span>.
+            <span className="text-foreground font-semibold">{customerName}</span>.
           </p>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
+            <label className="text-xs font-semibold text-foreground/60 uppercase ">
               Child Account Name
             </label>
             <input
@@ -974,7 +974,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 setChildAccountName("");
               }}
               disabled={isActionLoading}
-              className="flex-1 h-10 bg-primary hover:bg-primary/90 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wide shadow-primary/20 shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="flex-1 h-10 bg-primary hover:bg-primary/90 disabled:opacity-60 text-white rounded-xl text-xs font-semibold uppercase shadow-primary/20 shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               {isActionLoading ? (
                 <IconLoader2 size={16} className="animate-spin" />
@@ -984,7 +984,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             </button>
             <button
               onClick={closeModal}
-              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wide cursor-pointer transition-all border border-white/10"
+              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-semibold uppercase cursor-pointer transition-all border border-white/10"
             >
               Cancel
             </button>
@@ -1001,10 +1001,10 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
         <div className="space-y-4 mt-2">
           <p className="text-sm text-foreground/60">
             Manually resolve a pending payment for{" "}
-            <span className="text-foreground font-medium">{customerName}</span>.
+            <span className="text-foreground font-semibold">{customerName}</span>.
           </p>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
+            <label className="text-xs font-semibold text-foreground/60 uppercase ">
               Transaction / Mpesa Code
             </label>
             <input
@@ -1014,7 +1014,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
+            <label className="text-xs font-semibold text-foreground/60 uppercase ">
               Amount (KES)
             </label>
             <input
@@ -1036,7 +1036,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 )
               }
               disabled={isActionLoading}
-              className="flex-1 h-10 bg-cyan-500 hover:bg-cyan-600 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wide flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="flex-1 h-10 bg-cyan-500 hover:bg-cyan-600 disabled:opacity-60 text-white rounded-xl text-xs font-semibold uppercase flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               {isActionLoading ? (
                 <IconLoader2 size={16} className="animate-spin" />
@@ -1046,7 +1046,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             </button>
             <button
               onClick={closeModal}
-              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wide cursor-pointer transition-all border border-white/10"
+              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-semibold uppercase cursor-pointer transition-all border border-white/10"
             >
               Cancel
             </button>
@@ -1063,10 +1063,10 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
         <div className="space-y-4 mt-2">
           <p className="text-sm text-foreground/60">
             Generate an invoice for{" "}
-            <span className="text-foreground font-medium">{customerName}</span>.
+            <span className="text-foreground font-semibold">{customerName}</span>.
           </p>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
+            <label className="text-xs font-semibold text-foreground/60 uppercase ">
               Package / Service
             </label>
             <input
@@ -1076,7 +1076,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/60 uppercase tracking-wide">
+            <label className="text-xs font-semibold text-foreground/60 uppercase ">
               Notes (optional)
             </label>
             <textarea
@@ -1097,7 +1097,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 )
               }
               disabled={isActionLoading}
-              className="flex-1 h-10 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-60 text-white rounded-xl text-xs font-medium uppercase tracking-wide flex items-center justify-center gap-2 cursor-pointer transition-all"
+              className="flex-1 h-10 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-60 text-white rounded-xl text-xs font-semibold uppercase flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               {isActionLoading ? (
                 <IconLoader2 size={16} className="animate-spin" />
@@ -1107,7 +1107,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             </button>
             <button
               onClick={closeModal}
-              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-medium uppercase tracking-wide cursor-pointer transition-all border border-white/10"
+              className="flex-1 h-10 bg-white/5 hover:bg-white/10 text-foreground/60 rounded-xl text-xs font-semibold uppercase cursor-pointer transition-all border border-white/10"
             >
               Cancel
             </button>
@@ -1123,7 +1123,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
       >
         <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-2 mt-4 text-left text-foreground">
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/70">
+            <label className="text-xs font-semibold text-foreground/70">
               Full Name
             </label>
             <input
@@ -1137,7 +1137,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-foreground/70">
+              <label className="text-xs font-semibold text-foreground/70">
                 Account
               </label>
               <input
@@ -1149,7 +1149,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-foreground/70">
+              <label className="text-xs font-semibold text-foreground/70">
                 Old Username
               </label>
               <input
@@ -1161,7 +1161,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-foreground/70">
+              <label className="text-xs font-semibold text-foreground/70">
                 Secret
               </label>
               <input
@@ -1174,7 +1174,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-foreground/70">
+              <label className="text-xs font-semibold text-foreground/70">
                 Phone Number
               </label>
               <input
@@ -1188,7 +1188,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/70">
+            <label className="text-xs font-semibold text-foreground/70">
               Email
             </label>
             <input
@@ -1203,7 +1203,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-foreground/70">
+              <label className="text-xs font-semibold text-foreground/70">
                 House Number
               </label>
               <input
@@ -1215,7 +1215,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-foreground/70">
+              <label className="text-xs font-semibold text-foreground/70">
                 Apartment
               </label>
               <input
@@ -1229,7 +1229,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/70">
+            <label className="text-xs font-semibold text-foreground/70">
               Location
             </label>
             <input
@@ -1242,7 +1242,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/70">
+            <label className="text-xs font-semibold text-foreground/70">
               Service Type
             </label>
             <select
@@ -1260,7 +1260,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground/70">
+            <label className="text-xs font-semibold text-foreground/70">
               Package
             </label>
             <select
@@ -1286,7 +1286,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
                 )
               }
               disabled={isActionLoading}
-              className="flex items-center gap-2 bg-[#7e71ff] hover:bg-[#6e61ef] disabled:opacity-60 text-white px-8 py-2 rounded-lg font-medium text-sm transition-colors shadow-sm cursor-pointer"
+              className="flex items-center gap-2 bg-[#7e71ff] hover:bg-[#6e61ef] disabled:opacity-60 text-white px-8 py-2 rounded-lg font-semibold text-sm transition-colors shadow-sm cursor-pointer"
             >
               {isActionLoading ? (
                 <IconLoader2 size={16} className="animate-spin" />
@@ -1296,7 +1296,7 @@ export function CustomerDetailView({ customer }: CustomerDetailViewProps) {
             <button
               onClick={closeModal}
               disabled={isActionLoading}
-              className="bg-[#5f3c4c] hover:bg-[#4f2c3c] disabled:opacity-60 text-rose-300 px-8 py-2 rounded-lg font-medium text-sm transition-colors shadow-sm cursor-pointer"
+              className="bg-[#5f3c4c] hover:bg-[#4f2c3c] disabled:opacity-60 text-rose-300 px-8 py-2 rounded-lg font-semibold text-sm transition-colors shadow-sm cursor-pointer"
             >
               Cancel
             </button>

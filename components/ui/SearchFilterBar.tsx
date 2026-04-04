@@ -48,7 +48,7 @@ export function SearchFilterBar({
             placeholder={placeholder}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 bg-background/50 hover:bg-background/80 focus:bg-background text-sm font-normal text-foreground rounded-xl border-none outline-none ring-1 ring-white/10 focus:ring-primary/40 transition-all placeholder:text-foreground/30"
+            className="w-full pl-10 pr-4 py-2 bg-background/50 hover:bg-background/80 focus:bg-background text-sm font-medium text-foreground rounded-xl border-none outline-none ring-1 ring-white/10 focus:ring-primary/40 transition-all placeholder:text-foreground/30"
           />
         </div>
 
@@ -60,7 +60,7 @@ export function SearchFilterBar({
                 key={tab.id}
                 onClick={() => onTabChange(tab.id)}
                 className={cn(
-                  "relative px-4 cursor-pointer py-2 rounded-xl text-sm font-normal transition-all capitalize whitespace-nowrap select-none",
+                  "relative px-4 cursor-pointer py-2 rounded-xl text-sm font-medium transition-all capitalize whitespace-nowrap select-none",
                   activeTab === tab.id
                     ? "text-white"
                     : "text-foreground/60 hover:text-foreground hover:bg-white/5",

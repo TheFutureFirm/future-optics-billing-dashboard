@@ -72,7 +72,7 @@ export default function CustomerBalancePage() {
           rightElement={
             <Button
               variant="outline"
-              className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-4 transition-all cursor-pointer"
+              className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-medium uppercase gap-2 px-4 transition-all cursor-pointer"
             >
               <IconDownload size={18} /> Export Data
             </Button>
@@ -83,19 +83,19 @@ export default function CustomerBalancePage() {
             <table className="w-full text-left border-collapse min-w-[800px]">
               <thead>
                 <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
-                  <th className="px-6 py-5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Customer
                   </th>
-                  <th className="px-6 py-5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Expiry
                   </th>
-                  <th className="px-6 py-5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Balance
                   </th>
-                  <th className="px-6 py-5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Type
                   </th>
-                  <th className="px-6 py-5 text-[11px] md:text-xs font-normal text-foreground/60 uppercase tracking-[0.18em]">
+                  <th className="px-6 py-5 text-[11px] md:text-xs font-medium text-foreground/60 uppercase ">
                     Status
                   </th>
                 </tr>
@@ -116,7 +116,7 @@ export default function CustomerBalancePage() {
                       key={item.id}
                       className="group hover:bg-primary/5 transition-all duration-300 cursor-pointer"
                     >
-                      <td className="px-6 py-4 text-[13px] md:text-[14px] font-mono font-normal text-primary group-hover:underline transition-colors">
+                      <td className="px-6 py-4 text-[13px] md:text-[14px] font-mono font-medium text-primary group-hover:underline transition-colors">
                         {item.customer}
                       </td>
                       <td className="px-6 py-4 text-[13px] md:text-[14px] font-mono text-foreground/70">
@@ -125,13 +125,13 @@ export default function CustomerBalancePage() {
                       <td className="px-6 py-4 text-[13px] md:text-[14px] font-mono text-foreground">
                         {item.balance}
                       </td>
-                      <td className="px-6 py-4 text-[13px] md:text-[14px] font-normal text-foreground/80">
+                      <td className="px-6 py-4 text-[13px] md:text-[14px] font-medium text-foreground/80">
                         {item.type}
                       </td>
                       <td className="px-6 py-4">
                         <span
                           className={cn(
-                            "inline-flex items-center justify-center px-2 py-0.5 rounded text-[11px] md:text-xs font-normal border",
+                            "inline-flex items-center justify-center px-2 py-0.5 rounded text-[11px] md:text-xs font-medium border",
                             item.status === "Active"
                               ? "bg-green-500/10 text-green-500 border-green-500/20"
                               : "bg-amber-500/10 text-amber-500 border-amber-500/20",

@@ -8,10 +8,10 @@ export default function PermissionsPage() {
     <DashboardLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-medium tracking-wide uppercase">
+          <h1 className="text-2xl font-semibold  uppercase">
             Permissions
           </h1>
-          <p className="text-muted-foreground mt-1 text-sm uppercase tracking-wider">
+          <p className="text-muted-foreground mt-1 text-sm uppercase r">
             Define and assign access control roles.
           </p>
         </div>

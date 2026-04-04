@@ -245,7 +245,7 @@ export function Sidebar({ user }: { user?: { role?: string } | null }) {
             <IconCircle className="text-white fill-white" size={16} />
           </div>
           {!isCollapsed && (
-            <span className="text-[14.5px] font-normal tracking-wide text-foreground truncate max-w-[160px]">
+            <span className="text-[14.5px] font-medium  text-foreground truncate max-w-[160px]">
               {proxyCompany || "THE FUTURE"}
             </span>
           )}
@@ -266,7 +266,7 @@ export function Sidebar({ user }: { user?: { role?: string } | null }) {
             ) : (
               <div
                 key={idx}
-                className="pt-6 pb-2 px-3 text-[13px] font-normal text-foreground/70 uppercase tracking-wide"
+                className="pt-6 pb-2 px-3 text-[13px] font-medium text-foreground/70 uppercase "
               >
                 {item.title}
               </div>
@@ -317,7 +317,7 @@ export function Sidebar({ user }: { user?: { role?: string } | null }) {
                 >
                   <item.icon size={20} className="shrink-0" />
                   {!isCollapsed && (
-                    <span className="ml-3 text-[14.5px] lg:text-[15.5px] font-normal tracking-wide truncate">
+                    <span className="ml-3 text-[14.5px] lg:text-[15.5px] font-medium  truncate">
                       {item.title}
                     </span>
                   )}
@@ -343,7 +343,7 @@ export function Sidebar({ user }: { user?: { role?: string } | null }) {
               >
                 <div className="flex items-center flex-1">
                   <item.icon size={20} className="shrink-0 mr-3" />
-                  <span className="text-[14.5px] lg:text-[15.5px] font-normal tracking-wide truncate">
+                  <span className="text-[14.5px] lg:text-[15.5px] font-medium  truncate">
                     {item.title}
                   </span>
                 </div>
@@ -357,7 +357,7 @@ export function Sidebar({ user }: { user?: { role?: string } | null }) {
                         <Link
                           href={proxyUrl(child.url)}
                           className={cn(
-                            "flex items-center gap-3 px-3 py-2 rounded-lg text-[13.5px] font-normal transition-colors duration-150 cursor-pointer",
+                            "flex items-center gap-3 px-3 py-2 rounded-lg text-[13.5px] font-medium transition-colors duration-150 cursor-pointer",
                             isChildActive
                               ? "text-primary"
                               : "text-foreground/70 hover:text-primary",
@@ -390,7 +390,7 @@ export function Sidebar({ user }: { user?: { role?: string } | null }) {
           <Link
             href="/dashboard/admin/companies"
             className={cn(
-              "flex w-full cursor-pointer items-center rounded-xl px-3 py-2 text-amber-500 hover:bg-amber-500/10 transition-all duration-200 text-sm font-normal tracking-wide",
+              "flex w-full cursor-pointer items-center rounded-xl px-3 py-2 text-amber-500 hover:bg-amber-500/10 transition-all duration-200 text-sm font-medium ",
               isCollapsed ? "justify-center" : "justify-start",
             )}
             title="Exit company session"
@@ -408,7 +408,7 @@ export function Sidebar({ user }: { user?: { role?: string } | null }) {
         >
           <IconLogout size={20} />
           {!isCollapsed && (
-            <span className="ml-3 text-sm font-normal">Log out</span>
+            <span className="ml-3 text-sm font-medium">Log out</span>
           )}
         </button>
       </div>

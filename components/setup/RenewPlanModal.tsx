@@ -28,18 +28,18 @@ export function RenewPlanModal({ isOpen, onClose, onSubmit, isLoading, packageTi
         {/* Package Summary Block */}
         <div className="bg-primary/5 border border-primary/20 rounded-xl p-4 space-y-2">
           <div className="flex justify-between items-center text-sm">
-            <span className="text-foreground/70 font-medium">Package:</span>
-            <span className="text-primary font-medium">{packageTitle}</span>
+            <span className="text-foreground/70 font-semibold">Package:</span>
+            <span className="text-primary font-semibold">{packageTitle}</span>
           </div>
           <div className="flex justify-between items-center text-sm">
-            <span className="text-foreground/70 font-medium">Amount:</span>
-            <span className="text-foreground font-mono font-medium">{price}</span>
+            <span className="text-foreground/70 font-semibold">Amount:</span>
+            <span className="text-foreground font-mono font-semibold">{price}</span>
           </div>
         </div>
 
         {/* Input Block */}
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80">Enter M-Pesa Number <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80">Enter M-Pesa Number <span className="text-red-500">*</span></label>
           <input 
             type="tel"
             required

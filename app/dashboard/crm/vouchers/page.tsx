@@ -101,13 +101,13 @@ export default function VouchersPage() {
         <div className="flex items-center justify-end gap-3 mb-4">
           <Button
             onClick={() => setIsVoucherModalOpen(true)}
-            className="h-10 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-medium uppercase tracking-wider gap-2 px-5 shadow-lg shadow-primary/20 transition-all"
+            className="h-10 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-semibold uppercase r gap-2 px-5 shadow-lg shadow-primary/20 transition-all"
           >
             <IconPlus size={18} /> Generate Voucher
           </Button>
           <Button
             onClick={openDeleteAllUsedModal}
-            className="h-10 bg-red-500 hover:bg-red-600 text-white rounded-xl text-xs font-medium uppercase tracking-wider gap-2 px-5 shadow-lg shadow-red-500/20 transition-all"
+            className="h-10 bg-red-500 hover:bg-red-600 text-white rounded-xl text-xs font-semibold uppercase r gap-2 px-5 shadow-lg shadow-red-500/20 transition-all"
           >
             Delete All Used Vouchers
           </Button>
@@ -119,25 +119,25 @@ export default function VouchersPage() {
             <table className="w-full text-left border-collapse min-w-[900px]">
               <thead>
                 <tr className="bg-white/5 border-b border-white/10 dark:border-border/60">
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Package Name
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Price
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Validity
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Total Vouchers
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Used
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Unused
                   </th>
-                  <th className="px-6 py-4 text-[11px] font-medium text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] font-semibold text-foreground/50 uppercase ">
                     Action
                   </th>
                 </tr>
@@ -176,7 +176,7 @@ export default function VouchersPage() {
                       className="group hover:bg-primary/2 transition-all duration-300 cursor-pointer"
                     >
                       <td className="px-6 py-4">
-                        <span className="text-[13px] font-normal text-foreground group-hover:text-primary transition-colors">
+                        <span className="text-[13px] font-medium text-foreground group-hover:text-primary transition-colors">
                           {voucher.packageName}
                         </span>
                       </td>
@@ -208,7 +208,7 @@ export default function VouchersPage() {
                                 `/dashboard/crm/vouchers/${voucher.id}`,
                               );
                             }}
-                            className="px-3 py-1.5 rounded bg-teal-500/10 text-teal-500 text-xs font-medium hover:bg-teal-500/20 transition-colors cursor-pointer"
+                            className="px-3 py-1.5 rounded bg-teal-500/10 text-teal-500 text-xs font-semibold hover:bg-teal-500/20 transition-colors cursor-pointer"
                           >
                             View Vouchers
                           </button>
@@ -217,7 +217,7 @@ export default function VouchersPage() {
                               e.stopPropagation();
                               openDeleteModal(voucher);
                             }}
-                            className="px-3 py-1.5 rounded bg-red-500/10 text-red-500 text-xs font-medium hover:bg-red-500/20 transition-colors cursor-pointer"
+                            className="px-3 py-1.5 rounded bg-red-500/10 text-red-500 text-xs font-semibold hover:bg-red-500/20 transition-colors cursor-pointer"
                           >
                             Delete All
                           </button>

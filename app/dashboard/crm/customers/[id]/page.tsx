@@ -50,10 +50,10 @@ export default function CustomerProfilePage() {
               />
             </Link>
             <div className="space-y-1">
-              <h1 className="text-3xl font-medium tracking-wide text-foreground">
+              <h1 className="text-3xl font-semibold  text-foreground">
                 {customer.fullName || "User"}
               </h1>
-              <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-foreground/30">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase text-foreground/30">
                 <span className="text-indigo-500">Customer Profile</span>
                 <span className="opacity-50">•</span>
                 <span>{customer.username}</span>
@@ -62,10 +62,10 @@ export default function CustomerProfilePage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <button className="px-6 py-2 rounded-2xl bg-card border border-white/10 text-[11px] font-medium uppercase tracking-[0.2em] text-foreground/40 hover:text-foreground hover:bg-white/5 transition-all shadow-lg active:scale-95 cursor-pointer">
+            <button className="px-6 py-2 rounded-2xl bg-card border border-white/10 text-[11px] font-semibold uppercase text-foreground/40 hover:text-foreground hover:bg-white/5 transition-all shadow-lg active:scale-95 cursor-pointer">
               Export Data
             </button>
-            <button className="px-6 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-medium uppercase tracking-[0.2em] transition-all shadow-xl shadow-indigo-600/20 active:scale-95 cursor-pointer">
+            <button className="px-6 py-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold uppercase transition-all shadow-xl shadow-indigo-600/20 active:scale-95 cursor-pointer">
               Print Invoice
             </button>
           </div>

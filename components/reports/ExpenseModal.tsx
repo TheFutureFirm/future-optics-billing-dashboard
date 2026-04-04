@@ -33,7 +33,7 @@ export function ExpenseModal({ isOpen, onClose, onSubmit, isLoading }: ExpenseMo
       <form onSubmit={handleSubmit} className="space-y-4">
         
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Expense Title <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Expense Title <span className="text-red-500">*</span></label>
           <input 
             name="title"
             required
@@ -46,7 +46,7 @@ export function ExpenseModal({ isOpen, onClose, onSubmit, isLoading }: ExpenseMo
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Amount (Ksh) <span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Amount (Ksh) <span className="text-red-500">*</span></label>
             <input 
               name="amount"
               type="number"
@@ -60,7 +60,7 @@ export function ExpenseModal({ isOpen, onClose, onSubmit, isLoading }: ExpenseMo
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Date <span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Date <span className="text-red-500">*</span></label>
             <input 
               name="date"
               type="date"
@@ -73,7 +73,7 @@ export function ExpenseModal({ isOpen, onClose, onSubmit, isLoading }: ExpenseMo
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80">Notes / Description {`(optional)`}</label>
+          <label className="text-[12px] font-semibold text-foreground/80">Notes / Description {`(optional)`}</label>
           <textarea 
             name="description"
             rows={3}

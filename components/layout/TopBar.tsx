@@ -80,7 +80,7 @@ export default function TopBar() {
         <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-background/50 backdrop-blur-md rounded-xl border border-border/60">
           <div className="flex items-center gap-1.5">
             <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
-            <span className="text-[10px] font-medium text-foreground/40 uppercase tracking-wide">
+            <span className="text-[10px] font-semibold text-foreground/40 uppercase ">
               System Online
             </span>
           </div>
@@ -125,10 +125,10 @@ export default function TopBar() {
               <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-green-500 border-2 border-sidebar rounded-full" />
             </div>
             <div className="hidden sm:flex flex-col items-start space-y-.05">
-              <span className="text-[13px] font-medium text-foreground/90 group-hover:text-primary transition-colors tracking-wide">
+              <span className="text-[13px] font-semibold text-foreground/90 group-hover:text-primary transition-colors ">
                 {displayName}
               </span>
-              <span className="text-[10px] font-medium text-foreground/40 uppercase tracking-wide">
+              <span className="text-[10px] font-semibold text-foreground/40 uppercase ">
                 {displayRole}
               </span>
             </div>

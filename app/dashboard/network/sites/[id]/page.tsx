@@ -54,13 +54,13 @@ export default function SiteDetailPage() {
                 <div className="p-2 bg-primary/20 text-primary rounded-lg shrink-0">
                   <IconBolt size={20} className="fill-current" />
                 </div>
-                <h3 className="text-base font-normal tracking-wide text-foreground">
+                <h3 className="text-base font-medium  text-foreground">
                   {site?.name || "Unknown site"}
                 </h3>
               </div>
               <div className="p-6 space-y-4">
                 <div className="flex items-center gap-3 text-sm text-foreground/80">
-                  <span className="font-normal tracking-wide">
+                  <span className="font-medium ">
                     Location:{" "}
                     <span className="text-foreground">
                       {site?.location || "Not provided"}
@@ -68,7 +68,7 @@ export default function SiteDetailPage() {
                   </span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-foreground/80">
-                  <span className="font-normal tracking-wide">
+                  <span className="font-medium ">
                     Identifier:{" "}
                     <span className="font-mono text-foreground">
                       {site?.id || siteId}
@@ -78,7 +78,7 @@ export default function SiteDetailPage() {
                 <div className="pt-2">
                   <span
                     className={cn(
-                      "inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[13px] font-normal tracking-wide shadow-sm",
+                      "inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[13px] font-medium  shadow-sm",
                       String(site?.status || "")
                         .toLowerCase()
                         .includes("on") ||
@@ -99,7 +99,7 @@ export default function SiteDetailPage() {
             <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl p-5 shadow-sm space-y-4">
               <Button
                 disabled
-                className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-normal tracking-wide justify-start px-5 text-sm rounded-xl shadow-lg shadow-primary/20 transition-all group"
+                className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-medium  justify-start px-5 text-sm rounded-xl shadow-lg shadow-primary/20 transition-all group"
               >
                 <IconBox
                   size={18}
@@ -109,7 +109,7 @@ export default function SiteDetailPage() {
               </Button>
               <Button
                 disabled
-                className="w-full h-12 bg-primary/80 hover:bg-primary/90 text-white font-normal tracking-wide justify-start px-5 text-sm rounded-xl transition-all group"
+                className="w-full h-12 bg-primary/80 hover:bg-primary/90 text-white font-medium  justify-start px-5 text-sm rounded-xl transition-all group"
               >
                 <IconDownload
                   size={18}
@@ -130,7 +130,7 @@ export default function SiteDetailPage() {
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    "flex items-center gap-2 px-6 py-2 rounded-lg text-sm font-normal tracking-wide transition-all duration-300 cursor-pointer",
+                    "flex items-center gap-2 px-6 py-2 rounded-lg text-sm font-medium  transition-all duration-300 cursor-pointer",
                     activeTab === tab.id
                       ? "bg-primary text-white shadow-lg shadow-primary/20"
                       : "text-foreground/50 hover:text-foreground hover:bg-white/5",
@@ -146,7 +146,7 @@ export default function SiteDetailPage() {
               {activeTab === "config" ? (
                 <div className="w-full flex flex-col">
                   <div className="p-6 border-b border-border/60">
-                    <h3 className="text-[15px] font-normal tracking-wide text-foreground">
+                    <h3 className="text-[15px] font-medium  text-foreground">
                       Configure Site
                     </h3>
                   </div>
@@ -162,7 +162,7 @@ export default function SiteDetailPage() {
                         className="border-b border-border/60 last:border-0"
                       >
                         <AccordionTrigger className="px-5 py-4 hover:bg-white/5 transition-colors group">
-                          <span className="text-[13px] font-normal tracking-wide text-foreground/80 group-hover:text-foreground">
+                          <span className="text-[13px] font-medium  text-foreground/80 group-hover:text-foreground">
                             RouterOS OVPN & Radius Config
                           </span>
                         </AccordionTrigger>
@@ -178,7 +178,7 @@ export default function SiteDetailPage() {
                         className="border-b border-border/60 last:border-0"
                       >
                         <AccordionTrigger className="px-5 py-4 hover:bg-white/5 transition-colors group">
-                          <span className="text-[13px] font-normal tracking-wide text-foreground/80 group-hover:text-foreground">
+                          <span className="text-[13px] font-medium  text-foreground/80 group-hover:text-foreground">
                             Hotspot - Config
                           </span>
                         </AccordionTrigger>

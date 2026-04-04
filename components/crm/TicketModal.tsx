@@ -38,7 +38,7 @@ export function TicketModal({ isOpen, onClose, onSubmit, isLoading }: TicketModa
         
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Customer <span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Customer <span className="text-red-500">*</span></label>
             <select 
               name="customer"
               required
@@ -52,7 +52,7 @@ export function TicketModal({ isOpen, onClose, onSubmit, isLoading }: TicketModa
             </select>
           </div>
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Assign Technician <span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Assign Technician <span className="text-red-500">*</span></label>
             <select 
               name="technician"
               required
@@ -68,7 +68,7 @@ export function TicketModal({ isOpen, onClose, onSubmit, isLoading }: TicketModa
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Due Date</label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Due Date</label>
             <input 
               type="date" 
               name="dueDate"
@@ -78,7 +78,7 @@ export function TicketModal({ isOpen, onClose, onSubmit, isLoading }: TicketModa
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Due Time <span className="text-red-500">*</span></label>
+            <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Due Time <span className="text-red-500">*</span></label>
             <input 
               type="time" 
               name="dueTime"
@@ -91,7 +91,7 @@ export function TicketModal({ isOpen, onClose, onSubmit, isLoading }: TicketModa
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Ticket Subject <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Ticket Subject <span className="text-red-500">*</span></label>
           <input 
             type="text" 
             name="subject"
@@ -103,7 +103,7 @@ export function TicketModal({ isOpen, onClose, onSubmit, isLoading }: TicketModa
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Ticket Description</label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Ticket Description</label>
           <textarea 
             name="description"
             rows={2}
@@ -114,7 +114,7 @@ export function TicketModal({ isOpen, onClose, onSubmit, isLoading }: TicketModa
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Ticket Notes</label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Ticket Notes</label>
           <textarea 
             name="notes"
             rows={2}
@@ -125,18 +125,18 @@ export function TicketModal({ isOpen, onClose, onSubmit, isLoading }: TicketModa
         </div>
 
         <div className="space-y-1.5 pb-2">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Attachments</label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Attachments</label>
           <div className="w-full border border-dashed border-white/20 bg-background/30 rounded-xl px-4 py-6 flex flex-col items-center justify-center cursor-pointer hover:bg-background/50 transition-colors">
             <div className="p-2 bg-primary/10 text-primary rounded-lg mb-2">
               <IconUpload size={20} />
             </div>
-            <p className="text-xs font-medium">Click to upload <span className="font-normal opacity-60">your file here</span></p>
+            <p className="text-xs font-semibold">Click to upload <span className="font-medium opacity-60">your file here</span></p>
           </div>
         </div>
 
         <div className="pt-2 flex justify-end gap-3">
           <Button type="button" variant="outline" onClick={onClose} className="px-6 rounded-xl border-white/10 hover:bg-white/5 as-child">
-            <span className="text-sm font-medium">Close</span>
+            <span className="text-sm font-semibold">Close</span>
           </Button>
           <Button type="submit" disabled={isLoading} className="px-6 rounded-xl bg-primary hover:bg-primary-hover text-white">
             {isLoading ? "Creating..." : "Create Ticket"}

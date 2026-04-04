@@ -88,7 +88,7 @@ export default function InvoiceReportPage() {
         />
         <div className="bg-card border border-white/10 dark:border-border/60 rounded-2xl p-5 flex flex-wrap lg:flex-nowrap items-end gap-4 shadow-sm">
           <div className="flex-1 min-w-[200px] space-y-1.5">
-            <label className="text-xs md:text-[13px] font-normal text-foreground/70 tracking-[0.12em] uppercase">
+            <label className="text-xs md:text-[13px] font-medium text-foreground/70  uppercase">
               Issue Date
             </label>
             <input
@@ -97,7 +97,7 @@ export default function InvoiceReportPage() {
             />
           </div>
           <div className="flex-1 min-w-[200px] space-y-1.5">
-            <label className="text-xs md:text-[13px] font-normal text-foreground/70 tracking-[0.12em] uppercase">
+            <label className="text-xs md:text-[13px] font-medium text-foreground/70  uppercase">
               Customer
             </label>
             <input
@@ -138,13 +138,13 @@ export default function InvoiceReportPage() {
               <Button
                 disabled
                 variant="outline"
-                className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-4 transition-all"
+                className="h-10 border-white/10 bg-card/60 rounded-xl text-xs font-medium uppercase gap-2 px-4 transition-all"
               >
                 <IconDownload size={18} /> Export
               </Button>
               <Button
                 onClick={() => setIsModalOpen(true)}
-                className="h-10 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-normal uppercase tracking-[0.18em] gap-2 px-5 shadow-lg shadow-primary/20 transition-all cursor-pointer"
+                className="h-10 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-medium uppercase gap-2 px-5 shadow-lg shadow-primary/20 transition-all cursor-pointer"
               >
                 <IconPlus size={18} /> Create
               </Button>
@@ -156,22 +156,22 @@ export default function InvoiceReportPage() {
             <table className="w-full text-left border-collapse min-w-[800px]">
               <thead>
                 <tr className="bg-background/40 border-b border-white/10 dark:border-border/60">
-                  <th className="px-6 py-4 text-[11px] md:text-xs font-normal text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] md:text-xs font-medium text-foreground/50 uppercase ">
                     Invoice
                   </th>
-                  <th className="px-6 py-4 text-[11px] md:text-xs font-normal text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] md:text-xs font-medium text-foreground/50 uppercase ">
                     Customer
                   </th>
-                  <th className="px-6 py-4 text-[11px] md:text-xs font-normal text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] md:text-xs font-medium text-foreground/50 uppercase ">
                     Issue Date
                   </th>
-                  <th className="px-6 py-4 text-[11px] md:text-xs font-normal text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] md:text-xs font-medium text-foreground/50 uppercase ">
                     Due Date
                   </th>
-                  <th className="px-6 py-4 text-[11px] md:text-xs font-normal text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] md:text-xs font-medium text-foreground/50 uppercase ">
                     Due Amount
                   </th>
-                  <th className="px-6 py-4 text-[11px] md:text-xs font-normal text-foreground/50 uppercase tracking-[0.2em]">
+                  <th className="px-6 py-4 text-[11px] md:text-xs font-medium text-foreground/50 uppercase ">
                     Status
                   </th>
                 </tr>
@@ -195,7 +195,7 @@ export default function InvoiceReportPage() {
                       <td className="px-6 py-4 text-[13px] md:text-sm font-mono text-primary group-hover:underline">
                         {inv.id || inv._id}
                       </td>
-                      <td className="px-6 py-4 text-[13px] md:text-sm font-normal text-foreground">
+                      <td className="px-6 py-4 text-[13px] md:text-sm font-medium text-foreground">
                         {inv.customer}
                       </td>
                       <td className="px-6 py-4 text-[13px] md:text-sm font-mono text-foreground/60">
@@ -210,7 +210,7 @@ export default function InvoiceReportPage() {
                       <td className="px-6 py-4">
                         <span
                           className={cn(
-                            "inline-flex items-center justify-center px-2 py-1 rounded text-[11px] md:text-xs font-normal",
+                            "inline-flex items-center justify-center px-2 py-1 rounded text-[11px] md:text-xs font-medium",
                             String(inv.status || "").toLowerCase() === "paid"
                               ? "bg-green-500/10 text-green-500"
                               : String(inv.status || "").toLowerCase() ===

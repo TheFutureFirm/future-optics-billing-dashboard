@@ -102,8 +102,8 @@ export default function AdminOrdersPage() {
               <IconCheck size={20} className="text-emerald-500" stroke={1.5} />
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-wide text-foreground/40 font-medium mb-0.5">Successful</p>
-              <p className="text-2xl font-mono font-medium text-foreground tracking-wide">{successCount}</p>
+              <p className="text-[10px] uppercase text-foreground/40 font-semibold mb-0.5">Successful</p>
+              <p className="text-2xl font-mono font-semibold text-foreground ">{successCount}</p>
             </div>
           </div>
 
@@ -112,8 +112,8 @@ export default function AdminOrdersPage() {
               <IconRefresh size={20} className="text-amber-500" stroke={1.5} />
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-wide text-foreground/40 font-medium mb-0.5">Pending</p>
-              <p className="text-2xl font-mono font-medium text-foreground tracking-wide">{pendingCount}</p>
+              <p className="text-[10px] uppercase text-foreground/40 font-semibold mb-0.5">Pending</p>
+              <p className="text-2xl font-mono font-semibold text-foreground ">{pendingCount}</p>
             </div>
           </div>
 
@@ -122,8 +122,8 @@ export default function AdminOrdersPage() {
               <IconReceipt2 size={20} className="text-primary" stroke={1.5} />
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-wide text-foreground/40 font-medium mb-0.5">Visible Orders</p>
-              <p className="text-2xl font-mono font-medium text-foreground tracking-wide">{filteredOrders.length}</p>
+              <p className="text-[10px] uppercase text-foreground/40 font-semibold mb-0.5">Visible Orders</p>
+              <p className="text-2xl font-mono font-semibold text-foreground ">{filteredOrders.length}</p>
             </div>
           </div>
         </div>
@@ -138,7 +138,7 @@ export default function AdminOrdersPage() {
           onTabChange={setActiveTab}
           placeholder="Search by order ID, customer, or account..."
           rightElement={
-            <Button disabled className="h-10 bg-white/5 text-foreground/45 border border-white/10 rounded-xl text-xs font-medium uppercase tracking-wider gap-2 px-4 cursor-not-allowed">
+            <Button disabled className="h-10 bg-white/5 text-foreground/45 border border-white/10 rounded-xl text-xs font-semibold uppercase r gap-2 px-4 cursor-not-allowed">
               Export currently unavailable
             </Button>
           }
@@ -149,20 +149,20 @@ export default function AdminOrdersPage() {
             <table className="w-full text-left border-collapse whitespace-nowrap">
               <thead>
                 <tr className="border-b border-border/60 bg-background/20">
-                  <th className="px-6 py-4 text-[10px] font-medium text-foreground/40 uppercase tracking-wide">Order ID</th>
-                  <th className="px-6 py-4 text-[10px] font-medium text-foreground/40 uppercase tracking-wide">Customer</th>
-                  <th className="px-6 py-4 text-[10px] font-medium text-foreground/40 uppercase tracking-wide">Plan</th>
-                  <th className="px-6 py-4 text-[10px] font-medium text-foreground/40 uppercase tracking-wide">Amount</th>
-                  <th className="px-6 py-4 text-[10px] font-medium text-foreground/40 uppercase tracking-wide">Status</th>
-                  <th className="px-6 py-4 text-[10px] font-medium text-foreground/40 uppercase tracking-wide">Gateway</th>
-                  <th className="px-6 py-4 text-[10px] font-medium text-foreground/40 uppercase tracking-wide">Date</th>
-                  <th className="px-6 py-4 text-[10px] font-medium text-foreground/40 uppercase tracking-wide text-right">Action</th>
+                  <th className="px-6 py-4 text-[10px] font-semibold text-foreground/40 uppercase ">Order ID</th>
+                  <th className="px-6 py-4 text-[10px] font-semibold text-foreground/40 uppercase ">Customer</th>
+                  <th className="px-6 py-4 text-[10px] font-semibold text-foreground/40 uppercase ">Plan</th>
+                  <th className="px-6 py-4 text-[10px] font-semibold text-foreground/40 uppercase ">Amount</th>
+                  <th className="px-6 py-4 text-[10px] font-semibold text-foreground/40 uppercase ">Status</th>
+                  <th className="px-6 py-4 text-[10px] font-semibold text-foreground/40 uppercase ">Gateway</th>
+                  <th className="px-6 py-4 text-[10px] font-semibold text-foreground/40 uppercase ">Date</th>
+                  <th className="px-6 py-4 text-[10px] font-semibold text-foreground/40 uppercase text-right">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={8} className="px-6 py-12 text-center text-foreground/50 text-sm tracking-wide">
+                    <td colSpan={8} className="px-6 py-12 text-center text-foreground/50 text-sm ">
                       Loading live system transactions...
                     </td>
                   </tr>
@@ -174,26 +174,26 @@ export default function AdminOrdersPage() {
                           {order.id}
                         </Link>
                       </td>
-                      <td className="px-6 py-4 text-[13px] font-medium text-foreground tracking-wide">
+                      <td className="px-6 py-4 text-[13px] font-semibold text-foreground ">
                         {order.customer || order.account || "N/A"}
                       </td>
                       <td className="px-6 py-4 text-[13px] text-foreground/70">
                         {order.packageTitle || order.packageName || "N/A"}
                       </td>
-                      <td className="px-6 py-4 font-mono text-[13px] tracking-wide text-foreground/90">
+                      <td className="px-6 py-4 font-mono text-[13px]  text-foreground/90">
                         KES {Number(order.amount || 0).toLocaleString()}
                       </td>
                       <td className="px-6 py-4">
-                        <span className={cn("text-[10px] font-medium uppercase tracking-wide px-2.5 py-1 rounded-md", statusBadge(order.status))}>
+                        <span className={cn("text-[10px] font-semibold uppercase px-2.5 py-1 rounded-md", statusBadge(order.status))}>
                           {String(order.status || "unknown")}
                         </span>
                       </td>
                       <td className="px-6 py-4 text-[13px] text-foreground/70">{order.gateway || "N/A"}</td>
-                      <td className="px-6 py-4 font-mono text-[12px] text-foreground/60 tracking-wider">
+                      <td className="px-6 py-4 font-mono text-[12px] text-foreground/60 r">
                         {order.date || order.createdAt || "N/A"}
                       </td>
                       <td className="px-6 py-4 text-right">
-                        <Link href={`/dashboard/admin/orders/${order.id}`} className="inline-flex h-9 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 text-[11px] font-medium uppercase tracking-wide text-foreground/70 hover:bg-white/10">
+                        <Link href={`/dashboard/admin/orders/${order.id}`} className="inline-flex h-9 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 text-[11px] font-semibold uppercase text-foreground/70 hover:bg-white/10">
                           <IconEye size={15} />
                           View
                         </Link>
@@ -202,7 +202,7 @@ export default function AdminOrdersPage() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={8} className="px-6 py-12 text-center text-foreground/50 text-sm tracking-wide">
+                    <td colSpan={8} className="px-6 py-12 text-center text-foreground/50 text-sm ">
                       No live orders matched the current filter.
                     </td>
                   </tr>

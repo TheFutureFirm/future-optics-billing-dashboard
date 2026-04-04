@@ -35,7 +35,7 @@ export function LeadModal({ isOpen, onClose, onSubmit, isLoading }: LeadModalPro
     <Modal isOpen={isOpen} onClose={onClose} title="Create New Lead" size="md">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Lead Name <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Lead Name <span className="text-red-500">*</span></label>
           <input 
             type="text" 
             name="name"
@@ -47,7 +47,7 @@ export function LeadModal({ isOpen, onClose, onSubmit, isLoading }: LeadModalPro
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Lead Email</label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Lead Email</label>
           <input 
             type="email" 
             name="email"
@@ -58,7 +58,7 @@ export function LeadModal({ isOpen, onClose, onSubmit, isLoading }: LeadModalPro
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Lead Phone <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Lead Phone <span className="text-red-500">*</span></label>
           <input 
             type="tel" 
             name="phone"
@@ -70,7 +70,7 @@ export function LeadModal({ isOpen, onClose, onSubmit, isLoading }: LeadModalPro
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Lead Location <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Lead Location <span className="text-red-500">*</span></label>
           <input 
             type="text" 
             name="location"
@@ -82,7 +82,7 @@ export function LeadModal({ isOpen, onClose, onSubmit, isLoading }: LeadModalPro
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Created By <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Created By <span className="text-red-500">*</span></label>
           <input 
             type="text" 
             name="createdBy"
@@ -94,7 +94,7 @@ export function LeadModal({ isOpen, onClose, onSubmit, isLoading }: LeadModalPro
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Created On <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Created On <span className="text-red-500">*</span></label>
           <input 
             type="date" 
             name="createdOn"
@@ -106,7 +106,7 @@ export function LeadModal({ isOpen, onClose, onSubmit, isLoading }: LeadModalPro
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Notes</label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Notes</label>
           <textarea 
             name="notes"
             rows={3}

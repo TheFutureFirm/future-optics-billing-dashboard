@@ -4,9 +4,10 @@ import { getPackages } from "@/lib/api-client";
 /**
  * GET /api/packages
  */
-export async function GET() {
+export async function GET(req: Request) {
   try {
-    const result = await getPackages();
+    const proxyId = req.headers.get("x-proxy-company-id");
+    const result = await getPackages(proxyId || undefined);
     return NextResponse.json(result);
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : "Failed to fetch packages";

@@ -38,11 +38,11 @@ export function DashboardHeader({ title, subtitle }: DashboardHeaderProps) {
           )}
 
           <div className="space-y-0.5">
-            <h1 className="text-2xl font-normal tracking-wide text-foreground capitalize leading-tight">
+            <h1 className="text-2xl font-medium  text-foreground capitalize leading-tight">
               {displayTitle}
             </h1>
             {subtitle && (
-              <p className="text-[11px] font-normal text-foreground/40 uppercase tracking-wide mt-0.5">
+              <p className="text-[11px] font-medium text-foreground/40 uppercase mt-0.5">
                 {subtitle}
               </p>
             )}

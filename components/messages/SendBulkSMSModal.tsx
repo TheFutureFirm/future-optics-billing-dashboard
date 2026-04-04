@@ -34,7 +34,7 @@ export function SendBulkSMSModal({ isOpen, onClose, onSubmit, isLoading }: SendB
       <form onSubmit={handleSubmit} className="space-y-4">
         
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Send Via <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Send Via <span className="text-red-500">*</span></label>
           <select 
             name="sendVia"
             required
@@ -49,7 +49,7 @@ export function SendBulkSMSModal({ isOpen, onClose, onSubmit, isLoading }: SendB
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Customer Service <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Customer Service <span className="text-red-500">*</span></label>
           <select 
             name="customerService"
             required
@@ -64,7 +64,7 @@ export function SendBulkSMSModal({ isOpen, onClose, onSubmit, isLoading }: SendB
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Select Site <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Select Site <span className="text-red-500">*</span></label>
           <select 
             name="selectSite"
             required
@@ -79,7 +79,7 @@ export function SendBulkSMSModal({ isOpen, onClose, onSubmit, isLoading }: SendB
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Customer Type <span className="text-red-500">*</span></label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Customer Type <span className="text-red-500">*</span></label>
           <select 
             name="customerType"
             required
@@ -94,7 +94,7 @@ export function SendBulkSMSModal({ isOpen, onClose, onSubmit, isLoading }: SendB
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[12px] font-medium text-foreground/80 flex gap-1">Message Type</label>
+          <label className="text-[12px] font-semibold text-foreground/80 flex gap-1">Message Type</label>
           <select 
             name="messageType"
             value={formData.messageType}

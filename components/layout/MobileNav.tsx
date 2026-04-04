@@ -253,7 +253,11 @@ export function MobileNav() {
                         : "text-foreground/40 hover:text-foreground/60",
                     )}
                   >
-                    <item.icon size={22} />
+                    {item.icon && typeof item.icon === "function" ? (
+                      <item.icon size={22} />
+                    ) : (
+                      <div className="w-[22px] h-[22px] bg-foreground/10 rounded-sm" />
+                    )}
                   </Link>
                 </li>
               );
@@ -288,16 +292,16 @@ export function MobileNav() {
               <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 mb-4">
                 <IconCircleFilled className="text-white" size={24} />
               </div>
-              <h2 className="text-2xl font-normal text-foreground tracking-wide">
+              <h2 className="text-2xl font-medium text-foreground ">
                 {proxyCompany || "THE FUTURE"}
               </h2>
-              <p className="text-foreground/40 text-[12px] uppercase tracking-wide mt-1">
+              <p className="text-foreground/40 text-[12px] uppercase mt-1">
                 {proxyCompany ? "Company Workspace" : "Billing & Management"}
               </p>
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-[12px] font-normal text-foreground/20 uppercase tracking-wide mb-4 px-2">
+              <h3 className="text-[12px] font-medium text-foreground/20 uppercase mb-4 px-2">
                 NAVIGATION
               </h3>
 
@@ -306,7 +310,7 @@ export function MobileNav() {
                   return (
                     <div
                       key={`heading-${idx}`}
-                      className="pt-6 pb-2 px-3 text-[12px] font-normal text-foreground/40 uppercase tracking-wide mt-2"
+                      className="pt-6 pb-2 px-3 text-[12px] font-medium text-foreground/40 uppercase mt-2"
                     >
                       {item.title}
                     </div>
@@ -346,9 +350,13 @@ export function MobileNav() {
                               : "bg-card border border-border/60 text-foreground/50",
                           )}
                         >
-                          <item.icon size={20} />
+                          {item.icon && typeof item.icon === "function" ? (
+                            <item.icon size={20} />
+                          ) : (
+                            <div className="w-[20px] h-[20px] bg-foreground/10 rounded-sm" />
+                          )}
                         </div>
-                        <span className="font-normal tracking-wide text-[15px]">
+                        <span className="font-medium  text-[15px]">
                           {item.title}
                         </span>
                       </Link>
@@ -387,7 +395,7 @@ export function MobileNav() {
                                 href={proxyUrl(child.url)}
                                 onClick={() => setIsMenuOpen(false)}
                                 className={cn(
-                                  "block cursor-pointer p-2.5 rounded-xl text-[14px] font-normal transition-colors",
+                                  "block cursor-pointer p-2.5 rounded-xl text-[14px] font-medium transition-colors",
                                   pathname === child.url
                                     ? "text-primary"
                                     : "text-foreground/60 hover:text-primary hover:bg-primary/5",
@@ -415,10 +423,10 @@ export function MobileNav() {
                     <IconArrowLeft size={20} />
                   </div>
                   <div>
-                    <span className="font-normal tracking-wide text-[15px] block">
+                    <span className="font-medium  text-[15px] block">
                       Exit Company
                     </span>
-                    <span className="text-[11px] text-foreground/40 tracking-wide">
+                    <span className="text-[11px] text-foreground/40 ">
                       Return to Super Admin
                     </span>
                   </div>
@@ -432,7 +440,7 @@ export function MobileNav() {
                 <div className="h-9 w-9 rounded-xl border border-red-500/20 bg-red-500/10 flex items-center justify-center group-hover:bg-red-500 group-hover:text-white transition-all text-red-500 shadow-sm">
                   <IconLogout size={20} />
                 </div>
-                <span className="font-normal tracking-wide text-[15px]">Log out</span>
+                <span className="font-medium  text-[15px]">Log out</span>
               </button>
             </div>
           </motion.div>
